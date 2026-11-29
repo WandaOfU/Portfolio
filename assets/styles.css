@@ -515,6 +515,11 @@ a { color: inherit; text-decoration: none; }
 @keyframes vt-title-out { to { opacity: 0; } }
 @keyframes vt-title-in  { from { opacity: 0; } }
 .case-h { view-transition-name: case-title; }
+/* The enlarged-screenshot morph (app.js, same-document transition). Without
+   these it ran on the browser default, .25s ease, off the system curve. */
+::view-transition-group(zoomed) { animation-duration: .35s; animation-timing-function: var(--ease-spring); }
+::view-transition-old(zoomed) { animation: vt-title-out .1s linear forwards; }
+::view-transition-new(zoomed) { animation: vt-title-in .16s .05s linear backwards; }
 
 /* Both entrances would otherwise run at once: the browser morphs the page and
    `page-in` fades and lifts the children inside it. app.js marks the document
@@ -916,6 +921,16 @@ html.vt .tagline .line { animation: none; opacity: 1; transform: none; }
   .index-item:focus-within .index-desc-wrap { grid-template-rows: 1fr; margin-top: 0; }
   .index-item:hover .index-desc,
   .index-item:focus-within .index-desc { opacity: 1; transform: none; }
+  /* 2026-11-29. The description is always shown. Revealing it on hover grew the
+     row and pushed every row below it down, so the next target moved away
+     from the pointer heading for it; and a reader should not have to sweep
+     the list to learn what each case is. */
+  .index-desc-wrap { grid-template-rows: 1fr; margin-top: 0; transition: none; }
+  .index-desc { opacity: 1; transform: none; transition: none; }
+  /* At rest the first case shows its screens, so the index is never a page
+     of titles with an empty third beside them; any hover or focus takes over. */
+  .index:not(:hover):not(:focus-within) > .index-item:first-child .index-shots { opacity: 1; clip-path: inset(0% 0% 0% 0%); }
+  .index:not(:hover):not(:focus-within) > .index-item:first-child .index-shots .shot img { transform: none; }
 
   /* The label leads the row into the reveal: a small displacement, the same
      4px the index cards used to lift by. */
@@ -1051,13 +1066,18 @@ html.vt .tagline .line { animation: none; opacity: 1; transform: none; }
    reading step itself, which the tagline and the paired lead-ins still use. */
 .case-prose {
   font-family: var(--font-display);
-  font-size: min(var(--text-body-size), 2rem);
+  font-size: clamp(1.125rem, 1.55vw, 1.5rem);
   font-weight: 400;
   letter-spacing: var(--text-body-tracking);
   line-height: 1.4;
   color: var(--theme-text);
   margin: 0;
 }
+/* 2026-11-29. Running prose drops from the reading step (30px at 1440) to
+   18–24px: at 30px the 800px column held about 50 characters a line, so a
+   case read as a wall to scroll rather than as text to skim. The lede keeps
+   the display size it was designed at. */
+.case-lede .case-prose { font-size: min(var(--text-body-size), 2rem); }
 
 .case-meta {
   display: grid;
@@ -1411,9 +1431,9 @@ html.vt .tagline .line { animation: none; opacity: 1; transform: none; }
 .case-sh {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: var(--text-body-size);
+  font-size: var(--text-subheading-size);
   letter-spacing: var(--text-body-tracking);
-  line-height: var(--text-body-leading);
+  line-height: var(--text-subheading-leading);
   color: var(--theme-text);
   margin: 0;
 }

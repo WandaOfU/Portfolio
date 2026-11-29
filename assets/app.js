@@ -410,7 +410,7 @@
   const platePause = document.querySelector('.plate-pause');
   if (plateVideo && platePause && !reduceMotion) {
     const T2 = RU
-      ? { pause: 'Остановить видео', play: 'Запустить видео' }
+      ? { pause: 'Остановить портрет', play: 'Запустить портрет' }
       : { pause: 'Pause the portrait', play: 'Play the portrait' };
 
     const paint = () => {
@@ -451,7 +451,7 @@
     // by 3.5 the name has stopped reading. 3 is the last step that still
     // spends every bit of the effect without costing a letter.
     const MAX_BLUR = 3;    // stdDeviation at the centre of the name
-    const RADIUS = 850;    // distance at which the effect reaches zero
+    const RADIUS = 260;    // distance at which the effect reaches zero (was 850: the name was never fully sharp while the pointer was on screen)
     const NS = 'http://www.w3.org/2000/svg';
 
     const svg = document.createElementNS(NS, 'svg');
@@ -545,8 +545,17 @@
 
     // Already inside the shared frame callback, so this paints directly rather
     // than queueing a second frame of its own.
-    onPointerMove((x, y) => { px = x; py = y; paint(); });
+    // Off screen the name has nothing to show, so neither input repaints the filter:
+    // on a long case page that is every frame of every scroll.
+    let visible = true;
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (!visible && applied !== 0) { applied = 0; velBlur = 0; blur.setAttribute('stdDeviation', 0); }
+    }).observe(nameEl);
+
+    onPointerMove((x, y) => { px = x; py = y; if (visible) paint(); });
     window.addEventListener('scroll', () => {
+      if (!visible) { lastY = window.scrollY; lastT = performance.now(); return; }
       const now = performance.now();
       const dt = now - lastT;
       if (dt > 0) {

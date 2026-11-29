@@ -15,6 +15,8 @@
 <link rel="icon" href="../../../favicon.png">
 <link rel="apple-touch-icon" href="../../../favicon.png">
 <link rel="preload" href="../../../assets/fonts/golos-text-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../assets/fonts/golos-text-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../assets/fonts/golos-text-700-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="alternate" hreflang="en" href="https://wandaofu.github.io/Portfolio/cases/awardme/">
 <link rel="alternate" hreflang="ru" href="https://wandaofu.github.io/Portfolio/ru/cases/awardme/">
 <link rel="alternate" hreflang="x-default" href="https://wandaofu.github.io/Portfolio/cases/awardme/">
@@ -60,7 +62,7 @@
     </nav>
     <div class="lang-switch">
       <span aria-current="true">RU</span>
-      <a href="../../../cases/awardme/" class="link-hover" lang="en" hreflang="en">ENG</a>
+      <a href="../../../cases/awardme/" class="link-hover" lang="en" hreflang="en">EN</a>
     </div>
   </div>
 
@@ -68,7 +70,7 @@
     <div class="case-lede">
       <div class="case-category mono">Платформа признания / продукт</div>
       <div class="case-label">
-        <span class="case-num" aria-hidden="true">(03)</span>
+        <span class="case-num" aria-hidden="true">(02)</span>
         <h2 class="case-h">AwardMe</h2>
       </div>
       <p class="case-prose">Платформа корпоративного признания, которую я&nbsp;делал в&nbsp;Cloud.ru. Компания описывает бейджи за&nbsp;навыки, выдаёт их&nbsp;сотрудникам и&nbsp;публикует страницы бейджей наружу, чтобы внутренняя заслуга что-то значила и&nbsp;за&nbsp;пределами компании. AwardMe выдаёт бейджи по&nbsp;стандарту Open Badges: в&nbsp;каждый зашиты метаданные&nbsp;— кто выдал, по&nbsp;каким критериям, на&nbsp;каком основании и&nbsp;когда,&nbsp;— поэтому проверить бейдж может кто угодно. Без&nbsp;этих метаданных бейдж остаётся внутренней наклейкой.</p>
@@ -126,7 +128,7 @@
 
     <section class="case-section" id="creation">
       <h3 class="case-sh">Создание бейджа</h3>
-      <p class="case-prose">Создание&nbsp;— три шага, и&nbsp;видимость идёт первым полем: раньше названия и&nbsp;раньше картинки. В&nbsp;этом порядке весь довод. От&nbsp;того, внутренний бейдж или публичный, зависит, для&nbsp;кого пишется описание; спроси мы&nbsp;об&nbsp;этом в&nbsp;конце, пришлось бы&nbsp;переписывать всё, что&nbsp;выше. Оба варианта сформулированы целыми предложениями: подпись у&nbsp;переключателя не&nbsp;передаёт последствий.</p>
+      <p class="case-prose">Создание&nbsp;— три шага, и&nbsp;видимость идёт первым полем: раньше названия и&nbsp;раньше картинки. Весь смысл&nbsp;— в&nbsp;этом порядке. От&nbsp;того, внутренний бейдж или публичный, зависит, для&nbsp;кого пишется описание; спроси мы&nbsp;об&nbsp;этом в&nbsp;конце, пришлось бы&nbsp;переписывать всё, что&nbsp;выше. Оба варианта сформулированы целыми предложениями: подпись у&nbsp;переключателя не&nbsp;передаёт последствий.</p>
       <p class="case-prose">Счётчики символов видны с&nbsp;первого нажатия, а&nbsp;предпросмотр открывается до&nbsp;последнего шага: автор успевает посмотреть на&nbsp;артефакт, ничего не&nbsp;подтверждая.</p>
       <figure class="case-shot">
         <picture>
@@ -143,7 +145,7 @@
 
     <section class="case-section" id="organisation">
       <h3 class="case-sh">Страница организации</h3>
-      <p class="case-prose">Страница организации должна держать два разных масштаба: компанию с&nbsp;шестью бейджами и&nbsp;компанию с&nbsp;несколькими сотнями. Вкладки разводят бейджи и&nbsp;коллекции, чтобы списки не&nbsp;размывали друг друга, а&nbsp;поиск, сортировка и&nbsp;пагинация стоят на&nbsp;первом экране: достраивать их, когда список уже вырос, значит переделывать сетку.</p>
+      <p class="case-prose">Страница организации должна держать два разных масштаба: компанию с&nbsp;шестью бейджами и&nbsp;компанию с&nbsp;несколькими сотнями. Вкладки разводят бейджи и&nbsp;коллекции, чтобы списки не&nbsp;размывали друг друга, а&nbsp;поиск, сортировка и&nbsp;пагинация стоят на&nbsp;первом экране: если достраивать их, когда список уже вырос, придётся переделывать сетку.</p>
       <p class="case-prose">Описание самой организации стоит над&nbsp;вкладками. Для&nbsp;человека, пришедшего по&nbsp;ссылке с&nbsp;бейджа, компания и&nbsp;есть тот контекст, без&nbsp;которого бейдж не&nbsp;читается.</p>
       <figure class="case-shot">
         <picture>
@@ -160,8 +162,8 @@
 
     <section class="case-section" id="admin">
       <h3 class="case-sh">Администрирование</h3>
-      <p class="case-prose">Админка&nbsp;— тот же&nbsp;объект глазами человека, который за&nbsp;него отвечает. Левый рельс называет то, чем администратор управляет: организация, бейджи, коллекции, участники, интеграции. Модель следует за&nbsp;правами.</p>
-      <p class="case-prose">У&nbsp;закреплённого блока есть явный лимит&nbsp;— шесть из&nbsp;десяти. Без&nbsp;ограничения список избранного за&nbsp;квартал превращается в&nbsp;архив. Под&nbsp;ним лента активности пишет, кто что&nbsp;сделал и&nbsp;когда: администрирование в&nbsp;общем пространстве должно оставаться именным, и&nbsp;каждая запись называет автора.</p>
+      <p class="case-prose">Админка&nbsp;— тот же&nbsp;объект глазами человека, который за&nbsp;него отвечает. Левый рельс называет то, чем администратор управляет: организация, бейджи, коллекции, участники, интеграции. Структура раздела повторяет права администратора.</p>
+      <p class="case-prose">У&nbsp;блока закреплённых бейджей есть явный лимит: 10&nbsp;мест, на&nbsp;макете занято 6. Без&nbsp;ограничения список избранного за&nbsp;квартал превращается в&nbsp;архив. Под&nbsp;ним лента активности пишет, кто что&nbsp;сделал и&nbsp;когда: администрирование в&nbsp;общем пространстве должно оставаться именным, и&nbsp;каждая запись называет автора.</p>
       <figure class="case-shot">
         <picture>
           <source type="image/webp" srcset="../../../assets/cases/awardme-admin-900.webp 865w, ../../../assets/cases/awardme-admin-1800.webp 1730w" sizes="(max-width: 840px) 100vw, 800px">

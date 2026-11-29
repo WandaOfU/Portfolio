@@ -15,6 +15,8 @@
 <link rel="icon" href="../../../favicon.png">
 <link rel="apple-touch-icon" href="../../../favicon.png">
 <link rel="preload" href="../../../assets/fonts/golos-text-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../assets/fonts/golos-text-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../assets/fonts/golos-text-700-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="alternate" hreflang="en" href="https://wandaofu.github.io/Portfolio/cases/workflow-studio/">
 <link rel="alternate" hreflang="ru" href="https://wandaofu.github.io/Portfolio/ru/cases/workflow-studio/">
 <link rel="alternate" hreflang="x-default" href="https://wandaofu.github.io/Portfolio/cases/workflow-studio/">
@@ -60,7 +62,7 @@
     </nav>
     <div class="lang-switch">
       <span aria-current="true">RU</span>
-      <a href="../../../cases/workflow-studio/" class="link-hover" lang="en" hreflang="en">ENG</a>
+      <a href="../../../cases/workflow-studio/" class="link-hover" lang="en" hreflang="en">EN</a>
     </div>
   </div>
 
@@ -68,7 +70,7 @@
     <div class="case-lede">
       <div class="case-category mono">Облачные инструменты / концепт</div>
       <div class="case-label">
-        <span class="case-num" aria-hidden="true">(04)</span>
+        <span class="case-num" aria-hidden="true">(03)</span>
         <h2 class="case-h">Workflow Studio</h2>
       </div>
       <p class="case-prose">Концепт сборки пайплайнов с&nbsp;помощью агента внутри платформы Cloud.ru Evolution. Инженер описывает задачу словами, агент предлагает шаги и&nbsp;отдаёт обычный воркфлоу, который редактируется как&nbsp;любой другой.</p>
@@ -91,7 +93,7 @@
 
     <section class="case-section" id="entry">
       <h3 class="case-sh">Точка входа</h3>
-      <p class="case-prose">Пустой холст требует ответа раньше, чем человек сформулировал задачу. Поле запроса разворачивает это: человек описывает задачу, декомпозицию делает система.</p>
+      <p class="case-prose">Пустой холст требует ответа раньше, чем человек сформулировал задачу. Поле запроса меняет этот порядок: человек описывает задачу, декомпозицию делает система.</p>
       <p class="case-prose">Чипы доменов и&nbsp;карточки шаблонов ниже&nbsp;— для&nbsp;другой половины аудитории. Тому, кто уже знает форму своего пайплайна, незачем писать предложение, чтобы до&nbsp;него добраться, поэтому оба входа стоят на&nbsp;одном экране на&nbsp;одном уровне, без&nbsp;переключателя режимов.</p>
       <div class="case-shots">
         <figure class="case-shot">
@@ -121,14 +123,14 @@
                alt="Холст Workflow Studio, пока работает ИИ-агент: запрос пользователя закреплён в левой панели, агент сообщает, что продумывает шаги, холст ждёт сгенерированный воркфлоу."
                width="1440" height="800" loading="lazy" decoding="async">
         </picture>
-        <figcaption class="case-caption">Холст агента. Запрос виден, пока агент работает, а&nbsp;один и&nbsp;тот же&nbsp;воркфлоу читается и&nbsp;диаграммой, и&nbsp;YAML, поэтому результат остаётся проверяемым, а&nbsp;не&nbsp;чёрным ящиком.</figcaption>
+        <figcaption class="case-caption">Холст агента. Запрос виден, пока агент работает, а&nbsp;один и&nbsp;тот же&nbsp;воркфлоу читается и&nbsp;диаграммой, и&nbsp;YAML, поэтому результат можно проверить.</figcaption>
         </figure>
       </div>
     </section>
     <section class="case-section" id="result">
       <h3 class="case-sh">Сгенерированный воркфлоу</h3>
       <p class="case-prose">На&nbsp;выходе граф типизированных узлов, каждый несёт свой сервис. Граф можно перестроить, перезапустить частично и&nbsp;сравнить версии; сгенерированный кусок конфига&nbsp;— нельзя.</p>
-      <p class="case-prose">Порядок зависимостей передан положением узлов. Сеть разрешается раньше кластера, кластер раньше базы; второй пример показывает, что&nbsp;агент не&nbsp;ограничен цепочкой: API-шлюз расходится на&nbsp;три параллельных сервиса, и&nbsp;в&nbsp;предложении появляется настоящая топология.</p>
+      <p class="case-prose">Порядок зависимостей передан положением узлов. Сначала сеть, затем кластер, затем база; второй пример показывает, что&nbsp;агент не&nbsp;ограничен цепочкой: API-шлюз расходится на&nbsp;три параллельных сервиса, и&nbsp;в&nbsp;результате агента появляется настоящая топология.</p>
       <div class="case-shots">
         <figure class="case-shot">
         <picture>
@@ -150,7 +152,7 @@
                alt="Сгенерированный воркфлоу с ветвлением: триггер ведёт к узлу API Gateway, который расходится на три параллельных контейнерных сервиса."
                width="1800" height="1000" loading="lazy" decoding="async">
         </picture>
-        <figcaption class="case-caption">Агент предлагает и&nbsp;ветвления. API-шлюз расходится на&nbsp;три контейнерных сервиса параллельно, так что&nbsp;в&nbsp;предложении есть настоящая топология, и&nbsp;оно остаётся диаграммой, которую инженер может перестроить.</figcaption>
+        <figcaption class="case-caption">Ветвящийся результат: API-шлюз ведёт к&nbsp;трём контейнерным сервисам параллельно.</figcaption>
         </figure>
       </div>
     </section>
@@ -187,7 +189,7 @@
                alt="Список сохранённых сценариев Workflow Studio: таблица воркфлоу с колонками автора, даты изменения и даты создания."
                width="1440" height="808" loading="lazy" decoding="async">
         </picture>
-        <figcaption class="case-caption">Сохранённые сценарии. После генерации воркфлоу становится обычным объектом в&nbsp;списке, с&nbsp;колонками автора, изменения и&nbsp;создания, поэтому вход через агента не&nbsp;раздваивает информационную архитектуру.</figcaption>
+        <figcaption class="case-caption">Сохранённые сценарии: созданное агентом и&nbsp;собранное вручную лежит в&nbsp;одном списке.</figcaption>
         </figure>
       </div>
     </section>

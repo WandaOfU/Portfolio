@@ -95,6 +95,10 @@
     const el = document.querySelector('[data-t="' + k + '"]');
     if (el) el.textContent = v;
   }
+  const tg = document.querySelector('[data-t="tg-label"]');
+  if (tg) tg.setAttribute('aria-label', 'Telegram @lost_endeavor, откроется в новой вкладке');
+  const hh = document.querySelector('a[href*="hh.ru"]');
+  if (hh) hh.setAttribute('aria-label', 'Резюме на HeadHunter, откроется в новой вкладке');
   document.querySelectorAll('a[href^="/Portfolio/"]').forEach((a) => {
     const p = a.getAttribute('href');
     if (!p.startsWith('/Portfolio/ru/')) a.setAttribute('href', p.replace('/Portfolio/', '/Portfolio/ru/'));
