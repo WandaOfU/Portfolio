@@ -50,6 +50,7 @@
 </script>
 <link rel="stylesheet" href="../../../assets/styles.css">
 <link rel="stylesheet" href="../../../assets/feature.css">
+<link rel="stylesheet" href="../../../assets/cloud.css">
 </head>
 <body>
 <div class="shell" id="view-case">
@@ -109,6 +110,8 @@
 
     <nav class="case-toc mono" aria-label="Разделы кейса">
       <a href="#blog" class="link-hover">ИИ-пересказ</a>
+      <a href="#subscription" class="link-hover">Подписка</a>
+      <a href="#popular" class="link-hover">Популярное</a>
       <a href="#events" class="link-hover">Календарь</a>
       <a href="#event-page" class="link-hover">Событие</a>
       <a href="#awards" class="link-hover">Награды</a>
@@ -116,50 +119,128 @@
       <a href="#hero" class="link-hover">Обложки</a>
     </nav>
 
-    <section class="case-section chapter summary" id="blog">
+    <section class="case-section chapter split" id="blog">
       <div class="chapter-copy">
         <h3 class="case-sh">Как&nbsp;появляется ИИ-пересказ</h3>
-        <p class="case-prose">Перед чтением статьи можно открыть краткий пересказ от&nbsp;GigaChat. Я&nbsp;описал четыре состояния компонента. Сначала блок свёрнут, после клика появляется скелетон. Затем по&nbsp;одному проявляются предложения. Когда пересказ готов, читатель может оценить его.</p>
-        <p class="case-prose">Интервал между предложениями&nbsp;— 700 мс. Градиент на&nbsp;знаке GigaChat и&nbsp;заголовке движется синхронно три секунды, затем останавливается на&nbsp;две.</p>
-        <div class="timing">
-          <header><div class="case-category mono">Ритм по&nbsp;спецификации</div><button hidden type="button">Воспроизвести</button></header>
-          <p><span>Пересказ появляется в&nbsp;начале статьи.</span> <span>Предложения проявляются по&nbsp;одному.</span> <span>В&nbsp;конце читатель может оценить результат.</span></p>
+        <p class="case-prose">Для&nbsp;пересказа от&nbsp;GigaChat я&nbsp;описал четыре состояния. Читатель раскрывает блок и&nbsp;две секунды видит скелетон. Затем каждые <span class="duration">700 мс</span> появляется новое предложение. Оценить пересказ можно, когда готов весь текст.</p>
+        <div class="switch" role="group" aria-label="Состояние пересказа" hidden>
+          <button type="button" aria-pressed="false">Свёрнуто</button>
+          <button type="button" aria-pressed="false">По&nbsp;шагам</button>
+          <button type="button" aria-pressed="true">Готово</button>
         </div>
       </div>
-      <div class="case-shots">
-        <figure class="case-shot">
-          <picture>
-            <source type="image/webp" srcset="../../../assets/cases/cru-blog-summary-400.webp 400w, ../../../assets/cases/cru-blog-summary-800.webp 800w" sizes="(max-width: 1168px) 100vw, 1120px">
-            <img src="../../../assets/cases/cru-blog-summary-800.jpg"
-                 srcset="../../../assets/cases/cru-blog-summary-400.jpg 400w, ../../../assets/cases/cru-blog-summary-800.jpg 800w"
-                 sizes="(max-width: 1168px) 100vw, 1120px"
-                 alt="Три состояния блока Гига-пересказа: свёрнутое в одну строку заголовка, загрузка с мерцающими полосами-заглушками и готовое, с текстом пересказа и строкой оценки пальцем вверх или вниз."
-                 width="800" height="1430" loading="lazy" decoding="async">
-          </picture>
-          <figcaption class="case-caption">В&nbsp;макете показаны три состояния из&nbsp;четырёх. Скелетон виден две секунды.</figcaption>
+      <div class="cloud-study">
+        <figure class="recap">
+          <div class="recap-sheet">
+            <button type="button" class="recap-toggle" aria-expanded="true" aria-controls="recap-body" disabled>
+              <span>Пересказ статьи от&nbsp;Гига-помощника</span>
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 10 L8 5 L13 10" stroke="currentColor" fill="none" stroke-width="1.5"/></svg>
+            </button>
+            <div id="recap-body">
+              <div class="recap-loader" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+              <p><span><strong>Виртуальная машина</strong>&nbsp;— это сервер, который работает на&nbsp;ресурсах физического компьютера.</span> <span>На&nbsp;одном компьютере можно запустить несколько таких машин.</span> <span>У&nbsp;каждой будет своя операционная система.</span></p>
+              <p><span>При&nbsp;создании машины в&nbsp;Cloud.ru Evolution вы&nbsp;выбираете число процессоров, объём памяти и&nbsp;размер диска.</span> <span>Затем к&nbsp;серверу можно подключиться удалённо.</span></p>
+              <div class="recap-rating">Оцените пересказ, составленный нейросетью<img src="../../../assets/cases/cru-giga-vote.png" width="72" height="24" alt=""></div>
+            </div>
+          </div>
+          <figcaption class="case-caption">Пример текста. Градиент проходит по&nbsp;знаку и&nbsp;заголовку за&nbsp;три секунды, затем замирает на&nbsp;две.</figcaption>
         </figure>
-        <figure class="case-shot">
-          <picture>
-            <source type="image/webp" srcset="../../../assets/cases/cru-blog-article-720.webp 720w, ../../../assets/cases/cru-blog-article-1440.webp 1440w" sizes="(max-width: 1168px) 100vw, 1120px">
-            <img src="../../../assets/cases/cru-blog-article-1440.jpg"
-                 srcset="../../../assets/cases/cru-blog-article-720.jpg 720w, ../../../assets/cases/cru-blog-article-1440.jpg 1440w"
-                 sizes="(max-width: 1168px) 100vw, 1120px"
-                 alt="Верх статьи блога Cloud.ru: хлебные крошки, тег рубрики, заголовок, лид, свёрнутый блок Гига-пересказа, главная картинка, затем автор, время чтения и дата публикации, строка связанных сервисов и оглавление."
-                 width="1440" height="2560" loading="lazy" decoding="async">
-          </picture>
-          <figcaption class="case-caption">Блок стоит между лидом и&nbsp;главной картинкой, до&nbsp;того как&nbsp;читатель втянулся в&nbsp;статью. Под&nbsp;подписью автора идёт строка связанных сервисов: она привязывает статью к&nbsp;продуктам, о&nbsp;которых та&nbsp;написана.</figcaption>
-        </figure>
-        <figure class="case-shot">
-          <picture>
-            <source type="image/webp" srcset="../../../assets/cases/cru-blog-catalog-800.webp 800w, ../../../assets/cases/cru-blog-catalog-1600.webp 1600w" sizes="(max-width: 1168px) 100vw, 1120px">
-            <img src="../../../assets/cases/cru-blog-catalog-1600.jpg"
-                 srcset="../../../assets/cases/cru-blog-catalog-800.jpg 800w, ../../../assets/cases/cru-blog-catalog-1600.jpg 1600w"
-                 sizes="(max-width: 1168px) 100vw, 1120px"
-                 alt="Каталог блога на трёх ширинах рядом: десктоп с главным материалом, парными карточками статей и колонкой популярного; планшет, где колонка уходит в поток; телефон одной колонкой."
-                 width="1600" height="3605" loading="lazy" decoding="async">
-          </picture>
-          <figcaption class="case-caption">Каталог на&nbsp;трёх ширинах. Рельс популярного начинается правой колонкой, на&nbsp;средней ширине возвращается в&nbsp;поток под&nbsp;главным материалом, дальше складывается вниз. Карточки статей держатся по&nbsp;две в&nbsp;ряд до&nbsp;телефона, где всё выстраивается в&nbsp;одну колонку.</figcaption>
-        </figure>
+        <details class="notes">
+          <summary>Макет статьи</summary>
+          <figure class="case-shot">
+            <picture>
+              <source type="image/webp" srcset="../../../assets/cases/cru-blog-article-720.webp 720w, ../../../assets/cases/cru-blog-article-1440.webp 1440w" sizes="(max-width: 1168px) 100vw, 1120px">
+              <img src="../../../assets/cases/cru-blog-article-1440.jpg"
+                   srcset="../../../assets/cases/cru-blog-article-720.jpg 720w, ../../../assets/cases/cru-blog-article-1440.jpg 1440w"
+                   sizes="(max-width: 1168px) 100vw, 1120px"
+                   alt="Верх статьи блога Cloud.ru: хлебные крошки, тег рубрики, заголовок, лид, свёрнутый блок Гига-пересказа, главная картинка, затем автор, время чтения и дата публикации, строка связанных сервисов и оглавление."
+                   width="1440" height="2560" loading="lazy" decoding="async">
+            </picture>
+            <figcaption class="case-caption">Пересказ можно открыть между вводным абзацем и&nbsp;иллюстрацией. Под&nbsp;именем автора собраны ссылки на&nbsp;сервисы из&nbsp;статьи.</figcaption>
+          </figure>
+        </details>
+      </div>
+    </section>
+
+    <section class="case-section chapter reverse" id="subscription">
+      <div class="chapter-copy">
+        <h3 class="case-sh">Когда предлагать подписку</h3>
+        <p class="case-prose">Я&nbsp;привязал появление двух блоков к&nbsp;числу статей на&nbsp;странице. Рядом с&nbsp;четвёртой статьёй появляются ссылки на&nbsp;соцсети. Под&nbsp;девятой&nbsp;— подписка на&nbsp;рассылку.</p>
+        <div class="switch" role="group" aria-label="Число статей на странице" hidden>
+          <button type="button" aria-pressed="false">2</button>
+          <button type="button" aria-pressed="true">4</button>
+          <button type="button" aria-pressed="false">8</button>
+          <button type="button" aria-pressed="false">9</button>
+        </div>
+      </div>
+      <div class="cloud-study">
+        <div class="cloud-views" aria-live="polite">
+          <figure class="case-shot">
+            <img src="../../../assets/cases/cru-posts-2.webp" width="824" height="410" loading="lazy" decoding="async"
+                 alt="Вторая статья завершает список. Справа от неё свободное место.">
+            <figcaption class="case-caption">2&nbsp;статьи. В&nbsp;последнем ряду остаётся одна карточка.</figcaption>
+          </figure>
+          <figure class="case-shot">
+            <img src="../../../assets/cases/cru-posts-4.webp" width="824" height="410" loading="lazy" decoding="async"
+                 alt="Рядом с четвёртой статьёй появились ссылки на ВКонтакте и Telegram.">
+            <figcaption class="case-caption">4&nbsp;статьи. Ссылки на&nbsp;ВКонтакте и&nbsp;Telegram занимают вторую колонку.</figcaption>
+          </figure>
+          <figure class="case-shot">
+            <img src="../../../assets/cases/cru-posts-8.webp" width="824" height="410" loading="lazy" decoding="async"
+                 alt="Восьмая статья стоит в конце списка без блока рассылки.">
+            <figcaption class="case-caption">8&nbsp;статей. Сервис пока не&nbsp;предлагает подписаться на&nbsp;рассылку.</figcaption>
+          </figure>
+          <figure class="case-shot">
+            <img src="../../../assets/cases/cru-posts-9.webp" width="824" height="692" loading="lazy" decoding="async"
+                 alt="Под восьмой и девятой статьями на всю ширину ряда появился блок подписки на обновления.">
+            <figcaption class="case-caption">9&nbsp;статей. Под&nbsp;последней парой карточек появляется рассылка.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section chapter split" id="popular">
+      <div class="chapter-copy">
+        <h3 class="case-sh">Куда уходит правая колонка</h3>
+        <p class="case-prose">На&nbsp;широком экране «Популярные новости» стоят справа от&nbsp;главной статьи. На&nbsp;планшете и&nbsp;телефоне я&nbsp;перенёс их&nbsp;в&nbsp;ленту после четвёртой статьи и&nbsp;блока соцсетей.</p>
+        <div class="switch" role="group" aria-label="Ширина каталога в макете" hidden>
+          <button type="button" aria-pressed="true">1440 px</button>
+          <button type="button" aria-pressed="false">768 px</button>
+          <button type="button" aria-pressed="false">360 px</button>
+        </div>
+      </div>
+      <div class="cloud-study">
+        <div class="cloud-views" aria-live="polite">
+          <figure class="case-shot" data-region="656 15 294 552">
+            <img src="../../../assets/cases/cru-news-1440.webp" width="968" height="1020" loading="lazy" decoding="async"
+                 alt="Популярные новости в отдельной колонке справа от карточек статей.">
+            <figcaption class="case-caption">В&nbsp;боковой колонке помещаются все шесть заголовков.</figcaption>
+          </figure>
+          <figure class="case-shot" data-region="16 256 505 135">
+            <img src="../../../assets/cases/cru-news-768.webp" width="534" height="410" loading="lazy" decoding="async"
+                 alt="Под четвёртой статьёй и ссылками на соцсети видны три заголовка в ряд.">
+            <figcaption class="case-caption">На&nbsp;планшете в&nbsp;ленте остаются три заголовка в&nbsp;ряд.</figcaption>
+          </figure>
+          <figure class="case-shot" data-region="8 326 161 169">
+            <img src="../../../assets/cases/cru-news-360.webp" width="177" height="500" loading="lazy" decoding="async"
+                 alt="На телефоне блок новостей стоит сразу за ссылками на соцсети.">
+            <figcaption class="case-caption">На&nbsp;телефоне те&nbsp;же&nbsp;три заголовка идут друг под&nbsp;другом.</figcaption>
+          </figure>
+        </div>
+        <details class="notes">
+          <summary>Каталог целиком</summary>
+          <figure class="case-shot">
+            <picture>
+              <source type="image/webp" srcset="../../../assets/cases/cru-blog-catalog-800.webp 800w, ../../../assets/cases/cru-blog-catalog-1600.webp 1600w" sizes="(max-width: 1168px) 100vw, 1120px">
+              <img src="../../../assets/cases/cru-blog-catalog-1600.jpg"
+                   srcset="../../../assets/cases/cru-blog-catalog-800.jpg 800w, ../../../assets/cases/cru-blog-catalog-1600.jpg 1600w"
+                   sizes="(max-width: 1168px) 100vw, 1120px"
+                   alt="Каталог блога на трёх ширинах рядом: десктоп с главным материалом, парными карточками статей и колонкой популярного; планшет, где колонка уходит в поток; телефон одной колонкой."
+                   width="1600" height="3605" loading="lazy" decoding="async">
+            </picture>
+            <figcaption class="case-caption">На&nbsp;десктопе и&nbsp;планшете карточки статей идут парами. На&nbsp;телефоне они выстраиваются в&nbsp;одну колонку.</figcaption>
+          </figure>
+        </details>
       </div>
     </section>
 
@@ -183,20 +264,47 @@
 
     <section class="case-section chapter wide" id="event-page">
       <div class="chapter-copy">
-        <h3 class="case-sh">Страница события</h3>
-        <p class="case-prose">Формат и&nbsp;дата помогают решить, подходит ли&nbsp;событие. На&nbsp;узком экране я&nbsp;поставил кнопку регистрации над&nbsp;иллюстрацией.</p>
+        <h3 class="case-sh">Сначала регистрация</h3>
+        <p class="case-prose">Чтобы решить, подходит ли&nbsp;событие, нужны формат и&nbsp;дата. На&nbsp;узком экране я&nbsp;поставил кнопку регистрации сразу под&nbsp;ними, чтобы до&nbsp;неё не&nbsp;приходилось прокручивать иллюстрацию.</p>
+        <div class="switch" role="group" aria-label="Версия страницы события" hidden>
+          <button type="button" aria-pressed="true">Десктоп</button>
+          <button type="button" aria-pressed="false">Планшет</button>
+          <button type="button" aria-pressed="false">Телефон</button>
+        </div>
       </div>
-      <figure class="case-shot">
-        <picture>
-          <source type="image/webp" srcset="../../../assets/cases/cru-event-page-900.webp 900w, ../../../assets/cases/cru-event-page-1800.webp 1800w" sizes="(max-width: 1168px) 100vw, 1120px">
-          <img src="../../../assets/cases/cru-event-page-900.jpg"
-               srcset="../../../assets/cases/cru-event-page-900.jpg 900w, ../../../assets/cases/cru-event-page-1800.jpg 1800w"
-               sizes="(max-width: 1168px) 100vw, 1120px"
-               alt="Страница отдельного события Cloud.ru на трёх ширинах: хлебные крошки, теги формата, заголовок, дата, кнопка регистрации с живым счётчиком записавшихся и картинка события, которая на узких экранах уходит под кнопку."
-               width="1800" height="543" loading="lazy" decoding="async">
-        </picture>
-        <figcaption class="case-caption">На&nbsp;десктопе картинка главнее кнопки, на&nbsp;телефоне уступает ей.</figcaption>
-      </figure>
+      <div class="cloud-study">
+        <div class="cloud-views" aria-live="polite">
+          <figure class="case-shot" data-region="65 186 95 29">
+            <img src="../../../assets/cases/cru-register-desktop.webp" width="855" height="237" loading="lazy" decoding="async"
+                 alt="Страница вебинара. Слева дата и кнопка регистрации со счётчиком участников, справа иллюстрация.">
+            <figcaption class="case-caption">Рядом с&nbsp;кнопкой видно, сколько человек уже записались.</figcaption>
+          </figure>
+          <figure class="case-shot" data-region="17 189 420 29">
+            <img src="../../../assets/cases/cru-register-tablet.webp" width="455" height="424" loading="lazy" decoding="async"
+                 alt="На планшете счётчик переместился над кнопкой регистрации, иллюстрация стоит под ней.">
+            <figcaption class="case-caption">На&nbsp;планшете кнопка занимает всю строку, а&nbsp;счётчик переезжает выше.</figcaption>
+          </figure>
+          <figure class="case-shot" data-region="8 243 196 30">
+            <img src="../../../assets/cases/cru-register-phone.webp" width="212" height="410" loading="lazy" decoding="async"
+                 alt="На телефоне длинный заголовок вебинара занимает несколько строк, кнопка регистрации остаётся над иллюстрацией.">
+            <figcaption class="case-caption">Даже с&nbsp;длинным заголовком кнопка остаётся над&nbsp;иллюстрацией.</figcaption>
+          </figure>
+        </div>
+        <details class="notes">
+          <summary>Все три макета</summary>
+          <figure class="case-shot">
+          <picture>
+            <source type="image/webp" srcset="../../../assets/cases/cru-event-page-900.webp 900w, ../../../assets/cases/cru-event-page-1800.webp 1800w" sizes="(max-width: 1168px) 100vw, 1120px">
+            <img src="../../../assets/cases/cru-event-page-900.jpg"
+                 srcset="../../../assets/cases/cru-event-page-900.jpg 900w, ../../../assets/cases/cru-event-page-1800.jpg 1800w"
+                 sizes="(max-width: 1168px) 100vw, 1120px"
+                 alt="Страница отдельного события Cloud.ru на трёх ширинах: хлебные крошки, теги формата, заголовок, дата, кнопка регистрации с живым счётчиком записавшихся и картинка события, которая на узких экранах уходит под кнопку."
+                 width="1800" height="543" loading="lazy" decoding="async">
+          </picture>
+          <figcaption class="case-caption">На&nbsp;узком экране иллюстрация уходит под&nbsp;кнопку регистрации.</figcaption>
+        </figure>
+        </details>
+      </div>
     </section>
 
     <section class="case-section chapter wide" id="awards">
@@ -301,5 +409,6 @@
 </div>
 
 <script src="../../../assets/app.js"></script>
+<script src="../../../assets/cloud.js"></script>
 </body>
 </html>

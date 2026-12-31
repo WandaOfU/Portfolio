@@ -48,6 +48,7 @@
 </script>
 <link rel="stylesheet" href="../../assets/styles.css">
 <link rel="stylesheet" href="../../assets/feature.css">
+<link rel="stylesheet" href="../../assets/cloud.css">
 </head>
 <body>
 <div class="shell" id="view-case">
@@ -107,6 +108,8 @@
 
     <nav class="case-toc mono" aria-label="Case sections">
       <a href="#blog" class="link-hover">AI summary</a>
+      <a href="#subscription" class="link-hover">Subscriptions</a>
+      <a href="#popular" class="link-hover">Popular news</a>
       <a href="#events" class="link-hover">Calendar</a>
       <a href="#event-page" class="link-hover">Event</a>
       <a href="#awards" class="link-hover">Awards</a>
@@ -114,50 +117,128 @@
       <a href="#hero" class="link-hover">Covers</a>
     </nav>
 
-    <section class="case-section chapter summary" id="blog">
+    <section class="case-section chapter split" id="blog">
       <div class="chapter-copy">
         <h3 class="case-sh">How the AI summary unfolds</h3>
-        <p class="case-prose">Before reading an article, people can open a summary written by GigaChat. I specified four states for the component. It starts collapsed, shows a loading skeleton, reveals sentences as they arrive, then asks the reader to rate the result.</p>
-        <p class="case-prose">Sentences appear 700 ms apart. A gradient moves across the GigaChat mark and heading together for three seconds, then pauses for two.</p>
-        <div class="timing">
-          <header><div class="case-category mono">Timing study</div><button hidden type="button">Play</button></header>
-          <p><span>The summary sits above the article.</span> <span>Each sentence fades in separately.</span> <span>Once the last sentence appears, readers can rate the summary.</span></p>
+        <p class="case-prose">I specified four states for the GigaChat summary. Opening the panel reveals a loading skeleton for two seconds. Sentences then appear <span class="duration">700 ms</span> apart. Readers can rate the summary once the last sentence is visible.</p>
+        <div class="switch" role="group" aria-label="Summary state" hidden>
+          <button type="button" aria-pressed="false">Collapsed</button>
+          <button type="button" aria-pressed="false">Play sequence</button>
+          <button type="button" aria-pressed="true">Complete</button>
         </div>
       </div>
-      <div class="case-shots">
-        <figure class="case-shot">
-          <picture>
-            <source type="image/webp" srcset="../../assets/cases/cru-blog-summary-400.webp 400w, ../../assets/cases/cru-blog-summary-800.webp 800w" sizes="(max-width: 1168px) 100vw, 1120px">
-            <img src="../../assets/cases/cru-blog-summary-800.jpg"
-                 srcset="../../assets/cases/cru-blog-summary-400.jpg 400w, ../../assets/cases/cru-blog-summary-800.jpg 800w"
-                 sizes="(max-width: 1168px) 100vw, 1120px"
-                 alt="Three states of the Giga summary block: collapsed to a single heading row, loading with five shimmering placeholder bars, and complete with the generated recap followed by a thumbs-up and thumbs-down rating row."
-                 width="800" height="1430" loading="lazy" decoding="async">
-          </picture>
-          <figcaption class="case-caption">Three of four states are shown. The loading skeleton lasts two seconds.</figcaption>
+      <div class="cloud-study">
+        <figure class="recap">
+          <div class="recap-sheet">
+            <button type="button" class="recap-toggle" aria-expanded="true" aria-controls="recap-body" disabled>
+              <span>Article summary by GigaChat</span>
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 10 L8 5 L13 10" stroke="currentColor" fill="none" stroke-width="1.5"/></svg>
+            </button>
+            <div id="recap-body">
+              <div class="recap-loader" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+              <p><span>A <strong>virtual machine</strong> is a server that uses a physical computer’s resources.</span> <span>One computer can host several virtual machines.</span> <span>Each can run its own operating system.</span></p>
+              <p><span>When you create a machine in Cloud.ru Evolution, you choose the number of processors, memory and disk space.</span> <span>You can then connect to the server remotely.</span></p>
+              <div class="recap-rating">Rate this AI-generated summary<img src="../../assets/cases/cru-giga-vote.png" width="72" height="24" alt=""></div>
+            </div>
+          </div>
+          <figcaption class="case-caption">Sample text. The gradient sweeps across the logo and heading together for three seconds, then pauses for two.</figcaption>
         </figure>
-        <figure class="case-shot">
-          <picture>
-            <source type="image/webp" srcset="../../assets/cases/cru-blog-article-720.webp 720w, ../../assets/cases/cru-blog-article-1440.webp 1440w" sizes="(max-width: 1168px) 100vw, 1120px">
-            <img src="../../assets/cases/cru-blog-article-1440.jpg"
-                 srcset="../../assets/cases/cru-blog-article-720.jpg 720w, ../../assets/cases/cru-blog-article-1440.jpg 1440w"
-                 sizes="(max-width: 1168px) 100vw, 1120px"
-                 alt="Top of a Cloud.ru blog article: breadcrumbs, category tag, headline, lede, the collapsed Giga summary block, the hero image, then author, reading time and publication date, a row of connected services, and a table of contents."
-                 width="1440" height="2560" loading="lazy" decoding="async">
-          </picture>
-          <figcaption class="case-caption">The block sits between the lede and the hero image, before the reader has committed to the article. Below the byline, a row of connected services links the article to the products it describes.</figcaption>
-        </figure>
-        <figure class="case-shot">
-          <picture>
-            <source type="image/webp" srcset="../../assets/cases/cru-blog-catalog-800.webp 800w, ../../assets/cases/cru-blog-catalog-1600.webp 1600w" sizes="(max-width: 1168px) 100vw, 1120px">
-            <img src="../../assets/cases/cru-blog-catalog-1600.jpg"
-                 srcset="../../assets/cases/cru-blog-catalog-800.jpg 800w, ../../assets/cases/cru-blog-catalog-1600.jpg 1600w"
-                 sizes="(max-width: 1168px) 100vw, 1120px"
-                 alt="The blog catalogue at three breakpoints side by side: desktop with a lead story, paired article cards and a popular-news sidebar; tablet with the sidebar moved into the flow; and mobile as a single stacked column."
-                 width="1600" height="3605" loading="lazy" decoding="async">
-          </picture>
-          <figcaption class="case-caption">The catalogue at three widths. The popular-news rail starts as a right-hand column, rejoins the flow below the lead story at the middle width, then stacks. Article cards hold at two across until the phone, where everything goes single file.</figcaption>
-        </figure>
+        <details class="notes">
+          <summary>Article layout</summary>
+          <figure class="case-shot">
+            <picture>
+              <source type="image/webp" srcset="../../assets/cases/cru-blog-article-720.webp 720w, ../../assets/cases/cru-blog-article-1440.webp 1440w" sizes="(max-width: 1168px) 100vw, 1120px">
+              <img src="../../assets/cases/cru-blog-article-1440.jpg"
+                   srcset="../../assets/cases/cru-blog-article-720.jpg 720w, ../../assets/cases/cru-blog-article-1440.jpg 1440w"
+                   sizes="(max-width: 1168px) 100vw, 1120px"
+                   alt="Top of a Cloud.ru blog article: breadcrumbs, category tag, headline, lede, the collapsed Giga summary block, the hero image, then author, reading time and publication date, a row of connected services, and a table of contents."
+                   width="1440" height="2560" loading="lazy" decoding="async">
+            </picture>
+            <figcaption class="case-caption">Readers can open the summary between the introduction and the illustration. Links below the byline lead to the services mentioned in the article.</figcaption>
+          </figure>
+        </details>
+      </div>
+    </section>
+
+    <section class="case-section chapter reverse" id="subscription">
+      <div class="chapter-copy">
+        <h3 class="case-sh">When to offer a subscription</h3>
+        <p class="case-prose">I tied each invitation to the number of articles on the page. Social links appear beside the fourth article. A newsletter sign-up follows the ninth.</p>
+        <div class="switch" role="group" aria-label="Articles on the page" hidden>
+          <button type="button" aria-pressed="false">2</button>
+          <button type="button" aria-pressed="true">4</button>
+          <button type="button" aria-pressed="false">8</button>
+          <button type="button" aria-pressed="false">9</button>
+        </div>
+      </div>
+      <div class="cloud-study">
+        <div class="cloud-views" aria-live="polite">
+          <figure class="case-shot">
+            <img src="../../assets/cases/cru-posts-2.webp" width="824" height="410" loading="lazy" decoding="async"
+                 alt="The second article sits alone in the final row.">
+            <figcaption class="case-caption">2 articles. The last row holds a single card.</figcaption>
+          </figure>
+          <figure class="case-shot">
+            <img src="../../assets/cases/cru-posts-4.webp" width="824" height="410" loading="lazy" decoding="async"
+                 alt="The fourth article sits beside links to VK and Telegram.">
+            <figcaption class="case-caption">4 articles. Links to VK and Telegram take the second column.</figcaption>
+          </figure>
+          <figure class="case-shot">
+            <img src="../../assets/cases/cru-posts-8.webp" width="824" height="410" loading="lazy" decoding="async"
+                 alt="The eighth article ends the list without a newsletter invitation.">
+            <figcaption class="case-caption">8 articles. The newsletter sign-up is still hidden.</figcaption>
+          </figure>
+          <figure class="case-shot">
+            <img src="../../assets/cases/cru-posts-9.webp" width="824" height="692" loading="lazy" decoding="async"
+                 alt="A full-width newsletter sign-up appears below articles eight and nine.">
+            <figcaption class="case-caption">9 articles. The newsletter sign-up spans both columns.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section chapter split" id="popular">
+      <div class="chapter-copy">
+        <h3 class="case-sh">Where the sidebar goes</h3>
+        <p class="case-prose">On desktop, popular news sits to the right of the lead story. On tablets and phones, I moved it into the feed after the fourth article and the social links.</p>
+        <div class="switch" role="group" aria-label="Catalogue width in the design" hidden>
+          <button type="button" aria-pressed="true">1440 px</button>
+          <button type="button" aria-pressed="false">768 px</button>
+          <button type="button" aria-pressed="false">360 px</button>
+        </div>
+      </div>
+      <div class="cloud-study">
+        <div class="cloud-views" aria-live="polite">
+          <figure class="case-shot" data-region="656 15 294 552">
+            <img src="../../assets/cases/cru-news-1440.webp" width="968" height="1020" loading="lazy" decoding="async"
+                 alt="Popular headlines in a separate column beside the article cards.">
+            <figcaption class="case-caption">The sidebar has room for all six headlines.</figcaption>
+          </figure>
+          <figure class="case-shot" data-region="16 256 505 135">
+            <img src="../../assets/cases/cru-news-768.webp" width="534" height="410" loading="lazy" decoding="async"
+                 alt="Three headlines share a row below the fourth story and the social links.">
+            <figcaption class="case-caption">On a tablet, the list becomes a single row of three headlines.</figcaption>
+          </figure>
+          <figure class="case-shot" data-region="8 326 161 169">
+            <img src="../../assets/cases/cru-news-360.webp" width="177" height="500" loading="lazy" decoding="async"
+                 alt="On a phone, the news follows the social links in a single column.">
+            <figcaption class="case-caption">On a phone, the same three headlines stack vertically.</figcaption>
+          </figure>
+        </div>
+        <details class="notes">
+          <summary>Full catalogue</summary>
+          <figure class="case-shot">
+            <picture>
+              <source type="image/webp" srcset="../../assets/cases/cru-blog-catalog-800.webp 800w, ../../assets/cases/cru-blog-catalog-1600.webp 1600w" sizes="(max-width: 1168px) 100vw, 1120px">
+              <img src="../../assets/cases/cru-blog-catalog-1600.jpg"
+                   srcset="../../assets/cases/cru-blog-catalog-800.jpg 800w, ../../assets/cases/cru-blog-catalog-1600.jpg 1600w"
+                   sizes="(max-width: 1168px) 100vw, 1120px"
+                   alt="The blog catalogue at three breakpoints side by side: desktop with a lead story, paired article cards and a popular-news sidebar; tablet with the sidebar moved into the flow; and mobile as a single stacked column."
+                   width="1600" height="3605" loading="lazy" decoding="async">
+            </picture>
+            <figcaption class="case-caption">Article cards appear in pairs on desktop and tablet, then form a single column on phones.</figcaption>
+          </figure>
+        </details>
       </div>
     </section>
 
@@ -181,20 +262,47 @@
 
     <section class="case-section chapter wide" id="event-page">
       <div class="chapter-copy">
-        <h3 class="case-sh">Event page</h3>
-        <p class="case-prose">The format and date come before the registration action. On smaller screens the button moves above the artwork.</p>
+        <h3 class="case-sh">Registration comes first</h3>
+        <p class="case-prose">The format and date help visitors decide whether to attend. On smaller screens, I placed registration just below those details so visitors can sign up before scrolling past the artwork.</p>
+        <div class="switch" role="group" aria-label="Event page layout" hidden>
+          <button type="button" aria-pressed="true">Desktop</button>
+          <button type="button" aria-pressed="false">Tablet</button>
+          <button type="button" aria-pressed="false">Phone</button>
+        </div>
       </div>
-      <figure class="case-shot">
-        <picture>
-          <source type="image/webp" srcset="../../assets/cases/cru-event-page-900.webp 900w, ../../assets/cases/cru-event-page-1800.webp 1800w" sizes="(max-width: 1168px) 100vw, 1120px">
-          <img src="../../assets/cases/cru-event-page-900.jpg"
-               srcset="../../assets/cases/cru-event-page-900.jpg 900w, ../../assets/cases/cru-event-page-1800.jpg 1800w"
-               sizes="(max-width: 1168px) 100vw, 1120px"
-               alt="A single Cloud.ru event page at three breakpoints: breadcrumbs, format tags, title, date, a registration button with a live registration count, and the event image, which moves below the button on narrower screens."
-               width="1800" height="543" loading="lazy" decoding="async">
-        </picture>
-        <figcaption class="case-caption">The image outranks the button on desktop and yields to it on mobile.</figcaption>
-      </figure>
+      <div class="cloud-study">
+        <div class="cloud-views" aria-live="polite">
+          <figure class="case-shot" data-region="65 186 95 29">
+            <img src="../../assets/cases/cru-register-desktop.webp" width="855" height="237" loading="lazy" decoding="async"
+                 alt="Webinar page with the date, registration button and attendee count on the left and artwork on the right.">
+            <figcaption class="case-caption">The attendee count sits next to the button.</figcaption>
+          </figure>
+          <figure class="case-shot" data-region="17 189 420 29">
+            <img src="../../assets/cases/cru-register-tablet.webp" width="455" height="424" loading="lazy" decoding="async"
+                 alt="The attendee count moves above the registration button and the illustration sits below it.">
+            <figcaption class="case-caption">On a tablet, the count moves above a full-width button.</figcaption>
+          </figure>
+          <figure class="case-shot" data-region="8 243 196 30">
+            <img src="../../assets/cases/cru-register-phone.webp" width="212" height="410" loading="lazy" decoding="async"
+                 alt="The mobile headline wraps onto several lines. Registration still appears above the illustration.">
+            <figcaption class="case-caption">Even with a longer headline, the button stays above the artwork.</figcaption>
+          </figure>
+        </div>
+        <details class="notes">
+          <summary>All three layouts</summary>
+          <figure class="case-shot">
+          <picture>
+            <source type="image/webp" srcset="../../assets/cases/cru-event-page-900.webp 900w, ../../assets/cases/cru-event-page-1800.webp 1800w" sizes="(max-width: 1168px) 100vw, 1120px">
+            <img src="../../assets/cases/cru-event-page-900.jpg"
+                 srcset="../../assets/cases/cru-event-page-900.jpg 900w, ../../assets/cases/cru-event-page-1800.jpg 1800w"
+                 sizes="(max-width: 1168px) 100vw, 1120px"
+                 alt="A single Cloud.ru event page at three breakpoints: breadcrumbs, format tags, title, date, a registration button with a live registration count, and the event image, which moves below the button on narrower screens."
+                 width="1800" height="543" loading="lazy" decoding="async">
+          </picture>
+          <figcaption class="case-caption">On narrower screens the illustration moves below the registration button.</figcaption>
+        </figure>
+        </details>
+      </div>
     </section>
 
     <section class="case-section chapter wide" id="awards">
@@ -299,5 +407,6 @@
 </div>
 
 <script src="../../assets/app.js"></script>
+<script src="../../assets/cloud.js"></script>
 </body>
 </html>

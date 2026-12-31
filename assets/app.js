@@ -86,48 +86,61 @@
     }
   }
 
-  const clip = document.querySelector('.still video');
-  if (clip) {
-    const control = clip.closest('figure').querySelector('.replay');
-    const label = () => {
-      control.textContent = !clip.paused ? (RU ? 'Пауза' : 'Pause')
-        : clip.ended ? (RU ? 'Повторить' : 'Replay')
-        : clip.currentTime ? (RU ? 'Продолжить' : 'Resume') : (RU ? 'Смотреть' : 'Play');
-    };
-    const play = () => { if (!reduceMotion) clip.play().catch(label); };
-    control.hidden = false;
-    label();
-    control.addEventListener('click', () => clip.paused ? play() : clip.pause());
-    ['play', 'pause', 'ended'].forEach(event => clip.addEventListener(event, label));
-    clip.addEventListener('error', () => { control.hidden = true; });
-    motion.addEventListener('change', () => { if (reduceMotion) clip.pause(); });
-    if ('IntersectionObserver' in window) {
-      let started = false;
-      const observer = new IntersectionObserver(([entry]) => {
-        if (!entry.isIntersecting) clip.pause();
-        else if (!started && entry.intersectionRatio >= .35) { started = true; play(); }
-      }, { threshold: .35 });
-      observer.observe(clip);
-    }
-  }
+  // The frame itself is the playback target. Remember a deliberate stop
+  // separately from pausing when the page or the video leaves view.
+  document.querySelectorAll('video[loop]').forEach(video => {
+    const frame = video.parentElement;
+    const label = frame.getAttribute('aria-label') || video.getAttribute('aria-label');
+    const originalRole = frame.getAttribute('role');
+    let inView = !('IntersectionObserver' in window);
+    let stopped = false;
 
-  const example = document.querySelector('.timing');
-  if (example) {
-    const play = example.querySelector('button');
-    const start = play.textContent;
-    const stop = () => {
-      example.classList.remove('playing');
-      play.textContent = start;
-    };
-    play.hidden = false;
-    play.addEventListener('click', () => {
-      if (reduceMotion || example.classList.contains('playing')) return stop();
-      example.classList.add('playing');
-      play.textContent = RU ? 'Остановить' : 'Stop';
+    function describe() {
+      if (reduceMotion || video.error) {
+        frame.removeAttribute('tabindex');
+        if (originalRole) frame.setAttribute('role', originalRole);
+        else frame.removeAttribute('role');
+        frame.setAttribute('aria-label', label);
+        return;
+      }
+      const action = video.paused
+        ? (RU ? 'Воспроизвести видео' : 'Play video')
+        : (RU ? 'Приостановить видео' : 'Pause video');
+      frame.setAttribute('role', 'button');
+      frame.tabIndex = 0;
+      frame.setAttribute('aria-label', action + '. ' + label);
+    }
+
+    function sync() {
+      if (stopped || reduceMotion || document.hidden || !inView) video.pause();
+      else video.play().catch(describe);
+      describe();
+    }
+
+    function toggle() {
+      if (reduceMotion || video.error) return;
+      stopped = !video.paused;
+      if (!stopped) inView = true;
+      sync();
+    }
+    frame.addEventListener('click', toggle);
+    frame.addEventListener('keydown', event => {
+      if (event.key !== ' ' && event.key !== 'Enter') return;
+      event.preventDefault();
+      if (!event.repeat) toggle();
     });
-    example.querySelector('span:last-child').addEventListener('animationend', stop);
-    motion.addEventListener('change', stop);
-  }
+    ['play', 'pause', 'error'].forEach(type => video.addEventListener(type, describe));
+    motion.addEventListener('change', sync);
+    document.addEventListener('visibilitychange', sync);
+    window.addEventListener('pageshow', sync);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        inView = entry.isIntersecting;
+        sync();
+      }).observe(video);
+    }
+    sync();
+  });
 
   /* ---------- case screens: click to enlarge ---------- */
   const shots = [...document.querySelectorAll('.case-shot img')];
@@ -567,43 +580,6 @@
     window.addEventListener('pageswap', (e) => {
       if (e.viewTransition) e.viewTransition.finished.finally(() => claim(null));
     });
-  }
-
-  /* ---------- the portrait plate: the loop, and the way to stop it ---------- */
-  // The clip loops, which is motion nobody asked for — so WCAG 2.2.2 wants a
-  // mechanism to stop it. The button lives in the markup but ships `hidden`:
-  // revealed only here, so a page without script never offers a control that
-  // could not work. Under reduced motion the video never plays and CSS keeps
-  // the button hidden too; there is nothing to stop.
-  const plateVideo = document.querySelector('.plate-media');
-  const platePause = document.querySelector('.plate-pause');
-  if (plateVideo && platePause) {
-    const T2 = RU
-      ? { pause: 'Остановить портрет', play: 'Запустить портрет' }
-      : { pause: 'Pause the portrait', play: 'Play the portrait' };
-
-    const paint = () => {
-      const playing = !plateVideo.paused;
-      // A class, not `hidden` — see the note in the stylesheet.
-      platePause.classList.toggle('is-paused', !playing);
-      platePause.setAttribute('aria-label', playing ? T2.pause : T2.play);
-    };
-
-    const syncPortrait = () => {
-      platePause.hidden = motion.matches;
-      if (motion.matches) plateVideo.pause();
-      else plateVideo.play().catch(paint);
-    };
-    motion.addEventListener('change', syncPortrait);
-    syncPortrait();
-    platePause.addEventListener('click', () => {
-      if (plateVideo.paused) plateVideo.play().catch(() => {}); else plateVideo.pause();
-    });
-    // Autoplay can be refused (a data saver, a per-site setting), so the label
-    // follows the element's real state rather than what we asked it to do.
-    plateVideo.addEventListener('play', paint);
-    plateVideo.addEventListener('pause', paint);
-    paint();
   }
 
   /* ---------- the name: gooey blur that answers the pointer ---------- */

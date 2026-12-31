@@ -124,8 +124,6 @@
 .chapter-copy > * { min-width: 0; }
 .chapter .case-shot { min-width: 0; }
 .chapter .case-caption { text-wrap: pretty; }
-.chapter .timing { grid-column: auto; }
-.chapter .timing .case-category { grid-column: auto; }
 /* Keep the Russian title and its leading nonbreaking word together. */
 .award:lang(ru) #admin .case-sh { font-size: min(4rem, 10cqi); }
 .award:lang(ru) #badge .case-sh { font-size: min(var(--text-subheading-size), 11.5cqi); }
@@ -133,26 +131,25 @@
   .case .chapter.split { grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 48px; }
   .case .chapter.reverse { grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); gap: 48px; }
   .chapter.reverse .chapter-copy { grid-area: 1 / 2; }
-  .chapter:not(.wide):not(.summary) .chapter-copy { position: sticky; top: calc(var(--toc-h, 62px) + 24px); }
+  .chapter:not(.wide) .chapter-copy { position: sticky; top: calc(var(--toc-h, 62px) + 24px); }
   .chapter:not(.wide) .case-sh { font-size: clamp(2rem, 4vw, 4rem); }
-  .chapter.wide .chapter-copy, .chapter.summary .chapter-copy {
+  .chapter.wide .chapter-copy {
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     gap: 16px 48px;
   }
-  .chapter:is(.wide, .summary) .chapter-copy > :not(.case-sh) { grid-column: 2; }
-  .chapter:is(.wide, .summary) .chapter-copy .case-sh { grid-row: 1 / span 2; }
+  .chapter.wide .chapter-copy > :not(.case-sh) { grid-column: 2; }
+  .chapter.wide .chapter-copy .case-sh { grid-row: 1 / span 2; }
   .award:lang(ru) #badge .case-sh { font-size: min(var(--text-subheading-size), calc((100cqi - 48px) * .047)); }
 }
 @media screen {
   /* Limit long exports to the decision at the top. Zoom preserves the page. */
-  .cloud :is(#events, #awards, #blog .case-shot:last-child) picture {
+  .cloud :is(#events, #awards) picture {
     position: relative;
     overflow: hidden;
     aspect-ratio: 1 / 1.1;
   }
-  .cloud #blog .case-shot:last-child picture { aspect-ratio: 1.65; }
   .cloud #awards [data-shape="phone"] picture { aspect-ratio: 1 / 3.3; }
-  .cloud :is(#events, #awards, #blog .case-shot:last-child) picture img { position: absolute; inset: 0; }
+  .cloud :is(#events, #awards) picture img { position: absolute; inset: 0; }
 }
 @media (max-width: 700px) {
   .brief .case-lede .case-category { display: block; text-align: left; max-width: none; }

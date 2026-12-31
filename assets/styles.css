@@ -630,65 +630,19 @@ html.vt .shell > footer {
   mix-blend-mode: multiply;
   pointer-events: none;
 }
-/* WCAG 2.2.2: motion that starts on its own and runs past five seconds needs
-   a way to stop it, and a loop runs forever. So the loop ships WITH a control
-   rather than without one — the two are not separable. Quiet at rest, full
-   strength on hover or focus, always in the tab order. `hidden` in the markup:
-   app.js reveals it, so a scriptless page never shows a button that cannot
-   work. */
-.plate-pause {
+:is(.plate-figure, .still)[role="button"] { cursor: pointer; }
+:is(.plate-figure, .still)[role="button"]:focus-visible::after {
+  content: "";
   position: absolute;
-  right: 0;
-  bottom: 0;
-  z-index: 2;
-  width: 44px;
-  height: 44px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  /* 1px, the system's only border weight. The clip moves, so at some frames the
-     halftone behind this is bright green — the hairline is what keeps a green
-     control legible against a green field. */
-  border: 1px solid #2b0044;
-  /* Solid, at full strength, in the accent. The first version was a .55-opacity
-     dark square on a dark halftone: present in the DOM, hit-testable, and
-     invisible to a human being — which is not a mechanism to stop anything.
-     It sits ON the plate deliberately, so it is unambiguous which thing it
-     stops. */
-  background: var(--c-green);
-  color: #2b0044;
-  cursor: pointer;
-  transition: transform .1s var(--ease-spring);
+  inset: 4px;
+  pointer-events: none;
+  outline: 2px solid var(--theme-accent);
+  border: 1px solid var(--theme-bg);
 }
-/* The icon swaps through a class, NOT the `hidden` attribute. `hidden` is an
-   HTML attribute mapped to display:none by the HTML UA stylesheet, and SVG
-   elements are not HTML: setting `.hidden` on an <rect> writes a JS expando
-   and paints nothing differently. Both glyphs were drawn on top of each other
-   and the control never acknowledged a press. */
-.plate-pause[hidden] { display: none; }
-.plate-pause svg { width: 14px; height: 14px; fill: currentColor; }
-.plate-pause .play-tri { display: none; }
-.plate-pause .pause-bars { display: inline; }
-.plate-pause.is-paused .play-tri { display: inline; }
-.plate-pause.is-paused .pause-bars { display: none; }
-.plate-pause:focus-visible { outline: 2px solid #2b0044; outline-offset: -4px; }
-/* .97, not the .94 this pressed to until 2026-09-11: on a 28px control that
-   read as a flinch rather than as a press. Subtle is the point — the band for
-   press feedback is .95 to .98. The .1s it runs at is unchanged and is the
-   timing every other press on the site uses. */
-.plate-pause:active { transform: scale(.97); }
-
-/* The clip loops. Looping is a deliberate exception to The Nothing
-   Moves Unbidden Rule — the one surface on the site that moves without being
-   asked — and it is only shippable because the control above exists and
-   because reduced motion stops it entirely. */
 @media (prefers-reduced-motion: reduce) {
   /* Never plays. The poster frame is already the composition. */
   .plate-media { display: none; }
   .plate { background-image: url(portrait-poster.png); background-size: cover; }
-  /* Nothing to pause when nothing plays. */
-  .plate-pause { display: none !important; }
 }
 .cover-lines { display: grid; gap: 24px; justify-items: start; }
 .tagline {
@@ -1295,18 +1249,7 @@ html.vt .tagline .line { animation: none; opacity: 1; transform: none; }
   .opener .case-caption:has(.replay:not([hidden])) { flex-direction: column; gap: 4px; }
   .replay { text-align: left; }
 }
-/* The text stays in flow throughout the opt-in timing example. */
-.timing {
-  border-block: 1px solid var(--theme-hairline);
-  padding-block: 12px 24px;
-  max-width: 720px;
-  display: grid;
-  gap: 16px;
-}
-@media (min-width: 701px) { .timing { grid-column: 2; } }
-.timing header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; }
-.timing p { margin: 0; line-height: 1.5; font-size: 1.125rem; }
-:is(.timing button, .replay) {
+.replay {
   min-height: 44px;
   font: inherit;
   background: transparent;
@@ -1318,27 +1261,14 @@ html.vt .tagline .line { animation: none; opacity: 1; transform: none; }
   text-underline-offset: 4px;
   cursor: pointer;
 }
-:is(.timing button, .replay):focus-visible { outline: 2px solid var(--theme-accent); outline-offset: 2px; }
-@media (hover: hover) { :is(.timing button, .replay):hover { color: var(--theme-accent); } }
+.replay:focus-visible { outline: 2px solid var(--theme-accent); outline-offset: 2px; }
+@media (hover: hover) { .replay:hover { color: var(--theme-accent); } }
 @media screen and (prefers-reduced-motion: no-preference) {
-  :is(.timing button, .replay) { transition: transform .25s var(--ease-spring), color .25s var(--ease-spring); }
-  @media (hover: hover) { :is(.timing button, .replay):hover { transform: translateY(-4px); } }
-  :is(.timing button, .replay):active { transform: scale(.99); transition-duration: .1s; }
-  .timing.playing p { position: relative; }
-  .timing.playing p::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: repeating-linear-gradient(transparent 0 6px, var(--theme-hairline) 6px 21px, transparent 21px 27px);
-    animation: load-lines 2s both;
-  }
-  .timing.playing span { animation: sentence .3s var(--ease-spring) 2s both; }
-  .timing.playing span:nth-child(2) { animation-delay: 2.7s; }
-  .timing.playing span:nth-child(3) { animation-delay: 3.4s; }
-  @keyframes load-lines { 0%, 50%, 90% { opacity: 1; } 25%, 75% { opacity: .5; } 100% { opacity: 0; } }
-  @keyframes sentence { from { opacity: 0; } to { opacity: 1; } }
+  .replay { transition: transform .25s var(--ease-spring), color .25s var(--ease-spring); }
+  @media (hover: hover) { .replay:hover { transform: translateY(-4px); } }
+  .replay:active { transform: scale(.99); transition-duration: .1s; }
 }
-@media print, (prefers-reduced-motion: reduce) { :is(.timing button, .replay) { display: none; } }
+@media print, (prefers-reduced-motion: reduce) { .replay { display: none; } }
 
 /* Paired statement + explanation: the lead-in carries weight, the body recedes.
    Both sentence case — these are prose, not labels. */

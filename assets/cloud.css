@@ -1,0 +1,172 @@
+/* Each comparison uses the case's existing switch and zoom controls. */
+.cloud .switch { gap: 4px 20px; }
+.cloud-study, .cloud-views { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.cloud-study { width: 100%; justify-self: center; }
+.cloud #blog .cloud-study { max-width: 720px; }
+.cloud #event-page .cloud-study { max-width: 1020px; }
+.cloud #popular .cloud-study { max-width: 580px; }
+.cloud .notes summary { width: fit-content; list-style: none; display: flex; align-items: center; gap: 12px; }
+.cloud .notes summary::-webkit-details-marker { display: none; }
+.cloud .notes summary::after {
+  content: "";
+  width: 12px;
+  height: 12px;
+  background: linear-gradient(currentColor 0 0) center / 100% 1px no-repeat,
+              linear-gradient(currentColor 0 0) center / 1px 100% no-repeat;
+}
+.cloud .notes[open] summary::after { background-size: 100% 1px, 0 0; }
+.cloud .duration { white-space: nowrap; }
+.cloud .notes .case-shot { margin-top: 12px; }
+.cloud-views {
+  position: relative;
+  gap: 24px;
+  justify-items: center;
+  align-items: start;
+}
+.cloud-views .case-shot { width: 100%; }
+#popular .cloud-views .case-shot:last-of-type { max-width: 214px; }
+#event-page .cloud-views .case-shot:nth-child(2) { max-width: 500px; }
+#event-page .cloud-views .case-shot:last-of-type { max-width: 244px; }
+@media screen {
+  .cloud-views.ready { gap: 0; overflow: clip; overflow-clip-margin: 6px; }
+  .cloud-views.ready .case-shot { grid-area: 1 / 1; }
+  .cloud-views.ready .case-shot[aria-hidden="true"] { visibility: hidden; pointer-events: none; }
+  .cloud-views.ready .case-shot[aria-hidden="true"] { height: 0; overflow: hidden; }
+  .cloud-views .region {
+    position: absolute;
+    pointer-events: none;
+    outline: 2px solid var(--theme-accent);
+    outline-offset: -2px;
+  }
+}
+
+/* The light surface belongs to the GigaChat example. */
+.recap { display: grid; gap: 12px; margin: 0; }
+.recap-sheet {
+  background: #fcfcfc;
+  color: #424454;
+  padding: clamp(16px, 2.4vw, 28px);
+}
+.recap-toggle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: #383949;
+  font: inherit;
+  font-weight: 700;
+  font-size: clamp(1rem, 1.45vw, 1.1875rem);
+  text-align: left;
+}
+.recap-toggle:enabled { cursor: pointer; }
+.recap-toggle:focus-visible { outline: 2px solid #383949; outline-offset: 4px; }
+.recap-toggle svg { flex: none; }
+.recap-toggle[aria-expanded="false"] svg { transform: rotate(180deg); }
+.recap-toggle span {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 28px;
+  padding-left: 36px;
+  text-wrap: balance;
+}
+.recap-toggle span::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 28px;
+  height: 28px;
+  background: currentColor;
+  mask: url('cases/cru-giga-title.png') left center / 384px 28px no-repeat;
+}
+@supports (mask-image: linear-gradient(black, black)) and (background-clip: text) {
+  .recap-toggle span, .recap-toggle span::before {
+    background-image: linear-gradient(90deg, #303342 35%, #2075a8 43%, #107859 50%, #303342 65%);
+    background-position: 50% 0;
+    background-size: 200% 100%;
+    background-color: #303342;
+  }
+  .recap-toggle span { background-clip: text; color: transparent; }
+  /* Use the original Figma lettering when the Russian label fits the panel. */
+  @media (min-width: 701px) {
+    .recap-toggle:lang(ru) span {
+      width: min(384px, 100%);
+      height: 28px;
+      overflow: hidden;
+      background-clip: border-box;
+      mask: url('cases/cru-giga-title.png') left center / contain no-repeat;
+    }
+    .recap-toggle:lang(ru) span::before { display: none; }
+  }
+}
+#recap-body {
+  position: relative;
+  overflow: hidden;
+  font-size: clamp(1rem, 1.35vw, 1.1875rem);
+  line-height: 1.47;
+  padding-top: 16px;
+}
+#recap-body p { margin: 0; }
+#recap-body p + p { margin-top: 16px; }
+.recap-rating {
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #606275;
+  font-size: .875rem;
+  line-height: 1.4;
+}
+.recap-rating img { flex: none; }
+.recap-loader { display: none; }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .recap-toggle:enabled { transition: transform .25s var(--ease-spring); }
+  @media (hover: hover) { .recap-toggle:enabled:hover { transform: translateY(-4px); color: #107859; } }
+  .recap-toggle:enabled:active { transform: scale(.99); transition-duration: .1s; }
+  .recap.playing .recap-loader {
+    display: grid;
+    gap: 8px;
+    position: absolute;
+    inset: 16px 0 auto;
+    animation: recap-loading 2s linear both;
+  }
+  .recap-loader i {
+    height: 24px;
+    background: linear-gradient(100deg, #e9e9eb 34%, #fdfdfd 50%, #e9e9eb 66%);
+    background-size: 250% 100%;
+    animation: recap-sweep 1s linear 2;
+  }
+  .recap-loader i:nth-child(2) { width: 92%; }
+  .recap-loader i:nth-child(3) { width: 97%; }
+  .recap-loader i:nth-child(4) { width: 85%; }
+  .recap-loader i:nth-child(5) { width: 60%; }
+  .recap.playing .recap-toggle span, .recap.playing .recap-toggle span::before {
+    animation: recap-wave 5s linear;
+  }
+  @keyframes recap-wave {
+    from { background-position: 150% 0; }
+    60%, to { background-position: -50% 0; }
+  }
+  @keyframes recap-sweep { from { background-position: 150% 0; } to { background-position: -50% 0; } }
+  @keyframes recap-loading { 0%, 90% { opacity: 1; } 100% { opacity: 0; } }
+}
+@media (max-width: 700px) {
+  .cloud .switch { column-gap: 16px; }
+  .cloud #popular .cloud-study { max-width: none; }
+}
+@media print {
+  .cloud .switch, .cloud-views .region, .recap-toggle svg { display: none !important; }
+  .cloud-views { height: auto !important; }
+  .recap-toggle span { color: #303342; background: none; mask: none; padding: 0; height: auto; }
+  .recap-toggle span::before { display: none; }
+  #recap-body { display: block !important; height: auto !important; }
+  #recap-body p span, .recap-rating { opacity: 1 !important; }
+  .cloud-views .case-shot { break-inside: avoid; }
+}
