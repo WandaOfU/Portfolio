@@ -764,7 +764,7 @@ html.vt .tagline .line { animation: none; opacity: 1; transform: none; }
   aspect-ratio: var(--crop);
   background: var(--theme-fill);
 }
-.index-shots picture img, .still > :is(img, video) {
+.index-shots :is(img, video), .still > :is(img, video) {
   display: block;
   object-fit: cover;
   width: 100%;
@@ -1475,6 +1475,15 @@ html.vt .tagline .line { animation: none; opacity: 1; transform: none; }
 }
 .index-shots .shot img { opacity: 0; transition: opacity .25s var(--ease-spring); }
 .index-shots .shot[data-state="ready"] img { opacity: 1; }
+.index-shots .shot video {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .index-shots .shot video.is-playing { opacity: 1; }
+}
 @media (min-width: 701px) {
   .identity { display: grid; grid-template-columns: auto 1fr; column-gap: 24px; align-items: end; }
   .identity-name { grid-column: 1; }

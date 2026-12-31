@@ -88,14 +88,17 @@
 
   // The frame itself is the playback target. Remember a deliberate stop
   // separately from pausing when the page or the video leaves view.
-  document.querySelectorAll('video[loop]').forEach(video => {
+  function setupVideo(video, previewSrc) {
     const frame = video.parentElement;
     const label = frame.getAttribute('aria-label') || video.getAttribute('aria-label');
     const originalRole = frame.getAttribute('role');
-    let inView = !('IntersectionObserver' in window);
+    const bounds = video.getBoundingClientRect();
+    let inView = !('IntersectionObserver' in window) || (bounds.bottom > 0 && bounds.top < innerHeight && bounds.height > 0);
     let stopped = false;
+    video.muted = true;
 
     function describe() {
+      if (previewSrc) return;
       if (reduceMotion || video.error) {
         frame.removeAttribute('tabindex');
         if (originalRole) frame.setAttribute('role', originalRole);
@@ -112,8 +115,13 @@
     }
 
     function sync() {
-      if (stopped || reduceMotion || document.hidden || !inView) video.pause();
-      else video.play().catch(describe);
+      const active = !stopped && !reduceMotion && !document.hidden && inView;
+      video.autoplay = active;
+      if (!active) video.pause();
+      else {
+        if (previewSrc && !video.src) video.src = previewSrc;
+        if (video.paused) video.play().catch(describe);
+      }
       describe();
     }
 
@@ -123,13 +131,19 @@
       if (!stopped) inView = true;
       sync();
     }
-    frame.addEventListener('click', toggle);
-    frame.addEventListener('keydown', event => {
-      if (event.key !== ' ' && event.key !== 'Enter') return;
-      event.preventDefault();
-      if (!event.repeat) toggle();
-    });
-    ['play', 'pause', 'error'].forEach(type => video.addEventListener(type, describe));
+    if (previewSrc) {
+      // The preview is already a link. Keep its poster until a frame is available.
+      video.addEventListener('playing', () => video.classList.add('is-playing'));
+      video.addEventListener('error', () => video.classList.remove('is-playing'));
+    } else {
+      frame.addEventListener('click', toggle);
+      frame.addEventListener('keydown', event => {
+        if (event.key !== ' ' && event.key !== 'Enter') return;
+        event.preventDefault();
+        if (!event.repeat) toggle();
+      });
+      ['play', 'pause', 'error'].forEach(type => video.addEventListener(type, describe));
+    }
     motion.addEventListener('change', sync);
     document.addEventListener('visibilitychange', sync);
     window.addEventListener('pageshow', sync);
@@ -140,7 +154,8 @@
       }).observe(video);
     }
     sync();
-  });
+  }
+  document.querySelectorAll('video[loop]').forEach(video => setupVideo(video));
 
   /* ---------- case screens: click to enlarge ---------- */
   const shots = [...document.querySelectorAll('.case-shot img')];
@@ -422,6 +437,13 @@
     };
     wide.addEventListener('change', layout);
     layout();
+    index.querySelectorAll('picture[data-video]').forEach(picture => {
+      const video = document.createElement('video');
+      video.loop = video.playsInline = video.defaultMuted = true;
+      video.preload = 'none';
+      picture.after(video);
+      setupVideo(video, picture.dataset.video);
+    });
   }
 
   /* ---------- case study section tabs ---------- */

@@ -77,7 +77,7 @@
 
     <figure class="opener detail-awardme">
       <div class="spread">
-        <div class="still"><video muted loop playsinline preload="none" width="720" height="960" poster="../../assets/editorial/awardme.webp" src="../../assets/editorial/awardme.mp4" aria-label="A pixel heart in enamel on a jacket lapel."></video></div>
+        <div class="still"><video autoplay muted loop playsinline preload="metadata" width="720" height="960" poster="../../assets/editorial/awardme.webp" src="../../assets/editorial/awardme.mp4" aria-label="A pixel heart in enamel on a jacket lapel."></video></div>
         <div class="cover-text">
           <p class="case-prose">I designed how companies issue skill badges and how people share them. Anyone can check who issued a badge, when, and what it took to earn it.</p>
           <a class="jump link-hover" href="#creation">Creating a badge<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 2v15m-7-7 7 7 7-7"/></svg></a>
@@ -114,40 +114,67 @@
       <a href="#profile" class="link-hover">Profile</a>
     </nav>
 
-    <section class="case-section chapter split" id="creation">
+    <section class="case-section chapter split" id="creation" data-compare>
       <div class="chapter-copy">
         <h3 class="case-sh">Choosing the audience first</h3>
-        <p class="case-prose">Authors choose visibility before writing the title and description. A badge for colleagues can use familiar terms. A public one has to make sense to a stranger. A preview lets authors check their wording before they publish.</p>
+        <p class="case-prose">The original form asked for artwork first. A switch underneath made the badge public. I moved the audience choice above the title so authors could decide how to describe the badge. A colleague might recognise an internal name that would puzzle a recruiter.</p>
+        <div class="switch" role="group" aria-label="Badge visibility" hidden>
+          <button type="button" aria-pressed="false">Before</button>
+          <button type="button" aria-pressed="true">After</button>
+        </div>
       </div>
-      <figure class="case-shot">
-        <picture>
-          <source type="image/webp" srcset="../../assets/cases/awardme-create-900.webp 900w, ../../assets/cases/awardme-create-1440.webp 1440w" sizes="(max-width: 1168px) 100vw, 1120px">
-          <img src="../../assets/cases/awardme-create-900.jpg"
-               srcset="../../assets/cases/awardme-create-900.jpg 900w, ../../assets/cases/awardme-create-1440.jpg 1440w"
-               sizes="(max-width: 1168px) 100vw, 1120px"
-               alt="AwardMe badge creation form, step one of three, with visibility options described in full sentences, name and description fields with character counters, and an image upload."
-               width="1440" height="1050" loading="lazy" decoding="async">
-        </picture>
-        <figcaption class="case-caption">Both options explain who will see the badge.</figcaption>
-      </figure>
+      <div class="versions">
+        <figure class="case-shot version">
+          <picture>
+            <img src="../../assets/cases/awardme-create-before.webp" width="1211" height="1294" loading="lazy" decoding="async"
+                 alt="Original AwardMe form with a public visibility switch below the uploaded badge image.">
+          </picture>
+          <figcaption class="case-caption"><span class="mono">Before</span> The visibility switch sat below the artwork.</figcaption>
+        </figure>
+        <figure class="case-shot version">
+          <picture>
+            <source type="image/webp" srcset="../../assets/cases/awardme-create-900.webp 900w, ../../assets/cases/awardme-create-1440.webp 1440w" sizes="(max-width: 1168px) 100vw, 1120px">
+            <img src="../../assets/cases/awardme-create-900.jpg"
+                 srcset="../../assets/cases/awardme-create-900.jpg 900w, ../../assets/cases/awardme-create-1440.jpg 1440w"
+                 sizes="(max-width: 1168px) 100vw, 1120px"
+                 alt="AwardMe badge creation form, step one of three, with visibility options described in full sentences, name and description fields with character counters, and an image upload."
+                 width="1440" height="1050" loading="lazy" decoding="async">
+          </picture>
+          <figcaption class="case-caption"><span class="mono">After</span> Authors can see both audiences and what each option means.</figcaption>
+        </figure>
+      </div>
     </section>
 
-    <section class="case-section chapter wide" id="badge">
+    <section class="case-section chapter wide" id="badge" data-compare>
       <div class="chapter-copy">
         <h3 class="case-sh">What a badge proves</h3>
-        <p class="case-prose">AwardMe uses Open Badges. Each credential carries its issuer, criteria, evidence and issue date. A hiring manager following a link from a CV can check the credential without knowing the company’s internal awards system.</p>
+        <p class="case-prose">AwardMe uses the Open Badges standard. I put the issuer under the badge title and moved skills just below the description so a recruiter opening a link from a CV can see who awarded the badge and why.</p>
+        <div class="switch" role="group" aria-label="Public badge page" hidden>
+          <button type="button" aria-pressed="false">Before</button>
+          <button type="button" aria-pressed="false">After</button>
+          <button type="button" data-pair aria-pressed="true">Compare</button>
+        </div>
       </div>
-      <figure class="case-shot">
-        <picture>
-          <source type="image/webp" srcset="../../assets/cases/awardme-badge-900.webp 900w, ../../assets/cases/awardme-badge-1440.webp 1440w" sizes="(max-width: 1168px) 100vw, 1120px">
-          <img src="../../assets/cases/awardme-badge-900.jpg"
-               srcset="../../assets/cases/awardme-badge-900.jpg 900w, ../../assets/cases/awardme-badge-1440.jpg 1440w"
-               sizes="(max-width: 1168px) 100vw, 1120px"
-               alt="AwardMe public badge page showing the badge artwork, its issuing organisation, description, related skills and the conditions for earning it."
-               width="1440" height="1044" loading="lazy" decoding="async">
-        </picture>
-        <figcaption class="case-caption">The requirements show what someone had to do to earn the badge.</figcaption>
-      </figure>
+      <div class="versions">
+        <figure class="case-shot version">
+          <picture>
+            <img src="../../assets/cases/awardme-badge-before.webp" width="1253" height="1294" loading="lazy" decoding="async"
+                 alt="Cloud.ru Cloud Fundamentals badge with a description, criteria, a resource link and tags at the bottom.">
+          </picture>
+          <figcaption class="case-caption"><span class="mono">Before</span> Tags followed the criteria and the external link.</figcaption>
+        </figure>
+        <figure class="case-shot version">
+          <picture>
+            <source type="image/webp" srcset="../../assets/cases/awardme-badge-900.webp 900w, ../../assets/cases/awardme-badge-1440.webp 1440w" sizes="(max-width: 1168px) 100vw, 1120px">
+            <img src="../../assets/cases/awardme-badge-900.jpg"
+                 srcset="../../assets/cases/awardme-badge-900.jpg 900w, ../../assets/cases/awardme-badge-1440.jpg 1440w"
+                 sizes="(max-width: 1168px) 100vw, 1120px"
+                 alt="AwardMe public badge page showing the badge artwork, its issuing organisation, description, related skills and the conditions for earning it."
+                 width="1440" height="1044" loading="lazy" decoding="async">
+          </picture>
+          <figcaption class="case-caption"><span class="mono">After</span> Skills sit under the description. Each requirement has its own line.</figcaption>
+        </figure>
+      </div>
     </section>
 
     <section class="case-section chapter split" id="verification">
@@ -231,23 +258,36 @@
       </div>
     </section>
 
-    <section class="case-section chapter wide" id="organisation">
+    <section class="case-section chapter wide" id="organisation" data-compare>
       <div class="chapter-copy">
         <h3 class="case-sh">Organisation page</h3>
-        <p class="case-prose">An organisation page has to hold at two very different scales: a company with six badges and one with several hundred. Tabs separate badges from collections so neither list dilutes the other, and search, sorting and pagination are present on the first screen, because retrofitting them once the list grows would mean redesigning the grid.</p>
-        <p class="case-prose">The organisation's own description sits above the tabs. For a visitor who arrived from a badge link, the company is the context that makes the credential legible.</p>
+        <p class="case-prose">Cloud.ru already had separate tabs for badges and collections. The badge tab held one long grid. I added a search field scoped to the organisation, a sort control and page numbers so visitors could find a particular badge or browse recent ones.</p>
+        <div class="switch" role="group" aria-label="Organisation catalogue" hidden>
+          <button type="button" aria-pressed="false">Before</button>
+          <button type="button" aria-pressed="false">After</button>
+          <button type="button" data-pair aria-pressed="true">Compare</button>
+        </div>
       </div>
-      <figure class="case-shot">
-        <picture>
-          <source type="image/webp" srcset="../../assets/cases/awardme-company-900.webp 900w, ../../assets/cases/awardme-company-1440.webp 1440w" sizes="(max-width: 1168px) 100vw, 1120px">
-          <img src="../../assets/cases/awardme-company-900.jpg"
-               srcset="../../assets/cases/awardme-company-900.jpg 900w, ../../assets/cases/awardme-company-1440.jpg 1440w"
-               sizes="(max-width: 1168px) 100vw, 1120px"
-               alt="AwardMe organisation page for Cloud.ru with tabs for badges and collections, search, sorting and a paginated grid of badges."
-               width="1440" height="1102" loading="lazy" decoding="async">
-        </picture>
-        <figcaption class="case-caption">Built for hundreds of badges: search and sorting are there from the start.</figcaption>
-      </figure>
+      <div class="versions">
+        <figure class="case-shot version">
+          <picture>
+            <img src="../../assets/cases/awardme-company-before.webp" width="1021" height="4096" loading="lazy" decoding="async"
+                 alt="Original Cloud.ru page with separate tabs for badges and collections and a long three-column grid.">
+          </picture>
+          <figcaption class="case-caption"><span class="mono">Before</span> The entire catalogue was on one page. Open the image to see the full list.</figcaption>
+        </figure>
+        <figure class="case-shot version">
+          <picture>
+            <source type="image/webp" srcset="../../assets/cases/awardme-company-900.webp 900w, ../../assets/cases/awardme-company-1440.webp 1440w" sizes="(max-width: 1168px) 100vw, 1120px">
+            <img src="../../assets/cases/awardme-company-900.jpg"
+                 srcset="../../assets/cases/awardme-company-900.jpg 900w, ../../assets/cases/awardme-company-1440.jpg 1440w"
+                 sizes="(max-width: 1168px) 100vw, 1120px"
+                 alt="AwardMe organisation page for Cloud.ru with tabs for badges and collections, search, sorting and a paginated grid of badges."
+                 width="1440" height="1102" loading="lazy" decoding="async">
+          </picture>
+          <figcaption class="case-caption"><span class="mono">After</span> Visitors can search within the catalogue or sort by recency.</figcaption>
+        </figure>
+      </div>
     </section>
 
     <section class="case-section chapter split" id="admin">
@@ -332,6 +372,7 @@
 </div>
 
 <script src="../../assets/app.js"></script>
+<script src="../../assets/ask.js"></script>
 <script src="../../assets/awardme.js"></script>
 </body>
 </html>

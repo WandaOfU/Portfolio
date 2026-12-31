@@ -79,7 +79,7 @@
 
     <figure class="opener detail-awardme">
       <div class="spread">
-        <div class="still"><video muted loop playsinline preload="none" width="720" height="960" poster="../../../assets/editorial/awardme.webp" src="../../../assets/editorial/awardme.mp4" aria-label="Эмалевый значок с пиксельным сердцем на лацкане пиджака."></video></div>
+        <div class="still"><video autoplay muted loop playsinline preload="metadata" width="720" height="960" poster="../../../assets/editorial/awardme.webp" src="../../../assets/editorial/awardme.mp4" aria-label="Эмалевый значок с пиксельным сердцем на лацкане пиджака."></video></div>
         <div class="cover-text">
           <p class="case-prose">Я&nbsp;спроектировал сервис, где компании выдают бейджи за&nbsp;навыки. Сотрудник может поделиться бейджем, а&nbsp;работодатель&nbsp;— проверить, кто его выдал и&nbsp;за&nbsp;что.</p>
           <a class="jump link-hover" href="#creation">Как&nbsp;создать бейдж<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 2v15m-7-7 7 7 7-7"/></svg></a>
@@ -116,40 +116,67 @@
       <a href="#profile" class="link-hover">Профиль</a>
     </nav>
 
-    <section class="case-section chapter split" id="creation">
+    <section class="case-section chapter split" id="creation" data-compare>
       <div class="chapter-copy">
         <h3 class="case-sh">Почему видимость идёт первой</h3>
-        <p class="case-prose">Сначала автор выбирает, кто увидит бейдж. Коллегам знакомы внутренние термины, а&nbsp;для&nbsp;публичной страницы их&nbsp;придётся объяснить. Поэтому я&nbsp;поставил выбор аудитории перед названием и&nbsp;описанием. До&nbsp;публикации можно открыть предпросмотр.</p>
+        <p class="case-prose">В&nbsp;первой версии форма начиналась с&nbsp;загрузки картинки. Я&nbsp;вынес выбор аудитории в&nbsp;начало формы. Для&nbsp;коллег можно использовать внутренние термины, а&nbsp;для&nbsp;публичной страницы их&nbsp;придётся объяснить.</p>
+        <div class="switch" role="group" aria-label="Видимость бейджа" hidden>
+          <button type="button" aria-pressed="false">До</button>
+          <button type="button" aria-pressed="true">После</button>
+        </div>
       </div>
-      <figure class="case-shot">
-        <picture>
-          <source type="image/webp" srcset="../../../assets/cases/awardme-create-900.webp 900w, ../../../assets/cases/awardme-create-1440.webp 1440w" sizes="(max-width: 1168px) 100vw, 1120px">
-          <img src="../../../assets/cases/awardme-create-900.jpg"
-               srcset="../../../assets/cases/awardme-create-900.jpg 900w, ../../../assets/cases/awardme-create-1440.jpg 1440w"
-               sizes="(max-width: 1168px) 100vw, 1120px"
-               alt="Форма создания бейджа AwardMe, первый шаг из трёх: варианты видимости, описанные целыми предложениями, поля названия и описания со счётчиками символов, загрузка картинки."
-               width="1440" height="1050" loading="lazy" decoding="async">
-        </picture>
-        <figcaption class="case-caption">У&nbsp;каждого варианта написано, кому будет виден бейдж.</figcaption>
-      </figure>
+      <div class="versions">
+        <figure class="case-shot version">
+          <picture>
+            <img src="../../../assets/cases/awardme-create-before.webp" width="1211" height="1294" loading="lazy" decoding="async"
+                 alt="Первая версия формы AwardMe. Под загруженным изображением бейджа включён переключатель «Доступен публично».">
+          </picture>
+          <figcaption class="case-caption"><span class="mono">До</span> Переключатель под&nbsp;картинкой задаёт видимость бейджа.</figcaption>
+        </figure>
+        <figure class="case-shot version">
+          <picture>
+            <source type="image/webp" srcset="../../../assets/cases/awardme-create-900.webp 900w, ../../../assets/cases/awardme-create-1440.webp 1440w" sizes="(max-width: 1168px) 100vw, 1120px">
+            <img src="../../../assets/cases/awardme-create-900.jpg"
+                 srcset="../../../assets/cases/awardme-create-900.jpg 900w, ../../../assets/cases/awardme-create-1440.jpg 1440w"
+                 sizes="(max-width: 1168px) 100vw, 1120px"
+                 alt="Форма создания бейджа AwardMe, первый шаг из трёх: варианты видимости, описанные целыми предложениями, поля названия и описания со счётчиками символов, загрузка картинки."
+                 width="1440" height="1050" loading="lazy" decoding="async">
+          </picture>
+          <figcaption class="case-caption"><span class="mono">После</span> Оба варианта видны сразу. У&nbsp;каждого есть пояснение.</figcaption>
+        </figure>
+      </div>
     </section>
 
-    <section class="case-section chapter wide" id="badge">
+    <section class="case-section chapter wide" id="badge" data-compare>
       <div class="chapter-copy">
         <h3 class="case-sh">Что&nbsp;подтверждает бейдж</h3>
-        <p class="case-prose">AwardMe использует стандарт Open Badges. В&nbsp;метаданных каждого бейджа указаны организация, критерии, подтверждение и&nbsp;дата выдачи. Работодатель может проверить награду по&nbsp;ссылке из&nbsp;резюме.</p>
+        <p class="case-prose">В&nbsp;AwardMe бейджи следуют стандарту Open Badges. Чтобы работодатель сразу видел, кто выдал награду и&nbsp;за&nbsp;что, я&nbsp;поставил организацию под&nbsp;названием бейджа, а&nbsp;навыки перенёс к&nbsp;описанию.</p>
+        <div class="switch" role="group" aria-label="Публичная страница бейджа" hidden>
+          <button type="button" aria-pressed="false">До</button>
+          <button type="button" aria-pressed="false">После</button>
+          <button type="button" data-pair aria-pressed="true">Сравнить</button>
+        </div>
       </div>
-      <figure class="case-shot">
-        <picture>
-          <source type="image/webp" srcset="../../../assets/cases/awardme-badge-900.webp 900w, ../../../assets/cases/awardme-badge-1440.webp 1440w" sizes="(max-width: 1168px) 100vw, 1120px">
-          <img src="../../../assets/cases/awardme-badge-900.jpg"
-               srcset="../../../assets/cases/awardme-badge-900.jpg 900w, ../../../assets/cases/awardme-badge-1440.jpg 1440w"
-               sizes="(max-width: 1168px) 100vw, 1120px"
-               alt="Публичная страница бейджа AwardMe: изображение бейджа, выдавшая его организация, описание, смежные навыки и условия получения."
-               width="1440" height="1044" loading="lazy" decoding="async">
-        </picture>
-        <figcaption class="case-caption">Условия получения разбиты на&nbsp;отдельные шаги.</figcaption>
-      </figure>
+      <div class="versions">
+        <figure class="case-shot version">
+          <picture>
+            <img src="../../../assets/cases/awardme-badge-before.webp" width="1253" height="1294" loading="lazy" decoding="async"
+                 alt="Страница Cloud.ru Cloud Fundamentals. Справа от бейджа идут описание, критерии, ссылка и теги.">
+          </picture>
+          <figcaption class="case-caption"><span class="mono">До</span> Теги идут после критериев и&nbsp;ссылки на&nbsp;материал.</figcaption>
+        </figure>
+        <figure class="case-shot version">
+          <picture>
+            <source type="image/webp" srcset="../../../assets/cases/awardme-badge-900.webp 900w, ../../../assets/cases/awardme-badge-1440.webp 1440w" sizes="(max-width: 1168px) 100vw, 1120px">
+            <img src="../../../assets/cases/awardme-badge-900.jpg"
+                 srcset="../../../assets/cases/awardme-badge-900.jpg 900w, ../../../assets/cases/awardme-badge-1440.jpg 1440w"
+                 sizes="(max-width: 1168px) 100vw, 1120px"
+                 alt="Публичная страница бейджа AwardMe: изображение бейджа, выдавшая его организация, описание, смежные навыки и условия получения."
+                 width="1440" height="1044" loading="lazy" decoding="async">
+          </picture>
+          <figcaption class="case-caption"><span class="mono">После</span> Навыки видны под&nbsp;описанием. Ниже по&nbsp;шагам расписано, как&nbsp;получить бейдж.</figcaption>
+        </figure>
+      </div>
     </section>
 
     <section class="case-section chapter split" id="verification">
@@ -233,23 +260,36 @@
       </div>
     </section>
 
-    <section class="case-section chapter wide" id="organisation">
+    <section class="case-section chapter wide" id="organisation" data-compare>
       <div class="chapter-copy">
         <h3 class="case-sh">Страница организации</h3>
-        <p class="case-prose">Страница организации должна держать два разных масштаба: компанию с&nbsp;шестью бейджами и&nbsp;компанию с&nbsp;несколькими сотнями. Вкладки разводят бейджи и&nbsp;коллекции, чтобы списки не&nbsp;размывали друг друга, а&nbsp;поиск, сортировка и&nbsp;пагинация стоят на&nbsp;первом экране: если достраивать их, когда список уже вырос, придётся переделывать сетку.</p>
-        <p class="case-prose">Описание самой организации стоит над&nbsp;вкладками. Для&nbsp;человека, пришедшего по&nbsp;ссылке с&nbsp;бейджа, компания и&nbsp;есть тот контекст, без&nbsp;которого бейдж не&nbsp;читается.</p>
+        <p class="case-prose">В&nbsp;первой версии бейджи и&nbsp;коллекции уже были на&nbsp;разных вкладках. Все бейджи Cloud.ru шли одним длинным списком. Я&nbsp;добавил поиск внутри каталога, сортировку и&nbsp;постраничную навигацию.</p>
+        <div class="switch" role="group" aria-label="Каталог организации" hidden>
+          <button type="button" aria-pressed="false">До</button>
+          <button type="button" aria-pressed="false">После</button>
+          <button type="button" data-pair aria-pressed="true">Сравнить</button>
+        </div>
       </div>
-      <figure class="case-shot">
-        <picture>
-          <source type="image/webp" srcset="../../../assets/cases/awardme-company-900.webp 900w, ../../../assets/cases/awardme-company-1440.webp 1440w" sizes="(max-width: 1168px) 100vw, 1120px">
-          <img src="../../../assets/cases/awardme-company-900.jpg"
-               srcset="../../../assets/cases/awardme-company-900.jpg 900w, ../../../assets/cases/awardme-company-1440.jpg 1440w"
-               sizes="(max-width: 1168px) 100vw, 1120px"
-               alt="Страница организации Cloud.ru в AwardMe: вкладки бейджей и коллекций, поиск, сортировка и сетка бейджей с постраничной навигацией."
-               width="1440" height="1102" loading="lazy" decoding="async">
-        </picture>
-        <figcaption class="case-caption">Рассчитано на&nbsp;сотый бейдж, а&nbsp;не&nbsp;на&nbsp;шестой.</figcaption>
-      </figure>
+      <div class="versions">
+        <figure class="case-shot version">
+          <picture>
+            <img src="../../../assets/cases/awardme-company-before.webp" width="1021" height="4096" loading="lazy" decoding="async"
+                 alt="Ранний каталог Cloud.ru с двумя вкладками и длинной сеткой бейджей в три колонки.">
+          </picture>
+          <figcaption class="case-caption"><span class="mono">До</span> Весь каталог на&nbsp;одной странице. Открой макет, чтобы увидеть его целиком.</figcaption>
+        </figure>
+        <figure class="case-shot version">
+          <picture>
+            <source type="image/webp" srcset="../../../assets/cases/awardme-company-900.webp 900w, ../../../assets/cases/awardme-company-1440.webp 1440w" sizes="(max-width: 1168px) 100vw, 1120px">
+            <img src="../../../assets/cases/awardme-company-900.jpg"
+                 srcset="../../../assets/cases/awardme-company-900.jpg 900w, ../../../assets/cases/awardme-company-1440.jpg 1440w"
+                 sizes="(max-width: 1168px) 100vw, 1120px"
+                 alt="Страница организации Cloud.ru в AwardMe: вкладки бейджей и коллекций, поиск, сортировка и сетка бейджей с постраничной навигацией."
+                 width="1440" height="1102" loading="lazy" decoding="async">
+          </picture>
+          <figcaption class="case-caption"><span class="mono">После</span> В&nbsp;каталоге можно искать по&nbsp;названию и&nbsp;менять порядок бейджей.</figcaption>
+        </figure>
+      </div>
     </section>
 
     <section class="case-section chapter split" id="admin">
@@ -334,6 +374,7 @@
 </div>
 
 <script src="../../../assets/app.js"></script>
+<script src="../../../assets/ask.js"></script>
 <script src="../../../assets/awardme.js"></script>
 </body>
 </html>

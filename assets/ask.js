@@ -1,7 +1,7 @@
 (() => {
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const ease = getComputedStyle(document.documentElement).getPropertyValue('--ease-spring').trim();
-  document.querySelectorAll('.ask [data-compare]').forEach(section => {
+  document.querySelectorAll(':is(.ask, .award) [data-compare]').forEach(section => {
     const group = section.querySelector('.switch');
     const buttons = [...group.querySelectorAll('button')];
     const views = [...section.querySelectorAll('.version')];
