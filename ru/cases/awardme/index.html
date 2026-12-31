@@ -50,6 +50,7 @@
 </script>
 <link rel="stylesheet" href="../../../assets/styles.css">
 <link rel="stylesheet" href="../../../assets/feature.css">
+<link rel="stylesheet" href="../../../assets/awardme.css">
 </head>
 <body>
 <div class="shell" id="view-case">
@@ -107,7 +108,9 @@
     <nav class="case-toc mono" aria-label="Разделы кейса">
       <a href="#creation" class="link-hover">Создание</a>
       <a href="#badge" class="link-hover">Бейдж</a>
+      <a href="#verification" class="link-hover">Проверка</a>
       <a href="#dashboard" class="link-hover">Главная</a>
+      <a href="#sharing" class="link-hover">Публикация</a>
       <a href="#organisation" class="link-hover">Организация</a>
       <a href="#admin" class="link-hover">Админка</a>
       <a href="#profile" class="link-hover">Профиль</a>
@@ -149,22 +152,85 @@
       </figure>
     </section>
 
+    <section class="case-section chapter split" id="verification">
+      <div class="chapter-copy">
+        <h3 class="case-sh">Как&nbsp;проверить бейдж</h3>
+        <p class="case-prose">Работодатель открывает ссылку из&nbsp;резюме. Сначала он&nbsp;видит, кто выдал бейдж. Затем появляются дата создания, имя получателя и&nbsp;дата получения.</p>
+        <div class="switch" role="group" aria-label="Ход проверки" hidden>
+          <button type="button" aria-pressed="true">В&nbsp;начале</button>
+          <button type="button" aria-pressed="false">Результат</button>
+        </div>
+      </div>
+      <div class="award-views" aria-live="polite">
+        <figure class="case-shot">
+          <picture>
+            <img src="../../../assets/cases/awardme-checking.webp" width="464" height="518" loading="lazy" decoding="async"
+                 alt="Издатель Cloud.ru уже известен. Остальные три поля загружаются.">
+          </picture>
+          <figcaption class="case-caption">Пока идёт проверка, видно, какие данные ещё нужны.</figcaption>
+        </figure>
+        <figure class="case-shot">
+          <picture>
+            <img src="../../../assets/cases/awardme-verified.webp" width="464" height="518" loading="lazy" decoding="async"
+                 alt="Бейдж Cloud.ru создан 21 марта 2024 года. Роман Комаров получил его 1 апреля 2025 года. Бейдж проверен.">
+          </picture>
+          <figcaption class="case-caption">Компания может создать бейдж задолго до&nbsp;того, как&nbsp;его получит сотрудник.</figcaption>
+        </figure>
+      </div>
+    </section>
+
     <section class="case-section chapter reverse" id="dashboard">
       <div class="chapter-copy">
-        <h3 class="case-sh">Как&nbsp;поделиться наградой</h3>
-        <p class="case-prose">Последний бейдж занимает самую крупную плитку. Я&nbsp;поставил на&nbsp;неё кнопку «Поделиться», чтобы награду можно было сразу отправить коллегам. Тем, кто ещё не&nbsp;получил бейдж, главная предлагает выбрать интересы и&nbsp;посмотреть рекомендации.</p>
+        <h3 class="case-sh">Что&nbsp;меняет новая награда</h3>
+        <p class="case-prose">На&nbsp;главной я&nbsp;отвёл самую крупную плитку последнему бейджу. Кнопку «Поделиться» поставил прямо на&nbsp;неё, чтобы награду можно было сразу отправить коллегам.</p>
+        <div class="switch" role="group" aria-label="Вид главной страницы" hidden>
+          <button type="button" aria-pressed="true">Обычный вид</button>
+          <button type="button" aria-pressed="false">С&nbsp;наградой</button>
+        </div>
       </div>
-      <figure class="case-shot">
-        <picture>
-          <source type="image/webp" srcset="../../../assets/cases/awardme-dash-900.webp 713w, ../../../assets/cases/awardme-dash-1800.webp 1427w" sizes="(max-width: 1168px) 100vw, 1120px">
-          <img src="../../../assets/cases/awardme-dash-900.jpg"
-               srcset="../../../assets/cases/awardme-dash-900.jpg 713w, ../../../assets/cases/awardme-dash-1800.jpg 1427w"
-               sizes="(max-width: 1168px) 100vw, 1120px"
-               alt="Главный экран AwardMe: приветствие, последний полученный бейдж крупной плиткой с кнопками «поделиться» и «изменить», плитки быстрого входа в профиль, организацию, интересы и настройки, карусели рекомендованных навыков и бейджей."
-               width="1427" height="1800" loading="lazy" decoding="async">
-        </picture>
-        <figcaption class="case-caption">Профиль и&nbsp;организация доступны рядом с&nbsp;наградой.</figcaption>
-      </figure>
+      <div class="award-views" aria-live="polite">
+        <figure class="case-shot">
+          <picture>
+            <img src="../../../assets/cases/awardme-interests.webp" width="1056" height="594" loading="lazy" decoding="async"
+                 alt="Под приветствием стоят четыре плитки и предложение заполнить интересы.">
+          </picture>
+          <figcaption class="case-caption">Интересы помогают подобрать рекомендации.</figcaption>
+        </figure>
+        <figure class="case-shot">
+          <picture>
+            <img src="../../../assets/cases/awardme-latest.webp" width="1056" height="504" loading="lazy" decoding="async"
+                 alt="Слева появился бейдж за вклад в развитие сотрудников Cloud.ru. Четыре плитки переместились вправо.">
+          </picture>
+          <figcaption class="case-caption">Профиль, интересы, организация и&nbsp;настройки остаются под&nbsp;рукой.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="case-section chapter split" id="sharing">
+      <div class="chapter-copy">
+        <h3 class="case-sh">Ссылка или код</h3>
+        <p class="case-prose">В&nbsp;резюме можно добавить ссылку на&nbsp;награду, а&nbsp;на&nbsp;личном сайте показать сам бейдж. Оба варианта я&nbsp;собрал в&nbsp;одном окне.</p>
+        <div class="switch" role="group" aria-label="Способ публикации" hidden>
+          <button type="button" aria-pressed="true">Ссылка</button>
+          <button type="button" aria-pressed="false">Код для&nbsp;вставки</button>
+        </div>
+      </div>
+      <div class="award-views" aria-live="polite">
+        <figure class="case-shot">
+          <picture>
+            <img src="../../../assets/cases/awardme-link.webp" width="464" height="412" loading="lazy" decoding="async"
+                 alt="В окне «Поделиться бейджем» выбрана вкладка «Ссылка». В поле адрес страницы с наградой.">
+          </picture>
+          <figcaption class="case-caption">По&nbsp;ссылке откроется страница, где можно проверить бейдж.</figcaption>
+        </figure>
+        <figure class="case-shot">
+          <picture>
+            <img src="../../../assets/cases/awardme-embed.webp" width="464" height="412" loading="lazy" decoding="async"
+                 alt="На вкладке «Код для вставки» вместо ссылки появился код iframe.">
+          </picture>
+          <figcaption class="case-caption">Кнопка копирования остаётся на&nbsp;месте при&nbsp;смене вкладки.</figcaption>
+        </figure>
+      </div>
     </section>
 
     <section class="case-section chapter wide" id="organisation">
@@ -204,22 +270,33 @@
       </figure>
     </section>
 
-    <section class="case-section chapter reverse" id="profile">
+    <section class="case-section chapter wide" id="profile">
       <div class="chapter-copy">
-        <h3 class="case-sh">Профиль пользователя</h3>
-        <p class="case-prose">Под&nbsp;краткой биографией расположена сетка наград. У&nbsp;каждого бейджа видны дата и&nbsp;организация, которая его выдала. Владелец профиля выбирает, какие награды показывать.</p>
+        <h3 class="case-sh">Кто видит награды</h3>
+        <p class="case-prose">Владелец профиля видит восемь бейджей, гость&nbsp;— четыре. Замок отмечает награды только для&nbsp;сотрудников, перечёркнутый глаз&nbsp;— те, которые владелец скрыл сам.</p>
+        <div class="switch" role="group" aria-label="Режим просмотра профиля" hidden>
+          <button type="button" aria-pressed="true">Владелец</button>
+          <button type="button" aria-pressed="false">Гость</button>
+        </div>
       </div>
-      <figure class="case-shot">
-        <picture>
-          <source type="image/webp" srcset="../../../assets/cases/awardme-profile-900.webp 900w, ../../../assets/cases/awardme-profile-1800.webp 1800w" sizes="(max-width: 1168px) 100vw, 1120px">
-          <img src="../../../assets/cases/awardme-profile-900.jpg"
-               srcset="../../../assets/cases/awardme-profile-900.jpg 900w, ../../../assets/cases/awardme-profile-1800.jpg 1800w"
-               sizes="(max-width: 1168px) 100vw, 1120px"
-               alt="Профиль пользователя AwardMe: аватар, имя, роль, биография, дата прихода и город, ссылки на внешние профили и сетка полученных бейджей с выдавшим, датой, меткой «новый» и значками приватности у каждого."
-               width="1800" height="1620" loading="lazy" decoding="async">
-        </picture>
-        <figcaption class="case-caption">Видимость настраивается для&nbsp;каждого бейджа отдельно.</figcaption>
-      </figure>
+      <div class="award-views" aria-live="polite">
+        <figure class="case-shot">
+          <picture>
+            <source media="(max-width: 700px)" srcset="../../../assets/cases/awardme-owner-mobile.webp" width="508" height="1048">
+            <img src="../../../assets/cases/awardme-owner.webp" width="1008" height="528" loading="lazy" decoding="async"
+                 alt="Восемь наград в профиле. У трёх стоит замок, у двух — перечёркнутый глаз. На одной карточке оба значка.">
+          </picture>
+          <figcaption class="case-caption">На&nbsp;одном бейдже могут стоять оба значка.</figcaption>
+        </figure>
+        <figure class="case-shot">
+          <picture>
+            <source media="(max-width: 700px)" srcset="../../../assets/cases/awardme-guest-mobile.webp" width="508" height="528">
+            <img src="../../../assets/cases/awardme-guest.webp" width="1008" height="268" loading="lazy" decoding="async"
+                 alt="В публичном профиле видны два бейджа «Архитектор», «Эксперт во всем» и «Любитель Технологий».">
+          </picture>
+          <figcaption class="case-caption">Публичные бейджи занимают свободные места в&nbsp;сетке.</figcaption>
+        </figure>
+      </div>
     </section>
 
     <p class="case-note mono">Избранные экраны. Данные компаний и&nbsp;участников&nbsp;— условные, из&nbsp;макета.</p>
@@ -257,5 +334,6 @@
 </div>
 
 <script src="../../../assets/app.js"></script>
+<script src="../../../assets/awardme.js"></script>
 </body>
 </html>

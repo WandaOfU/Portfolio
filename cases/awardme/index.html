@@ -48,6 +48,7 @@
 </script>
 <link rel="stylesheet" href="../../assets/styles.css">
 <link rel="stylesheet" href="../../assets/feature.css">
+<link rel="stylesheet" href="../../assets/awardme.css">
 </head>
 <body>
 <div class="shell" id="view-case">
@@ -105,7 +106,9 @@
     <nav class="case-toc mono" aria-label="Case sections">
       <a href="#creation" class="link-hover">Creation</a>
       <a href="#badge" class="link-hover">Badge</a>
+      <a href="#verification" class="link-hover">Verification</a>
       <a href="#dashboard" class="link-hover">Dashboard</a>
+      <a href="#sharing" class="link-hover">Sharing</a>
       <a href="#organisation" class="link-hover">Organisation</a>
       <a href="#admin" class="link-hover">Admin</a>
       <a href="#profile" class="link-hover">Profile</a>
@@ -147,22 +150,85 @@
       </figure>
     </section>
 
+    <section class="case-section chapter split" id="verification">
+      <div class="chapter-copy">
+        <h3 class="case-sh">Checking a badge</h3>
+        <p class="case-prose">A recruiter opens a link from a CV. The issuer appears first, followed by the date the badge was created, the recipient’s name and the date they earned it.</p>
+        <div class="switch" role="group" aria-label="Verification progress" hidden>
+          <button type="button" aria-pressed="true">In progress</button>
+          <button type="button" aria-pressed="false">Verified</button>
+        </div>
+      </div>
+      <div class="award-views" aria-live="polite">
+        <figure class="case-shot">
+          <picture>
+            <img src="../../assets/cases/awardme-checking.webp" width="464" height="518" loading="lazy" decoding="async"
+                 alt="The issuer is Cloud.ru. Three checks are still pending.">
+          </picture>
+          <figcaption class="case-caption">The list shows which details are still pending.</figcaption>
+        </figure>
+        <figure class="case-shot">
+          <picture>
+            <img src="../../assets/cases/awardme-verified.webp" width="464" height="518" loading="lazy" decoding="async"
+                 alt="Cloud.ru created the badge on 21 March 2024 and awarded it to Roman Komarov on 1 April 2025. Verification is complete.">
+          </picture>
+          <figcaption class="case-caption">Separate dates distinguish the badge itself from the award to an individual.</figcaption>
+        </figure>
+      </div>
+    </section>
+
     <section class="case-section chapter reverse" id="dashboard">
       <div class="chapter-copy">
-        <h3 class="case-sh">Sharing a new badge</h3>
-        <p class="case-prose">The latest badge takes the largest tile on the dashboard. I placed the share action on the tile, so the recipient can send it straight away. Interests and recommendations give new members a way to explore before they earn their first badge.</p>
+        <h3 class="case-sh">A new badge takes the lead</h3>
+        <p class="case-prose">I gave the latest badge the largest tile on the dashboard and put Share on the tile itself. That lets the recipient send it to colleagues as soon as it arrives.</p>
+        <div class="switch" role="group" aria-label="Dashboard view" hidden>
+          <button type="button" aria-pressed="true">Usual view</button>
+          <button type="button" aria-pressed="false">New badge</button>
+        </div>
       </div>
-      <figure class="case-shot">
-        <picture>
-          <source type="image/webp" srcset="../../assets/cases/awardme-dash-900.webp 713w, ../../assets/cases/awardme-dash-1800.webp 1427w" sizes="(max-width: 1168px) 100vw, 1120px">
-          <img src="../../assets/cases/awardme-dash-900.jpg"
-               srcset="../../assets/cases/awardme-dash-900.jpg 713w, ../../assets/cases/awardme-dash-1800.jpg 1427w"
-               sizes="(max-width: 1168px) 100vw, 1120px"
-               alt="AwardMe welcome dashboard: a greeting, the most recently earned badge in a large tile with share and edit actions, quick-entry tiles for profile, organisation, interests and settings, and carousels of recommended skills and badges."
-               width="1427" height="1800" loading="lazy" decoding="async">
-        </picture>
-        <figcaption class="case-caption">Profile and organisation shortcuts stay next to the award.</figcaption>
-      </figure>
+      <div class="award-views" aria-live="polite">
+        <figure class="case-shot">
+          <picture>
+            <img src="../../assets/cases/awardme-interests.webp" width="1056" height="594" loading="lazy" decoding="async"
+                 alt="Four shortcuts appear above a prompt to choose interests.">
+          </picture>
+          <figcaption class="case-caption">Members can choose interests to personalise their recommendations.</figcaption>
+        </figure>
+        <figure class="case-shot">
+          <picture>
+            <img src="../../assets/cases/awardme-latest.webp" width="1056" height="504" loading="lazy" decoding="async"
+                 alt="The new Cloud.ru badge sits on the left. The four shortcuts move to the right.">
+          </picture>
+          <figcaption class="case-caption">Profile, interests, organisation and settings stay within reach.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="case-section chapter split" id="sharing">
+      <div class="chapter-copy">
+        <h3 class="case-sh">A link or an embed</h3>
+        <p class="case-prose">A link fits neatly on a CV. On a personal site, the recipient might want to display the badge itself. I put both options in the same window.</p>
+        <div class="switch" role="group" aria-label="Sharing format" hidden>
+          <button type="button" aria-pressed="true">Link</button>
+          <button type="button" aria-pressed="false">Embed code</button>
+        </div>
+      </div>
+      <div class="award-views" aria-live="polite">
+        <figure class="case-shot">
+          <picture>
+            <img src="../../assets/cases/awardme-link.webp" width="464" height="412" loading="lazy" decoding="async"
+                 alt="The Link tab shows the public address of the badge.">
+          </picture>
+          <figcaption class="case-caption">The link takes readers to the page where they can verify the badge.</figcaption>
+        </figure>
+        <figure class="case-shot">
+          <picture>
+            <img src="../../assets/cases/awardme-embed.webp" width="464" height="412" loading="lazy" decoding="async"
+                 alt="The Embed code tab shows an iframe snippet in place of the link.">
+          </picture>
+          <figcaption class="case-caption">The copy button stays put when the format changes.</figcaption>
+        </figure>
+      </div>
     </section>
 
     <section class="case-section chapter wide" id="organisation">
@@ -202,22 +268,33 @@
       </figure>
     </section>
 
-    <section class="case-section chapter reverse" id="profile">
+    <section class="case-section chapter wide" id="profile">
       <div class="chapter-copy">
-        <h3 class="case-sh">User profile</h3>
-        <p class="case-prose">The profile opens with a short bio. Each badge below it shows the issuer and date. The owner chooses which badges to display.</p>
+        <h3 class="case-sh">Who sees which badges</h3>
+        <p class="case-prose">The owner sees eight badges. A visitor sees four. A lock marks awards restricted to employees by the organisation. A crossed-out eye marks badges the owner chose to hide.</p>
+        <div class="switch" role="group" aria-label="Profile view" hidden>
+          <button type="button" aria-pressed="true">Owner</button>
+          <button type="button" aria-pressed="false">Visitor</button>
+        </div>
       </div>
-      <figure class="case-shot">
-        <picture>
-          <source type="image/webp" srcset="../../assets/cases/awardme-profile-900.webp 900w, ../../assets/cases/awardme-profile-1800.webp 1800w" sizes="(max-width: 1168px) 100vw, 1120px">
-          <img src="../../assets/cases/awardme-profile-900.jpg"
-               srcset="../../assets/cases/awardme-profile-900.jpg 900w, ../../assets/cases/awardme-profile-1800.jpg 1800w"
-               sizes="(max-width: 1168px) 100vw, 1120px"
-               alt="AwardMe user profile: avatar, name, role, biography, join date and location, outbound social links, and a grid of earned badges with issuer, date, a new marker and per-badge privacy icons."
-               width="1800" height="1620" loading="lazy" decoding="async">
-        </picture>
-        <figcaption class="case-caption">Visibility can be changed for each badge separately.</figcaption>
-      </figure>
+      <div class="award-views" aria-live="polite">
+        <figure class="case-shot">
+          <picture>
+            <source media="(max-width: 700px)" srcset="../../assets/cases/awardme-owner-mobile.webp" width="508" height="1048">
+            <img src="../../assets/cases/awardme-owner.webp" width="1008" height="528" loading="lazy" decoding="async"
+                 alt="Eight awards. Three have locks, two have crossed-out eyes and one carries both symbols.">
+          </picture>
+          <figcaption class="case-caption">The owner can tell why each of the four badges is hidden.</figcaption>
+        </figure>
+        <figure class="case-shot">
+          <picture>
+            <source media="(max-width: 700px)" srcset="../../assets/cases/awardme-guest-mobile.webp" width="508" height="528">
+            <img src="../../assets/cases/awardme-guest.webp" width="1008" height="268" loading="lazy" decoding="async"
+                 alt="Four public badges remain, including two Architect awards, an expert badge and a technology badge.">
+          </picture>
+          <figcaption class="case-caption">Public badges close the gaps in the grid.</figcaption>
+        </figure>
+      </div>
     </section>
 
     <p class="case-note mono">Selected screens. Company and member data shown is placeholder content from the design file.</p>
@@ -255,5 +332,6 @@
 </div>
 
 <script src="../../assets/app.js"></script>
+<script src="../../assets/awardme.js"></script>
 </body>
 </html>

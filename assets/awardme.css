@@ -1,0 +1,28 @@
+.award-views {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  width: 100%;
+  justify-self: center;
+}
+.award :is(#verification, #sharing) .award-views { max-width: 466px; }
+.award #profile .award-views { max-width: 1010px; }
+.award .switch { row-gap: 4px; }
+
+@media screen {
+  .award-views.ready { gap: 0; }
+  .award-views.ready .case-shot { grid-area: 1 / 1; align-self: start; }
+  .award-views.ready .case-shot[aria-hidden="true"] { visibility: hidden; pointer-events: none; }
+  /* The public grid loses an entire row on desktop and two on mobile. */
+  .award #profile .award-views.ready .case-shot[aria-hidden="true"] { height: 0; overflow: hidden; }
+  .award-views .zoom { position: relative; display: flex; align-items: flex-start; overflow: hidden; }
+  .award-views .zoom picture { width: 100%; }
+  .award-motion, .award-motion span { position: absolute; pointer-events: none; }
+  .award-motion { inset: 0; overflow: hidden; }
+  .award-motion span { background-repeat: no-repeat; transform-origin: left center; }
+}
+@media print {
+  .award .switch, .award-motion { display: none; }
+  .award-views .zoom { height: auto !important; }
+  .award-views .case-shot { break-inside: avoid; }
+}
