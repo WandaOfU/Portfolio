@@ -1,0 +1,168 @@
+/* Shared opening spread and controls for editorial cases. */
+.case .case-lede {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 16px;
+}
+.case .case-label { text-transform: none; align-items: start; gap: clamp(12px, 2vw, 28px); }
+.case .case-num { font-size: clamp(1.25rem, 2vw, 2rem); margin-top: .35em; }
+.case .case-h { line-height: var(--text-heading-leading); }
+.case .case-lede .case-category { grid-column: auto; max-width: 21ch; text-align: right; padding-bottom: 4px; }
+.case .spread { grid-template-columns: minmax(0, 10fr) minmax(0, 11fr); gap: 20px 24px; }
+.case .still { grid-row: 1 / 3; }
+.case .cover-text { align-self: start; display: grid; gap: 12px; }
+.case .cover-text p {
+  font-size: var(--text-intro-size);
+  line-height: 1.17;
+  letter-spacing: -.025em;
+}
+.case .jump {
+  display: inline-flex;
+  width: fit-content;
+  min-height: 44px;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.125rem;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.case .opener .case-caption { flex-direction: row-reverse; gap: 24px; }
+.case .replay { text-align: left; }
+.case .case-toc { justify-content: space-between; }
+.case .case-toc a { padding-inline: 8px; }
+.case .case-section { width: 100%; gap: 24px; grid-template-columns: minmax(0,1fr); }
+.case .case-section > * { grid-column: auto; min-width: 0; }
+.case .case-sh {
+  font-size: var(--text-subheading-size);
+  line-height: var(--text-subheading-leading);
+  font-weight: 400;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.case .case-section[id] { scroll-margin-top: calc(var(--toc-h, 62px) + 24px); }
+.case .case-section:not(.answer-study) { border-top: 1px solid var(--theme-hairline); padding-top: 24px; }
+.case .change-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; }
+.case .switch:not([hidden]) { display: flex; gap: 20px; align-items: baseline; flex-wrap: wrap; }
+.case .switch button, .case .notes summary {
+  position: relative;
+  padding: 8px 0;
+  color: var(--theme-muted);
+  font: inherit;
+  font-size: clamp(1.125rem, 1.65vw, 1.5rem);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  cursor: pointer;
+  min-height: 44px;
+}
+.case .switch button { min-width: 44px; }
+.case .switch button[aria-pressed="true"], .case .notes summary { color: var(--theme-text); }
+.case .switch button[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  height: 2px;
+  inset: auto 0 0;
+  background: var(--theme-accent);
+}
+.case :is(.switch button, summary, .jump):focus-visible {
+  outline: 2px solid var(--theme-accent);
+  outline-offset: 4px;
+}
+@media (hover: hover) {
+  .case :is(.switch button, summary, .jump):hover { color: var(--theme-accent); }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .case :is(.switch button, summary, .jump) { transition: color .25s var(--ease-spring), transform .25s var(--ease-spring); }
+  @media (hover: hover) {
+    .case :is(.switch button, summary, .jump):hover { transform: translateY(-4px); }
+  }
+  .case :is(.switch button, summary, .jump):active { transform: scale(.99); transition-duration: .1s; }
+}
+@media (max-width: 700px) {
+  .case :is(.case-lede, .spread, .case-section) { grid-template-columns: minmax(0, 1fr); }
+  .case .case-lede .case-category { display: none; }
+  .case .case-h { font-size: clamp(2.125rem, 10.6vw, 4rem); text-wrap: balance; }
+  .case .cover-text { grid-row: 1; gap: 8px; }
+  .case .still { grid-row: 2; }
+  .case .spread { gap: 8px; }
+  .case .opener .case-caption { flex-direction: column; gap: 8px; }
+  .case .case-toc { justify-content: flex-start; }
+  .case .case-section { gap: 20px; }
+}
+
+/* In a short feature the brief takes the place of a media spread. */
+.brief .case-h { max-width: 20ch; }
+.brief > .case-prose {
+  font-size: var(--text-intro-size);
+  line-height: 1.25;
+  letter-spacing: -.025em;
+  max-width: 40ch;
+  justify-self: end;
+  align-self: flex-end;
+}
+.brief .case-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.brief .case-note { margin-top: 0; max-width: none; }
+.brief .case-lede { border-bottom: 1px solid var(--theme-hairline); padding-bottom: 24px; }
+.brief .case-next { margin-top: 24px; }
+.missing .case-lede .case-category { display: block; }
+
+/* Film or streaming text on the left. The detail opens at full size. */
+.award .opener { --screen-ratio: 1.55; --crop-x: 50%; --crop-y: 70%; --magnification: 119%; }
+.cloud .opener { --screen-ratio: 1.4; --magnification: 100%; }
+.cloud .opener picture img { top: 0; transform: translateX(-50%); }
+.cloud .stream {
+  grid-row: 1 / 3;
+  aspect-ratio: auto;
+  padding: 3cqi;
+}
+.cloud .stream-copy { font-size: clamp(1.375rem, 3.2cqi, 2.75rem); }
+.cloud .stream-byline { font-size: clamp(.875rem, 1.4cqi, 1.125rem); }
+
+.case-toc + .chapter { margin-top: 24px; }
+.chapter-copy { container-type: inline-size; display: grid; align-content: start; gap: 20px; min-width: 0; }
+.chapter-copy > * { min-width: 0; }
+.chapter .case-shot { min-width: 0; }
+.chapter .case-caption { text-wrap: pretty; }
+.chapter .timing { grid-column: auto; }
+.chapter .timing .case-category { grid-column: auto; }
+/* Keep the Russian title and its leading nonbreaking word together. */
+.award:lang(ru) #admin .case-sh { font-size: min(4rem, 10cqi); }
+.award:lang(ru) #badge .case-sh { font-size: min(var(--text-subheading-size), 11.5cqi); }
+@media screen and (width > 700px) {
+  .case .chapter.split { grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 48px; }
+  .case .chapter.reverse { grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); gap: 48px; }
+  .chapter.reverse .chapter-copy { grid-area: 1 / 2; }
+  .chapter:not(.wide):not(.summary) .chapter-copy { position: sticky; top: calc(var(--toc-h, 62px) + 24px); }
+  .chapter:not(.wide) .case-sh { font-size: clamp(2rem, 4vw, 4rem); }
+  .chapter.wide .chapter-copy, .chapter.summary .chapter-copy {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 16px 48px;
+  }
+  .chapter:is(.wide, .summary) .chapter-copy > :not(.case-sh) { grid-column: 2; }
+  .chapter:is(.wide, .summary) .chapter-copy .case-sh { grid-row: 1 / span 2; }
+  .award:lang(ru) #badge .case-sh { font-size: min(var(--text-subheading-size), calc((100cqi - 48px) * .047)); }
+}
+@media screen {
+  /* Limit long exports to the decision at the top. Zoom preserves the page. */
+  .cloud :is(#events, #awards, #blog .case-shot:last-child) picture {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 1 / 1.1;
+  }
+  .cloud #blog .case-shot:last-child picture { aspect-ratio: 1.65; }
+  .cloud #awards [data-shape="phone"] picture { aspect-ratio: 1 / 3.3; }
+  .cloud :is(#events, #awards, #blog .case-shot:last-child) picture img { position: absolute; inset: 0; }
+}
+@media (max-width: 700px) {
+  .brief .case-lede .case-category { display: block; text-align: left; max-width: none; }
+  .brief .case-h { max-width: none; }
+  .cloud .stream { grid-row: 2; padding: 8cqi 6cqi; }
+  .cloud .stream-copy { font-size: max(1.25rem, 6cqi); }
+  .chapter-copy { gap: 16px; }
+  .cloud #awards [data-shape="phone"] .zoom { max-width: 240px; align-self: center; }
+}
+@media print {
+  .case .case-lede, .case .case-section { display: block; }
+  .case .jump { display: none; }
+}

@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Workflow Studio — Vladislav Sapelin</title>
-<meta name="description" content="Workflow Studio: a concept for agent-assisted pipeline building in Cloud.ru's Evolution platform. Describe an engineering task in plain language and get a runnable cloud workflow.">
+<meta name="description" content="Workflow Studio: a concept for agent-assisted pipeline building in Cloud.ru's Evolution platform. Describe an engineering task in plain language and get an editable workflow graph.">
 <link rel="canonical" href="https://wandaofu.github.io/Portfolio/cases/workflow-studio/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Workflow Studio — Vladislav Sapelin">
-<meta property="og:description" content="A concept for agent-assisted pipeline building: describe the task, get a runnable cloud workflow.">
+<meta property="og:description" content="A concept for agent-assisted pipeline building: describe the task, get an editable workflow graph.">
 <meta property="og:url" content="https://wandaofu.github.io/Portfolio/cases/workflow-studio/">
 <meta property="og:image" content="https://wandaofu.github.io/Portfolio/assets/cases/workflow-home-1440.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -26,7 +26,7 @@
  "@type": "CreativeWork",
  "name": "Workflow Studio",
  "headline": "Workflow Studio",
- "description": "Workflow Studio: a concept for agent-assisted pipeline building in Cloud.ru's Evolution platform. Describe an engineering task in plain language and get a runnable cloud workflow.",
+ "description": "Workflow Studio: a concept for agent-assisted pipeline building in Cloud.ru's Evolution platform. Describe an engineering task in plain language and get an editable workflow graph.",
  "url": "https://wandaofu.github.io/Portfolio/cases/workflow-studio/",
  "image": "https://wandaofu.github.io/Portfolio/assets/cases/workflow-home-1440.jpg",
  "inLanguage": "en",
@@ -47,6 +47,8 @@
 }
 </script>
 <link rel="stylesheet" href="../../assets/styles.css">
+<link rel="stylesheet" href="../../assets/feature.css">
+<link rel="stylesheet" href="../../assets/workflow.css">
 </head>
 <body>
 <div class="shell" id="view-case">
@@ -64,19 +66,22 @@
     </div>
   </div>
 
-  <main id="main" tabindex="-1" class="case">
+  <main id="main" tabindex="-1" class="case workflow">
     <div class="case-lede">
-      <div class="case-category mono">Cloud tooling / Concept</div>
       <div class="case-label">
         <span class="case-num" aria-hidden="true">(03)</span>
         <h2 class="case-h">Workflow Studio</h2>
       </div>
-      <p class="case-prose">I explored how engineers could describe a task in plain language, inspect the pipeline an agent proposes and edit each step in Cloud.ru Evolution.</p>
+      <div class="case-category mono">Cloud tooling / Concept</div>
     </div>
 
     <figure class="opener detail-workflow-studio">
       <div class="spread">
         <div class="still"><video muted playsinline preload="none" width="720" height="960" poster="../../assets/editorial/workflow.webp" src="../../assets/editorial/workflow.mp4" aria-label="A pulse of light travels through a metal model and splits into three branches."></video></div>
+        <div class="cover-text">
+          <p class="case-prose">I designed a workflow editor for Cloud.ru Evolution. Engineers describe a task, inspect the graph an agent proposes and edit individual steps.</p>
+          <a class="jump link-hover" href="#agent">From prompt to graph<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 2v15m-7-7 7 7 7-7"/></svg></a>
+        </div>
         <div class="case-shot">
           <picture>
           <source type="image/webp" srcset="../../assets/cases/workflow-result-api-900.webp 900w, ../../assets/cases/workflow-result-api-1800.webp 1800w" sizes="(max-width: 700px) 174vw, (max-width: 1328px) 105vw, 1337px">
@@ -88,7 +93,7 @@
         </picture>
         </div>
       </div>
-      <figcaption class="case-caption">An API gateway connects to three services in parallel. <button class="replay" type="button" hidden>Replay</button></figcaption>
+      <figcaption class="case-caption">One API gateway connects three container services. <button class="replay" type="button" hidden>Replay</button></figcaption>
     </figure>
 
     <dl class="case-meta mono">
@@ -99,49 +104,68 @@
     </dl>
 
     <nav class="case-toc mono" aria-label="Case sections">
-      <a href="#result" class="link-hover">Result</a>
+      <a href="#agent" class="link-hover">Prompt</a>
+      <a href="#result" class="link-hover">Connections</a>
       <a href="#entry" class="link-hover">Entry</a>
-      <a href="#agent" class="link-hover">Agent</a>
       <a href="#catalog" class="link-hover">Steps</a>
       <a href="#scenarios" class="link-hover">Scenarios</a>
     </nav>
 
-    <section class="case-section" id="result">
-      <h3 class="case-sh">Checking the generated graph</h3>
-      <p class="case-prose">The graph makes the order of dependencies visible. The network comes before the cluster, then the database. Engineers can inspect and edit individual steps.</p>
-      <div class="case-shots">
+    <section class="case-section spread-story" id="agent" data-study>
+      <div class="story-copy">
+        <h3 class="case-sh">One prompt, six steps</h3>
+        <p class="case-prose">I kept the prompt beside the canvas so engineers could check their edits against the request. The Visual / YAML switch gives them access to the same workflow as code.</p>
+        <div class="switch" role="group" aria-label="Agent progress" hidden>
+            <button type="button" aria-pressed="true">Prompt</button>
+            <button type="button" aria-pressed="false">Result</button>
+          </div>
+      </div>
+      <div class="study-frames" aria-live="polite">
         <figure class="case-shot">
-        <picture>
-          <source type="image/webp" srcset="../../assets/cases/workflow-result-dev-900.webp 900w, ../../assets/cases/workflow-result-dev-1800.webp 1800w" sizes="(max-width: 1168px) 100vw, 1120px">
-          <img src="../../assets/cases/workflow-result-dev-900.jpg"
-               srcset="../../assets/cases/workflow-result-dev-900.jpg 900w, ../../assets/cases/workflow-result-dev-1800.jpg 1800w"
-               sizes="(max-width: 1168px) 100vw, 1120px"
-               alt="The generated workflow for a dev environment: a trigger node followed by SNAT, Subnet, a Kubernetes cluster, a Kubernetes node pool and PostgreSQL, connected left to right on the canvas."
-               width="1800" height="1000" loading="lazy" decoding="async">
-        </picture>
-        <figcaption class="case-caption">The prompt resolved. “Create a Dev environment on Kubernetes and PostgreSQL” becomes six typed steps in dependency order: networking, then cluster, then database. Each one lands as a node the engineer can edit.</figcaption>
-        </figure>
+            <img src="../../assets/cases/workflow-canvas-agent.png" width="1440" height="800" loading="lazy" decoding="async"
+                 alt="While the agent works, the canvas shows a loading indicator alongside the original request for a development environment.">
+            <figcaption class="case-caption">“Create a development environment with Kubernetes and PostgreSQL.”</figcaption>
+          </figure>
         <figure class="case-shot">
-        <picture>
-          <source type="image/webp" srcset="../../assets/cases/workflow-result-api-900.webp 900w, ../../assets/cases/workflow-result-api-1800.webp 1800w" sizes="(max-width: 1168px) 100vw, 1120px">
-          <img src="../../assets/cases/workflow-result-api-900.jpg"
-               srcset="../../assets/cases/workflow-result-api-900.jpg 900w, ../../assets/cases/workflow-result-api-1800.jpg 1800w"
-               sizes="(max-width: 1168px) 100vw, 1120px"
-               alt="A generated workflow that branches: a trigger leads to an API Gateway node, which fans out to three parallel container service nodes."
-               width="1800" height="1000" loading="lazy" decoding="async">
-        </picture>
-        <figcaption class="case-caption">A branching result: an API gateway feeding three container services in parallel.</figcaption>
-        </figure>
+            <img src="../../assets/cases/workflow-canvas-dev.png" width="1440" height="800" loading="lazy" decoding="async"
+                 alt="The prompt stays on the left. The canvas connects a trigger, SNAT, subnet, Kubernetes cluster, node pool and PostgreSQL.">
+            <figcaption class="case-caption">The agent placed networking ahead of the cluster, making the deployment dependencies visible.</figcaption>
+          </figure>
       </div>
     </section>
 
-    <section class="case-section" id="entry">
-      <h3 class="case-sh">Entry point</h3>
-      <p class="case-prose">An empty canvas asks for the answer before the user has stated the problem. A prompt field turns that around: you describe the task, and the system does the decomposition.</p>
-      <p class="case-prose">The domain chips and template cards below exist for the other half of the audience. Someone who already knows the shape of their pipeline should not have to write a sentence to get to it, so the two entry modes sit on the same screen at the same level, with no mode switch between them.</p>
-      <div class="case-shots">
+    <section class="case-section spread-story" id="result" data-study>
+      <div class="story-copy">
+        <h3 class="case-sh">Reading the graph</h3>
+        <p class="case-prose">The layout shows which steps depend on the previous one and which share a starting point. Compare two workflows from the concept.</p>
+        <div class="switch" role="group" aria-label="Connection pattern" hidden>
+            <button type="button" aria-pressed="false">Sequence</button>
+            <button type="button" aria-pressed="true">Branches</button>
+            <button type="button" aria-pressed="false" data-pair>Compare</button>
+          </div>
+        <button type="button" class="trace jump link-hover" hidden>Trace connections<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 2v15m-7-7 7 7 7-7"/></svg></button>
+      </div>
+      <div class="study-frames" aria-live="polite">
         <figure class="case-shot">
-        <picture>
+            <picture><img src="../../assets/cases/workflow-canvas-dev.png" width="1440" height="800" loading="lazy" decoding="async"
+                 alt="The prompt stays on the left. The canvas connects a trigger, SNAT, subnet, Kubernetes cluster, node pool and PostgreSQL."></picture>
+            <figcaption class="case-caption">For the development environment, networking comes first, followed by a cluster, a node pool and a database.</figcaption>
+          </figure>
+        <figure class="case-shot">
+            <picture><img src="../../assets/cases/workflow-canvas-api.png" width="1440" height="800" loading="lazy" decoding="async"
+                 alt="The trigger connects to API Gateway, which branches out to three container services."></picture>
+            <figcaption class="case-caption">Three services branch off the same gateway. None has to wait for the other two.</figcaption>
+          </figure>
+      </div>
+    </section>
+
+    <section class="case-section spread-story" id="entry">
+      <div class="story-copy">
+        <h3 class="case-sh">Two ways in</h3>
+        <p class="case-prose">I put a prompt and a template library on the same screen. An engineer with a goal can describe it. Someone who already knows the architecture can start with a template.</p>
+      </div>
+      <figure class="case-shot">
+            <picture>
           <source type="image/webp" srcset="../../assets/cases/workflow-home-900.webp 900w, ../../assets/cases/workflow-home-1440.webp 1440w" sizes="(max-width: 1168px) 100vw, 1120px">
           <img src="../../assets/cases/workflow-home-900.jpg"
                srcset="../../assets/cases/workflow-home-900.jpg 900w, ../../assets/cases/workflow-home-1440.jpg 1440w"
@@ -149,55 +173,52 @@
                alt="Workflow Studio home screen with a prompt field reading 'describe your task and our AI agent will solve it', domain chips for inference, CI/CD, cloud events and containers, and template cards."
                width="1440" height="800" loading="lazy" decoding="async">
         </picture>
-        <figcaption class="case-caption">Entry point. A prompt field replaces the empty canvas, with domain chips and ready-made templates for anyone who would rather start from a known shape than a blank one.</figcaption>
-        </figure>
+            <figcaption class="case-caption">The categories below the prompt help engineers narrow down the templates.</figcaption>
+          </figure>
+    </section>
+
+    <section class="case-section spread-story" id="catalog" data-study>
+      <div class="story-copy">
+        <h3 class="case-sh">Adding a step</h3>
+        <p class="case-prose">I put the catalog in a drawer so engineers can still see the graph while adding a step. Each category describes what its tools do.</p>
+        <div class="switch" role="group" aria-label="Step catalog" hidden>
+            <button type="button" aria-pressed="false">Canvas</button>
+            <button type="button" aria-pressed="true">Catalog</button>
+            <button type="button" aria-pressed="false">Utilities</button>
+            <button type="button" aria-pressed="false">AI Factory</button>
+          </div>
+      </div>
+      <div class="study-frames" aria-live="polite">
+        <figure class="case-shot">
+            <picture><img src="../../assets/cases/workflow-canvas-api.png" width="1440" height="800" loading="lazy" decoding="async"
+                 alt="The trigger connects to API Gateway, which branches out to three container services."></picture>
+            <figcaption class="case-caption">Add in the lower right opens the step catalog.</figcaption>
+          </figure>
+        <figure class="case-shot">
+            <img src="../../assets/cases/workflow-drawer-catalog.png" width="464" height="800" loading="lazy" decoding="async"
+                 alt="A drawer with nine categories, from utilities to data platforms.">
+            <figcaption class="case-caption">Each category opens a list of steps the engineer can add.</figcaption>
+          </figure>
+        <figure class="case-shot">
+            <img src="../../assets/cases/workflow-drawer-utils.png" width="464" height="800" loading="lazy" decoding="async"
+                 alt="Utility steps for scripts, HTTP connections and running jobs.">
+            <figcaption class="case-caption">Utilities include a Bash script, an HTTP connector and a runner.</figcaption>
+          </figure>
+        <figure class="case-shot">
+            <img src="../../assets/cases/workflow-drawer-ai.png" width="464" height="800" loading="lazy" decoding="async"
+                 alt="The AI Factory drawer offers five steps for models, data and agents.">
+            <figcaption class="case-caption">AI Factory offers steps for inference, agent creation and retrieval-augmented generation.</figcaption>
+          </figure>
       </div>
     </section>
 
-    <section class="case-section" id="agent">
-      <h3 class="case-sh">Agent canvas</h3>
-      <p class="case-prose">I kept the request beside the canvas so engineers could compare the proposal with their brief. The YAML and Visual views let them inspect the same workflow as code or as a diagram.</p>
-      <div class="case-shots">
-        <figure class="case-shot">
-        <picture>
-          <source type="image/webp" srcset="../../assets/cases/workflow-agent-900.webp 900w, ../../assets/cases/workflow-agent-1440.webp 1440w" sizes="(max-width: 1168px) 100vw, 1120px">
-          <img src="../../assets/cases/workflow-agent-900.jpg"
-               srcset="../../assets/cases/workflow-agent-900.jpg 900w, ../../assets/cases/workflow-agent-1440.jpg 1440w"
-               sizes="(max-width: 1168px) 100vw, 1120px"
-               alt="Workflow Studio canvas while the AI agent works: the user's request sits in a left panel, the agent reports it is thinking through the steps, and the canvas awaits the generated workflow."
-               width="1440" height="800" loading="lazy" decoding="async">
-        </picture>
-        <figcaption class="case-caption">Agent canvas: the request pinned on the left, the agent thinking through the steps, the canvas waiting for the result.</figcaption>
-        </figure>
+    <section class="case-section spread-story" id="scenarios">
+      <div class="story-copy">
+        <h3 class="case-sh">One list for every workflow</h3>
+        <p class="case-prose">I kept hand-built workflows and agent drafts in the same list. Engineers can find a scenario by name or author without remembering how they started it.</p>
       </div>
-    </section>
-
-    <section class="case-section" id="catalog">
-      <h3 class="case-sh">Step catalogue</h3>
-      <p class="case-prose">The agent is one way in; the catalogue is the other. The catalogue groups steps by domain: utilities, AI Factory, containers, applications, infrastructure, networking, disks, databases, data platform. Every group has a plain-language line under it, because a name like AI Factory tells an engineer nothing about whether their model serving belongs there.</p>
-      <p class="case-prose">It opens as a drawer, not a page, so the canvas stays visible behind it. You choose a step against a workflow you can still see.</p>
-      <div class="case-shots">
-        <figure class="case-shot">
-          <picture>
-            <source type="image/webp" srcset="../../assets/cases/workflow-catalog-900.webp 900w, ../../assets/cases/workflow-catalog-1800.webp 1800w" sizes="(max-width: 1168px) 100vw, 1120px">
-            <img src="../../assets/cases/workflow-catalog-900.jpg"
-                 srcset="../../assets/cases/workflow-catalog-900.jpg 900w, ../../assets/cases/workflow-catalog-1800.jpg 1800w"
-                 sizes="(max-width: 1168px) 100vw, 1120px"
-                 alt="Workflow Studio step catalogue opening as a right-hand drawer, listing domains such as utilities, AI Factory, containers, applications, infrastructure, networking, disks, databases and data platform, each with a one-line description."
-                 width="1800" height="1000" loading="lazy" decoding="async">
-          </picture>
-          <figcaption class="case-caption">Every domain has a plain-language line. Engineers skip categories they have to guess at.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="case-section" id="scenarios">
-      <h3 class="case-sh">Saved scenarios</h3>
-      <p class="case-prose">Once generated, a workflow becomes an ordinary listed object with author, updated and created columns. That keeps the feature from fragmenting the product: the agent is an entry point, not a second system with its own storage and its own list.</p>
-      <p class="case-prose">Anything created by prompt lands in the same place as anything built by hand, under the same controls.</p>
-      <div class="case-shots">
-        <figure class="case-shot">
-        <picture>
+      <figure class="case-shot">
+            <picture>
           <source type="image/webp" srcset="../../assets/cases/workflow-scenarios-900.webp 900w, ../../assets/cases/workflow-scenarios-1440.webp 1440w" sizes="(max-width: 1168px) 100vw, 1120px">
           <img src="../../assets/cases/workflow-scenarios-900.jpg"
                srcset="../../assets/cases/workflow-scenarios-900.jpg 900w, ../../assets/cases/workflow-scenarios-1440.jpg 1440w"
@@ -205,12 +226,11 @@
                alt="Workflow Studio saved scenarios list, a table of workflows with author, updated date and created date columns."
                width="1440" height="808" loading="lazy" decoding="async">
         </picture>
-        <figcaption class="case-caption">Saved scenarios: workflows from the agent and from the editor in one list.</figcaption>
-        </figure>
-      </div>
+            <figcaption class="case-caption">The last edit date helps distinguish recent work from similarly named scenarios.</figcaption>
+          </figure>
     </section>
 
-    <p class="case-note mono">Concept work. Selected screens from a 14-screen exploration.</p>
+    <p class="case-note mono">A 14-screen concept. The animations illustrate dependencies for this case study.</p>
 
     <nav class="case-next" aria-label="More work">
       <a class="case-next-item" href="../yandex-ask-learn/">
@@ -245,5 +265,6 @@
 </div>
 
 <script src="../../assets/app.js"></script>
+<script src="../../assets/workflow.js"></script>
 </body>
 </html>

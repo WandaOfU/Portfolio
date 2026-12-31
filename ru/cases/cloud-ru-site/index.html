@@ -49,6 +49,7 @@
 }
 </script>
 <link rel="stylesheet" href="../../../assets/styles.css">
+<link rel="stylesheet" href="../../../assets/feature.css">
 </head>
 <body>
 <div class="shell" id="view-case">
@@ -66,21 +67,36 @@
     </div>
   </div>
 
-  <main id="main" tabindex="-1" class="case">
+  <main id="main" tabindex="-1" class="case cloud">
     <div class="case-lede">
-      <div class="case-category mono">Маркетинговый сайт / страницы и&nbsp;блоки</div>
       <div class="case-label">
         <span class="case-num" aria-hidden="true">(02)</span>
         <h2 class="case-h">Сайт Cloud.ru</h2>
       </div>
-      <p class="case-prose">Я&nbsp;спроектировал блок пересказа статей и&nbsp;описал, как&nbsp;он&nbsp;меняется, пока GigaChat готовит текст. Ещё я&nbsp;работал над&nbsp;разделами сайта и&nbsp;библиотекой компонентов.</p>
+      <div class="case-category mono">Маркетинговый сайт / страницы и&nbsp;блоки</div>
     </div>
 
     <figure class="opener stream-opener">
-      <span class="stream">
-        <span class="stream-byline"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M2 13v6M9 7v18M16 1v30M23 7v18M30 13v6"/></svg>Пересказ от&nbsp;GigaChat</span>
-        <span class="stream-copy">Виртуальная машина&nbsp;— это виртуальный сервер, развернутый на&nbsp;вычислительных ресурсах платформы Cloud.ru Evolution. Она позволяет запускать приложения в&nbsp;различных окружениях и&nbsp;управляется удаленно.</span>
-      </span>
+      <div class="spread">
+        <span class="stream">
+          <span class="stream-byline"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M2 13v6M9 7v18M16 1v30M23 7v18M30 13v6"/></svg>Пересказ от&nbsp;GigaChat</span>
+          <span class="stream-copy">Виртуальная машина&nbsp;— это виртуальный сервер, развернутый на&nbsp;вычислительных ресурсах платформы Cloud.ru Evolution. Она позволяет запускать приложения в&nbsp;различных окружениях и&nbsp;управляется удаленно.</span>
+        </span>
+        <div class="cover-text">
+          <p class="case-prose">Я&nbsp;спроектировал блок пересказа статей и&nbsp;описал, как&nbsp;он&nbsp;меняется, пока GigaChat готовит текст. Ещё я&nbsp;работал над&nbsp;разделами сайта и&nbsp;библиотекой компонентов.</p>
+          <a class="jump link-hover" href="#blog">Посмотреть анимацию<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 2v15m-7-7 7 7 7-7"/></svg></a>
+        </div>
+        <div class="case-shot">
+          <picture>
+            <source type="image/webp" srcset="../../../assets/cases/cru-blog-summary-400.webp 400w, ../../../assets/cases/cru-blog-summary-800.webp 800w" sizes="(max-width: 1168px) 100vw, 1120px">
+            <img src="../../../assets/cases/cru-blog-summary-800.jpg"
+                 srcset="../../../assets/cases/cru-blog-summary-400.jpg 400w, ../../../assets/cases/cru-blog-summary-800.jpg 800w"
+                 sizes="(max-width: 1168px) 100vw, 1120px"
+                 alt="Три состояния блока Гига-пересказа: свёрнутое в одну строку заголовка, загрузка с мерцающими полосами-заглушками и готовое, с текстом пересказа и строкой оценки пальцем вверх или вниз."
+                 width="800" height="1430" fetchpriority="high" decoding="async">
+          </picture>
+        </div>
+      </div>
       <figcaption class="case-caption">Фрагмент пересказа крупным планом. В&nbsp;макете текст появляется по&nbsp;предложениям. <button class="replay" type="button" hidden>Повторить</button></figcaption>
     </figure>
 
@@ -100,13 +116,15 @@
       <a href="#hero" class="link-hover">Обложки</a>
     </nav>
 
-    <section class="case-section" id="blog">
-      <h3 class="case-sh">Как&nbsp;появляется ИИ-пересказ</h3>
-      <p class="case-prose">Перед чтением статьи можно открыть краткий пересказ от&nbsp;GigaChat. Я&nbsp;описал четыре состояния компонента. Сначала блок свёрнут, после клика появляется скелетон. Затем по&nbsp;одному проявляются предложения. Когда пересказ готов, читатель может оценить его.</p>
-      <p class="case-prose">Интервал между предложениями&nbsp;— 700 мс. Градиент на&nbsp;знаке GigaChat и&nbsp;заголовке движется синхронно три секунды, затем останавливается на&nbsp;две.</p>
-      <div class="timing">
-        <header><div class="case-category mono">Ритм по&nbsp;спецификации</div><button hidden type="button">Воспроизвести</button></header>
-        <p><span>Пересказ появляется в&nbsp;начале статьи.</span> <span>Предложения проявляются по&nbsp;одному.</span> <span>В&nbsp;конце читатель может оценить результат.</span></p>
+    <section class="case-section chapter summary" id="blog">
+      <div class="chapter-copy">
+        <h3 class="case-sh">Как&nbsp;появляется ИИ-пересказ</h3>
+        <p class="case-prose">Перед чтением статьи можно открыть краткий пересказ от&nbsp;GigaChat. Я&nbsp;описал четыре состояния компонента. Сначала блок свёрнут, после клика появляется скелетон. Затем по&nbsp;одному проявляются предложения. Когда пересказ готов, читатель может оценить его.</p>
+        <p class="case-prose">Интервал между предложениями&nbsp;— 700 мс. Градиент на&nbsp;знаке GigaChat и&nbsp;заголовке движется синхронно три секунды, затем останавливается на&nbsp;две.</p>
+        <div class="timing">
+          <header><div class="case-category mono">Ритм по&nbsp;спецификации</div><button hidden type="button">Воспроизвести</button></header>
+          <p><span>Пересказ появляется в&nbsp;начале статьи.</span> <span>Предложения проявляются по&nbsp;одному.</span> <span>В&nbsp;конце читатель может оценить результат.</span></p>
+        </div>
       </div>
       <div class="case-shots">
         <figure class="case-shot">
@@ -145,9 +163,11 @@
       </div>
     </section>
 
-    <section class="case-section" id="events">
-      <h3 class="case-sh">Календарь мероприятий</h3>
-      <p class="case-prose">Календарь вебинаров, конференций, хакатонов и&nbsp;лекций. Ближайшие события идут первыми, с&nbsp;датой регистрации и&nbsp;кнопкой регистрации; прошедшие стоят ниже со&nbsp;ссылкой на&nbsp;видео и&nbsp;фильтруются по&nbsp;сервису и&nbsp;по&nbsp;наличию видео. Между ними блок подписки: он&nbsp;ловит тех, кому сегодня не&nbsp;на&nbsp;что&nbsp;пойти.</p>
+    <section class="case-section chapter reverse" id="events">
+      <div class="chapter-copy">
+        <h3 class="case-sh">Календарь мероприятий</h3>
+        <p class="case-prose">Календарь вебинаров, конференций, хакатонов и&nbsp;лекций. Ближайшие события идут первыми, с&nbsp;датой регистрации и&nbsp;кнопкой регистрации; прошедшие стоят ниже со&nbsp;ссылкой на&nbsp;видео и&nbsp;фильтруются по&nbsp;сервису и&nbsp;по&nbsp;наличию видео. Между ними блок подписки: он&nbsp;ловит тех, кому сегодня не&nbsp;на&nbsp;что&nbsp;пойти.</p>
+      </div>
       <figure class="case-shot">
         <picture>
           <source type="image/webp" srcset="../../../assets/cases/cru-events-responsive-900.webp 371w, ../../../assets/cases/cru-events-responsive-1800.webp 742w" sizes="(max-width: 1168px) 100vw, 1120px">
@@ -161,9 +181,11 @@
       </figure>
     </section>
 
-    <section class="case-section" id="event-page">
-      <h3 class="case-sh">Страница события</h3>
-      <p class="case-prose">Формат и&nbsp;дата помогают решить, подходит ли&nbsp;событие. На&nbsp;узком экране я&nbsp;поставил кнопку регистрации над&nbsp;иллюстрацией.</p>
+    <section class="case-section chapter wide" id="event-page">
+      <div class="chapter-copy">
+        <h3 class="case-sh">Страница события</h3>
+        <p class="case-prose">Формат и&nbsp;дата помогают решить, подходит ли&nbsp;событие. На&nbsp;узком экране я&nbsp;поставил кнопку регистрации над&nbsp;иллюстрацией.</p>
+      </div>
       <figure class="case-shot">
         <picture>
           <source type="image/webp" srcset="../../../assets/cases/cru-event-page-900.webp 900w, ../../../assets/cases/cru-event-page-1800.webp 1800w" sizes="(max-width: 1168px) 100vw, 1120px">
@@ -177,9 +199,11 @@
       </figure>
     </section>
 
-    <section class="case-section" id="awards">
-      <h3 class="case-sh">Страница наград</h3>
-      <p class="case-prose">Страница для&nbsp;всех рейтингов и&nbsp;наград компании. Три первых места идут впереди иллюстрированными карточками, у&nbsp;каждой указаны источник и&nbsp;год; дальше полный список группируется по&nbsp;годам и&nbsp;фильтруется по&nbsp;типу: рыночные рейтинги, продуктовые и&nbsp;отраслевые награды, рейтинги работодателей. Первый экран говорит, какие три важнее всего. За&nbsp;справкой люди идут в&nbsp;список.</p>
+    <section class="case-section chapter wide" id="awards">
+      <div class="chapter-copy">
+        <h3 class="case-sh">Страница наград</h3>
+        <p class="case-prose">Страница для&nbsp;всех рейтингов и&nbsp;наград компании. Три первых места идут впереди иллюстрированными карточками, у&nbsp;каждой указаны источник и&nbsp;год; дальше полный список группируется по&nbsp;годам и&nbsp;фильтруется по&nbsp;типу: рыночные рейтинги, продуктовые и&nbsp;отраслевые награды, рейтинги работодателей. Первый экран говорит, какие три важнее всего. За&nbsp;справкой люди идут в&nbsp;список.</p>
+      </div>
       <div class="case-shots">
         <figure class="case-shot">
           <picture>
@@ -206,9 +230,11 @@
       </div>
     </section>
 
-    <section class="case-section" id="blocks">
-      <h3 class="case-sh">Блоки-карусели</h3>
-      <p class="case-prose">Переиспользуемые блоки-карусели для&nbsp;страниц сайта, описанные один раз набором: число карточек, состояния, поведение стрелок и&nbsp;точек и&nbsp;то, как&nbsp;каждый блок ужимается при&nbsp;сужении экрана. Другие дизайнеры и&nbsp;разработчики собирают из&nbsp;них страницы, не&nbsp;спрашивая меня.</p>
+    <section class="case-section chapter reverse" id="blocks">
+      <div class="chapter-copy">
+        <h3 class="case-sh">Блоки-карусели</h3>
+        <p class="case-prose">Переиспользуемые блоки-карусели для&nbsp;страниц сайта, описанные один раз набором: число карточек, состояния, поведение стрелок и&nbsp;точек и&nbsp;то, как&nbsp;каждый блок ужимается при&nbsp;сужении экрана. Другие дизайнеры и&nbsp;разработчики собирают из&nbsp;них страницы, не&nbsp;спрашивая меня.</p>
+      </div>
       <figure class="case-shot">
         <picture>
           <source type="image/webp" srcset="../../../assets/cases/cru-carousels-900.webp 724w, ../../../assets/cases/cru-carousels-1800.webp 1448w" sizes="(max-width: 1168px) 100vw, 1120px">
@@ -222,9 +248,11 @@
       </figure>
     </section>
 
-    <section class="case-section" id="hero">
-      <h3 class="case-sh">Обложки разделов</h3>
-      <p class="case-prose">Обложки разделов сайта, которые выпускались раз в&nbsp;квартал под&nbsp;текущую бренд-кампанию. Рамка фиксирована, слот под&nbsp;текст фиксирован, меняется только графика.</p>
+    <section class="case-section chapter wide" id="hero">
+      <div class="chapter-copy">
+        <h3 class="case-sh">Обложки разделов</h3>
+        <p class="case-prose">Обложки разделов сайта, которые выпускались раз в&nbsp;квартал под&nbsp;текущую бренд-кампанию. Рамка фиксирована, слот под&nbsp;текст фиксирован, меняется только графика.</p>
+      </div>
       <figure class="case-shot">
         <picture>
           <source type="image/webp" srcset="../../../assets/cases/cru-hero-900.webp 900w, ../../../assets/cases/cru-hero-1800.webp 1800w" sizes="(max-width: 1168px) 100vw, 1120px">

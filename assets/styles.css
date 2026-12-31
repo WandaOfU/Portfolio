@@ -125,12 +125,13 @@
   --ease-spring: cubic-bezier(.22, 1, .36, 1);
 
   --gutter: 24px;
-  --text-heading-size: clamp(1.875rem, 3.34vw, 3rem);
-  --text-heading-leading: 1;
-  --text-heading-tracking: -.02em;
-  --text-subheading-size: clamp(1.375rem, 2vw, 1.75rem);
-  --text-subheading-leading: 1.1;
-  --text-index-size: clamp(1.5rem, 2.5vw, 2.25rem);
+  --text-heading-size: clamp(2rem, 6.35vw, 6rem);
+  --text-heading-leading: .98;
+  --text-heading-tracking: -.04em;
+  --text-subheading-size: clamp(2.25rem, 5vw, 4.5rem);
+  --text-subheading-leading: 1.02;
+  --text-index-size: clamp(2rem, 3.75vw, 3.5rem);
+  --text-intro-size: clamp(1.25rem, 2.15vw, 2rem);
   --text-deck-size: clamp(1.25rem, 1.7vw, 1.5rem);
   --text-prose-size: clamp(1.125rem, 1.4vw, 1.25rem);
   --text-meta-size: .875rem;
@@ -364,6 +365,15 @@ a { color: inherit; text-decoration: none; }
   justify-content: space-between;
   gap: 48px;
   flex: 1;
+}
+
+/* The cover, contents, case title and colophon use the same outer rails. */
+.shell > :is(.site-bar, main, .identity) {
+  width: min(100%, 1280px);
+  margin-inline: auto;
+}
+@media (max-width: 700px) {
+  :root { --text-heading-size: clamp(2.125rem, 10.6vw, 4rem); }
 }
 
 /* The entrance rises, and it is applied to the shell's three children rather
@@ -682,15 +692,15 @@ html.vt .shell > footer {
 }
 .cover-lines { display: grid; gap: 24px; justify-items: start; }
 .tagline {
-  font-size: var(--text-body-size);
-  line-height: 1.1;
-  letter-spacing: -.015em;
-  text-transform: uppercase;
+  font-size: clamp(2rem, 4.3vw, 4rem);
+  line-height: 1.02;
+  letter-spacing: -.04em;
   margin: 0;
   white-space: nowrap;
 }
 .tagline .line { display: block; }
 .feature-link {
+  font-size: 1.125rem;
   display: inline-flex;
   align-items: center;
   gap: 12px;
@@ -704,7 +714,7 @@ html.vt .shell > footer {
   .name-middle { flex-direction: column; gap: 28px; }
   .portrait-pair { --side: min(45vw, 220px); }
   .cover-lines { width: 100%; gap: 20px; }
-  .tagline { font-size: clamp(1.25rem, 6vw, 1.75rem); white-space: normal; }
+  .tagline { font-size: clamp(1.625rem, 8.6vw, 3.5rem); white-space: normal; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .name-middle .paren {
@@ -742,7 +752,24 @@ html.vt .tagline .line { animation: none; opacity: 1; transform: none; }
 /* ---------- PROJECTS INDEX ---------- */
 /* Contents. The links and images stay together until a pointer can drive
    a separate sticky plate. With no script the list remains fully illustrated. */
-.index { display: grid; align-items: start; gap: 48px; }
+.index { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 24px; }
+.index-heading {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--theme-hairline);
+}
+.index-heading h2 {
+  font-size: var(--text-heading-size);
+  letter-spacing: var(--text-heading-tracking);
+  line-height: var(--text-heading-leading);
+  font-weight: 400;
+  margin: 0;
+}
+.index-heading span { font-size: var(--text-meta-size); color: var(--theme-muted); }
 .index-list { min-width: 0; }
 .index-item {
   display: flex;
@@ -754,17 +781,20 @@ html.vt .tagline .line { animation: none; opacity: 1; transform: none; }
 .index-item:first-child { padding-top: 0; border-top: 0; }
 .index-label, .case-label {
   display: flex;
-  align-items: baseline;
-  gap: 12px;
+  align-items: start;
+  gap: clamp(12px, 1.5vw, 20px);
   line-height: 1;
-  letter-spacing: -.02em;
-  text-transform: uppercase;
+  letter-spacing: -.04em;
 }
 .index-label {
   font-size: var(--text-index-size);
   transition: color .25s var(--ease-spring);
 }
-.index-num, .case-num { font-variant-numeric: tabular-nums; }
+.index-num, .case-num { font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.index-num { font-size: clamp(1.125rem, 1.55vw, 1.5rem); margin-top: .24em; }
+.index-item { --number-space: clamp(1.75rem, 2.5vw, 2.25rem); --index-gap: clamp(12px, 1.5vw, 20px); }
+.index-item .index-num { flex: 0 0 var(--number-space); }
+.index-item :is(.index-cat, .index-desc) { margin-left: calc(var(--number-space) + var(--index-gap)); }
 .index-title, .case-h { text-wrap: balance; min-width: 0; overflow-wrap: anywhere; }
 .index-cat, .case-category, .case-meta, .index-progress {
   font-size: var(--text-meta-size);
@@ -869,14 +899,14 @@ html.vt .tagline .line { animation: none; opacity: 1; transform: none; }
   .index-item:hover .index-label { color: var(--theme-accent); }
 }
 @media (hover: hover) and (min-width: 900px) {
-  .index.with-preview { grid-template-columns: minmax(0, 1fr) min(44%, 640px); }
+  .index.with-preview { grid-template-columns: minmax(0, 11fr) minmax(0, 10fr); }
   .index-preview {
     display: block;
     position: sticky;
     top: 24px;
     align-self: start;
   }
-  .index-preview .index-shots { margin: 0; --crop: 1; }
+  .index-preview .index-shots { margin: 0; --crop: 10 / 11; }
   .index-preview .index-caption {
     display: flex;
     align-items: center;
@@ -902,8 +932,7 @@ html.vt .tagline .line { animation: none; opacity: 1; transform: none; }
   .index-item:active .index-label, .feature-link:active, .zoom:active { transform: scale(.99); transition-duration: .1s; }
 }
 
-/* Case openings read across a spread. Long explanations share one
-   narrower measure, with section titles in the outside column. */
+/* Shared case layout. Feature openings and chapters live in feature.css. */
 .case {
   width: min(100%, 1280px);
   margin: 0 auto;
@@ -950,7 +979,7 @@ html.vt .tagline .line { animation: none; opacity: 1; transform: none; }
   border: 1px solid var(--theme-hairline);
 }
 .case .case-section, .case .case-note, .case .case-next {
-  width: min(100%, 1120px);
+  width: 100%;
   margin: 56px auto 0;
 }
 .case .case-section { display: grid; align-items: start; grid-template-columns: minmax(0, 1fr); gap: 20px; }
@@ -959,17 +988,12 @@ html.vt .tagline .line { animation: none; opacity: 1; transform: none; }
 .case .case-toc { margin-inline: 0; padding-block: 8px; }
 .case .case-toc a { font-size: .875rem; letter-spacing: .03em; min-height: 44px; display: flex; align-items: center; }
 @media (min-width: 701px) {
-  .case-lede { grid-template-columns: 1.15fr 1fr; gap: 12px 48px; align-items: start; }
-  .case-category { grid-column: 1 / -1; }
-  .case-lede .case-prose { margin: 0; }
-  .case .case-section { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: 48px; }
   .case-section > :is(.case-prose,.case-list,.case-pairs) { grid-column: 2; }
   .case-section > .case-sh { grid-column: 1; grid-row: 1; }
   .case-section > .case-sh + :is(.case-shot,.case-shots) { margin-top: 0; }
   .case-shots:has([data-shape="phone"]) { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); }
   #blog .case-shots { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 24px; }
-  #events .case-shot { grid-column: 2; }
-  #blog .case-shot:last-child { grid-column: 1 / -1; width: min(100%, 720px); justify-self: center; }
+  #blog .case-shot:last-child { grid-column: 1 / -1; }
 }
 @media (max-width: 700px) {
   .case .case-section, .case .case-note, .case .case-next { margin-top: 24px; }
@@ -1035,22 +1059,14 @@ html.vt .tagline .line { animation: none; opacity: 1; transform: none; }
   color: var(--theme-text);
 }
 .case-next-label { color: var(--theme-muted); transition: color .25s var(--ease-spring); }
-/* Uppercase here for the same reason as .index-title and .case-h, not as a
-   style choice of its own: this element carries the case-title view-transition
-   name and morphs into the heading on the page it links to. Leave it in mixed
-   case and the browser cross-fades one set of letterforms into a different
-   one. "All projects" comes along with it, which reads fine — it is a nav
-   label, and the chrome around it is uppercase already. */
+/* Keep mixed-case titles throughout the transition to the next project. */
 .case-next-title {
   font-family: var(--font-display);
-  font-size: var(--text-body-size);
+  font-size: clamp(1.625rem, 3vw, 2.75rem);
   font-weight: 400;
-  text-transform: uppercase;
-  letter-spacing: var(--text-body-tracking);
-  /* 1.3, not the reading step's 1.0: this is a case title and titles got long
-     enough to wrap here — "Animating UX at Cloud.ru" takes two lines at 30px,
-     where flat leading collides. */
-  line-height: 1.3;
+  letter-spacing: -.035em;
+  line-height: 1.15;
+  text-wrap: balance;
   /* The values in the identity block carry an underline for the same reason:
      on a ground with no tone left to spend, affordance is carried by shape. */
   text-decoration: underline;
@@ -1267,7 +1283,7 @@ html.vt .tagline .line { animation: none; opacity: 1; transform: none; }
 .case-section[id] { scroll-margin-top: calc(var(--toc-h, 62px) + 10px); }
 .case-sh {
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 400;
   font-size: var(--text-subheading-size);
   letter-spacing: var(--text-body-tracking);
   line-height: var(--text-subheading-leading);
@@ -1417,11 +1433,32 @@ html.vt .tagline .line { animation: none; opacity: 1; transform: none; }
 }
 
 /* About uses a short standfirst and direct links to the work. */
-.statement { width: min(100%, 1080px); margin: auto; display: grid; gap: 24px; }
+.statement {
+  margin-block: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 48px;
+  align-items: center;
+}
+.statement .portrait { display: block; width: 100%; height: auto; border-radius: 0; }
+.profile-copy { display: grid; gap: 24px; justify-items: start; }
+.statement h2 {
+  margin: 0;
+  font-size: var(--text-subheading-size);
+  font-weight: 400;
+  letter-spacing: -.04em;
+  line-height: var(--text-subheading-leading);
+  text-wrap: balance;
+}
 .statement p { margin: 0; max-width: 42ch; font-size: var(--text-deck-size); line-height: 1.35; }
-.statement p:first-child { font-size: clamp(2rem, 5.2vw, 5rem); letter-spacing: -.035em; line-height: 1.04; max-width: 24ch; text-wrap: balance; }
-.statement a { text-decoration: underline; text-underline-offset: .15em; }
-/* ---------- identity block: role, name, contacts, pinned bottom-left ---------- */
+.statement p a { text-decoration: underline; text-underline-offset: .15em; }
+@media (max-width: 700px) {
+  .statement { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .statement .portrait { width: min(55vw, 320px); }
+  .statement h2 { font-size: var(--text-heading-size); }
+  .profile-copy { gap: 20px; }
+}
+
 .identity {
   display: flex;
   flex-direction: column;

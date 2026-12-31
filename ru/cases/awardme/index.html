@@ -49,6 +49,7 @@
 }
 </script>
 <link rel="stylesheet" href="../../../assets/styles.css">
+<link rel="stylesheet" href="../../../assets/feature.css">
 </head>
 <body>
 <div class="shell" id="view-case">
@@ -66,19 +67,22 @@
     </div>
   </div>
 
-  <main id="main" tabindex="-1" class="case">
+  <main id="main" tabindex="-1" class="case award">
     <div class="case-lede">
-      <div class="case-category mono">Платформа признания / продукт</div>
       <div class="case-label">
         <span class="case-num" aria-hidden="true">(01)</span>
         <h2 class="case-h">AwardMe</h2>
       </div>
-      <p class="case-prose">Я&nbsp;спроектировал сервис, где компании выдают бейджи за&nbsp;навыки. Сотрудник может поделиться бейджем, а&nbsp;работодатель&nbsp;— проверить, кто его выдал и&nbsp;за&nbsp;что.</p>
+      <div class="case-category mono">Платформа признания / продукт</div>
     </div>
 
     <figure class="opener detail-awardme">
       <div class="spread">
         <div class="still"><video muted playsinline preload="none" width="720" height="960" poster="../../../assets/editorial/awardme.webp" src="../../../assets/editorial/awardme.mp4" aria-label="Эмалевый значок с пиксельным сердцем на лацкане пиджака."></video></div>
+        <div class="cover-text">
+          <p class="case-prose">Я&nbsp;спроектировал сервис, где компании выдают бейджи за&nbsp;навыки. Сотрудник может поделиться бейджем, а&nbsp;работодатель&nbsp;— проверить, кто его выдал и&nbsp;за&nbsp;что.</p>
+          <a class="jump link-hover" href="#creation">Как&nbsp;создать бейдж<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 2v15m-7-7 7 7 7-7"/></svg></a>
+        </div>
         <div class="case-shot">
           <picture>
           <source type="image/webp" srcset="../../../assets/cases/awardme-badge-900.webp 900w, ../../../assets/cases/awardme-badge-1440.webp 1440w" sizes="(max-width: 700px) 135vw, (max-width: 1328px) 81vw, 1037px">
@@ -109,9 +113,11 @@
       <a href="#profile" class="link-hover">Профиль</a>
     </nav>
 
-    <section class="case-section" id="creation">
-      <h3 class="case-sh">Почему видимость идёт первой</h3>
-      <p class="case-prose">Сначала автор выбирает, кто увидит бейдж. Коллегам знакомы внутренние термины, а&nbsp;для&nbsp;публичной страницы их&nbsp;придётся объяснить. Поэтому я&nbsp;поставил выбор аудитории перед названием и&nbsp;описанием. До&nbsp;публикации можно открыть предпросмотр.</p>
+    <section class="case-section chapter split" id="creation">
+      <div class="chapter-copy">
+        <h3 class="case-sh">Почему видимость идёт первой</h3>
+        <p class="case-prose">Сначала автор выбирает, кто увидит бейдж. Коллегам знакомы внутренние термины, а&nbsp;для&nbsp;публичной страницы их&nbsp;придётся объяснить. Поэтому я&nbsp;поставил выбор аудитории перед названием и&nbsp;описанием. До&nbsp;публикации можно открыть предпросмотр.</p>
+      </div>
       <figure class="case-shot">
         <picture>
           <source type="image/webp" srcset="../../../assets/cases/awardme-create-900.webp 900w, ../../../assets/cases/awardme-create-1440.webp 1440w" sizes="(max-width: 1168px) 100vw, 1120px">
@@ -125,9 +131,11 @@
       </figure>
     </section>
 
-    <section class="case-section" id="badge">
-      <h3 class="case-sh">Что&nbsp;подтверждает бейдж</h3>
-      <p class="case-prose">AwardMe использует стандарт Open Badges. В&nbsp;метаданных каждого бейджа указаны организация, критерии, подтверждение и&nbsp;дата выдачи. Работодатель может проверить награду по&nbsp;ссылке из&nbsp;резюме.</p>
+    <section class="case-section chapter wide" id="badge">
+      <div class="chapter-copy">
+        <h3 class="case-sh">Что&nbsp;подтверждает бейдж</h3>
+        <p class="case-prose">AwardMe использует стандарт Open Badges. В&nbsp;метаданных каждого бейджа указаны организация, критерии, подтверждение и&nbsp;дата выдачи. Работодатель может проверить награду по&nbsp;ссылке из&nbsp;резюме.</p>
+      </div>
       <figure class="case-shot">
         <picture>
           <source type="image/webp" srcset="../../../assets/cases/awardme-badge-900.webp 900w, ../../../assets/cases/awardme-badge-1440.webp 1440w" sizes="(max-width: 1168px) 100vw, 1120px">
@@ -141,9 +149,11 @@
       </figure>
     </section>
 
-    <section class="case-section" id="dashboard">
-      <h3 class="case-sh">Как&nbsp;поделиться наградой</h3>
-      <p class="case-prose">Последний бейдж занимает самую крупную плитку. Я&nbsp;поставил на&nbsp;неё кнопку «Поделиться», чтобы награду можно было сразу отправить коллегам. Тем, кто ещё не&nbsp;получил бейдж, главная предлагает выбрать интересы и&nbsp;посмотреть рекомендации.</p>
+    <section class="case-section chapter reverse" id="dashboard">
+      <div class="chapter-copy">
+        <h3 class="case-sh">Как&nbsp;поделиться наградой</h3>
+        <p class="case-prose">Последний бейдж занимает самую крупную плитку. Я&nbsp;поставил на&nbsp;неё кнопку «Поделиться», чтобы награду можно было сразу отправить коллегам. Тем, кто ещё не&nbsp;получил бейдж, главная предлагает выбрать интересы и&nbsp;посмотреть рекомендации.</p>
+      </div>
       <figure class="case-shot">
         <picture>
           <source type="image/webp" srcset="../../../assets/cases/awardme-dash-900.webp 713w, ../../../assets/cases/awardme-dash-1800.webp 1427w" sizes="(max-width: 1168px) 100vw, 1120px">
@@ -157,10 +167,12 @@
       </figure>
     </section>
 
-    <section class="case-section" id="organisation">
-      <h3 class="case-sh">Страница организации</h3>
-      <p class="case-prose">Страница организации должна держать два разных масштаба: компанию с&nbsp;шестью бейджами и&nbsp;компанию с&nbsp;несколькими сотнями. Вкладки разводят бейджи и&nbsp;коллекции, чтобы списки не&nbsp;размывали друг друга, а&nbsp;поиск, сортировка и&nbsp;пагинация стоят на&nbsp;первом экране: если достраивать их, когда список уже вырос, придётся переделывать сетку.</p>
-      <p class="case-prose">Описание самой организации стоит над&nbsp;вкладками. Для&nbsp;человека, пришедшего по&nbsp;ссылке с&nbsp;бейджа, компания и&nbsp;есть тот контекст, без&nbsp;которого бейдж не&nbsp;читается.</p>
+    <section class="case-section chapter wide" id="organisation">
+      <div class="chapter-copy">
+        <h3 class="case-sh">Страница организации</h3>
+        <p class="case-prose">Страница организации должна держать два разных масштаба: компанию с&nbsp;шестью бейджами и&nbsp;компанию с&nbsp;несколькими сотнями. Вкладки разводят бейджи и&nbsp;коллекции, чтобы списки не&nbsp;размывали друг друга, а&nbsp;поиск, сортировка и&nbsp;пагинация стоят на&nbsp;первом экране: если достраивать их, когда список уже вырос, придётся переделывать сетку.</p>
+        <p class="case-prose">Описание самой организации стоит над&nbsp;вкладками. Для&nbsp;человека, пришедшего по&nbsp;ссылке с&nbsp;бейджа, компания и&nbsp;есть тот контекст, без&nbsp;которого бейдж не&nbsp;читается.</p>
+      </div>
       <figure class="case-shot">
         <picture>
           <source type="image/webp" srcset="../../../assets/cases/awardme-company-900.webp 900w, ../../../assets/cases/awardme-company-1440.webp 1440w" sizes="(max-width: 1168px) 100vw, 1120px">
@@ -174,9 +186,11 @@
       </figure>
     </section>
 
-    <section class="case-section" id="admin">
-      <h3 class="case-sh">Администрирование</h3>
-      <p class="case-prose">В&nbsp;админке можно управлять бейджами, коллекциями, участниками и&nbsp;интеграциями. Лента показывает, кто, что&nbsp;и&nbsp;когда изменил.</p>
+    <section class="case-section chapter split" id="admin">
+      <div class="chapter-copy">
+        <h3 class="case-sh">Администрирование</h3>
+        <p class="case-prose">В&nbsp;админке можно управлять бейджами, коллекциями, участниками и&nbsp;интеграциями. Лента показывает, кто, что&nbsp;и&nbsp;когда изменил.</p>
+      </div>
       <figure class="case-shot">
         <picture>
           <source type="image/webp" srcset="../../../assets/cases/awardme-admin-900.webp 865w, ../../../assets/cases/awardme-admin-1800.webp 1730w" sizes="(max-width: 1168px) 100vw, 1120px">
@@ -190,9 +204,11 @@
       </figure>
     </section>
 
-    <section class="case-section" id="profile">
-      <h3 class="case-sh">Профиль пользователя</h3>
-      <p class="case-prose">Под&nbsp;краткой биографией расположена сетка наград. У&nbsp;каждого бейджа видны дата и&nbsp;организация, которая его выдала. Владелец профиля выбирает, какие награды показывать.</p>
+    <section class="case-section chapter reverse" id="profile">
+      <div class="chapter-copy">
+        <h3 class="case-sh">Профиль пользователя</h3>
+        <p class="case-prose">Под&nbsp;краткой биографией расположена сетка наград. У&nbsp;каждого бейджа видны дата и&nbsp;организация, которая его выдала. Владелец профиля выбирает, какие награды показывать.</p>
+      </div>
       <figure class="case-shot">
         <picture>
           <source type="image/webp" srcset="../../../assets/cases/awardme-profile-900.webp 900w, ../../../assets/cases/awardme-profile-1800.webp 1800w" sizes="(max-width: 1168px) 100vw, 1120px">

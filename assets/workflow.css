@@ -1,0 +1,94 @@
+/* The opening photograph and its corresponding product detail share a crop. */
+.workflow .opener { --screen-ratio: 1.52; --magnification: 168%; --crop-x: 32%; --crop-y: 47%; }
+.workflow .story-copy { display: grid; align-content: start; gap: 20px; }
+.workflow .study-frames { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.workflow .case-shot { min-width: 0; }
+.workflow .case-caption { text-wrap: pretty; }
+.workflow .trace {
+  border: 0;
+  border-radius: 0;
+  background: none;
+  padding: 0;
+  font-family: inherit;
+  color: var(--theme-text);
+  cursor: pointer;
+}
+.workflow .trace[hidden] { display: none; }
+.workflow .trace svg { transform: rotate(-90deg); }
+.workflow #agent { margin-top: 24px; }
+.workflow #agent .zoom { position: relative; }
+.workflow .reveal {
+  position: absolute;
+  inset: 40% 3% 35% 28%;
+  background: #eeeff3; /* Canvas fill in TemplateDevOkruzhenie */
+  pointer-events: none;
+}
+.workflow #result .zoom { overflow: hidden; position: relative; }
+.workflow #result picture { position: relative; aspect-ratio: 1060 / 580; overflow: hidden; }
+.workflow #result :is(picture img, .connections) {
+  position: absolute;
+  width: 135.8491%;
+  max-width: none;
+  height: auto;
+  left: -35.0943%;
+  top: -19.8276%;
+}
+.workflow .connections { pointer-events: none; fill: none; stroke: #006c4e; stroke-width: 5; }
+.workflow .connections path { opacity: 0; stroke-dasharray: 1; }
+.workflow #catalog .switch { column-gap: 16px; row-gap: 4px; }
+.workflow #catalog .case-shot:not(:first-child) img { max-width: 464px; }
+@media screen and (width > 700px) {
+  .workflow .spread-story { grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 24px 48px; }
+  .workflow #result { grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); }
+  .workflow #result .story-copy { grid-area: 1 / 2; position: sticky; top: calc(var(--toc-h, 62px) + 24px); }
+  .workflow #agent .case-sh { font-size: clamp(2.5rem, 5.65vw, 5.5rem); }
+  .workflow #catalog .story-copy { position: sticky; top: calc(var(--toc-h, 62px) + 24px); }
+  .workflow #entry { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .workflow #entry .story-copy { display: contents; }
+  .workflow #entry .case-shot { grid-column: 1 / -1; }
+  .workflow #entry picture { position: relative; overflow: hidden; aspect-ratio: 1.85; }
+  .workflow #entry img { position: absolute; width: 130%; max-width: none; left: -27%; top: -19%; }
+}
+@media screen {
+  .workflow .ready:not(.paired) .case-shot { grid-area: 1 / 1; align-self: stretch; }
+  .workflow .ready .case-shot[aria-hidden="true"] { visibility: hidden; pointer-events: none; }
+  /* The sequence fits a shorter strip when both graphs are on screen. */
+  .workflow #result.paired .case-shot:first-child picture { aspect-ratio: 1060 / 280; }
+  .workflow #result.paired .case-shot:first-child :is(picture img, .connections) { top: -98.2143%; }
+  /* Only the 464px panel moves. The original 1440px canvas stays underneath. */
+  .workflow #catalog.ready .study-frames { overflow: clip; }
+  .workflow #catalog.ready .case-shot { pointer-events: none; }
+  .workflow #catalog.ready .zoom { pointer-events: auto; }
+  .workflow #catalog.ready .zoom:focus-visible { outline-offset: -2px; }
+  .workflow #catalog.ready .case-shot:first-child .zoom {
+    visibility: visible;
+    overflow: hidden;
+    border: 0;
+    transform: none;
+  }
+  .workflow #catalog.ready .case-shot:first-child picture { position: relative; aspect-ratio: 1076 / 800; }
+  .workflow #catalog.ready picture img { position: absolute; width: 133.829%; max-width: none; right: 0; }
+  .workflow #catalog.ready .case-shot:not(:first-child) .zoom {
+    position: relative;
+    z-index: 1;
+    width: 43.1227%;
+    margin-left: auto;
+    border: 0;
+    transform: none;
+  }
+  .workflow #catalog.ready .case-shot:not(:first-child) img { max-width: none; }
+}
+@media (max-width: 700px) {
+  .workflow .story-copy { gap: 12px; }
+  .workflow .opener { --screen-ratio: 1.4; --magnification: 174%; --crop-x: 30%; }
+  .workflow #catalog.ready .case-shot:first-child picture { aspect-ratio: 740 / 800; }
+  .workflow #catalog.ready picture img { width: 194.595%; }
+  .workflow #catalog.ready [aria-hidden="true"] picture img { right: -25%; }
+  .workflow #catalog.ready .case-shot:not(:first-child) .zoom { width: 62.7027%; }
+}
+@media print {
+  .workflow .case-section { display: block; }
+  .workflow .switch, .workflow .jump, .workflow .connections { display: none !important; }
+  .workflow #result picture { aspect-ratio: auto; }
+  .workflow #result picture img { position: static; width: 100%; }
+}
