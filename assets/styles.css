@@ -124,54 +124,16 @@
   --font-display: 'Golos Text', 'Helvetica Neue', Arial, sans-serif;
   --ease-spring: cubic-bezier(.22, 1, .36, 1);
 
-  /*
-    Leading is 1.0 at every reading step — a paragraph reads as a solid block
-    before it reads as sentences. Uppercase chrome is the one exception at
-    1.1, since caps carry no descenders and close up faster. Tracking is
-    normal at every step except the two largest — the wordmark and the
-    heading — where letters come apart if left alone.
-  */
-  /* 40px -> 110px, the parentheses bracketing the portrait. Deliberately a
-     step under the wordmark: they frame the photo without competing with the
-     name above and below it. */
-  --text-paren-size: clamp(2.9rem, 9.1vw, 7.93rem);
-
-  /* 2.1vw — the ratio the reference page runs its reading size at, not its
-     rendered 30.24px, which is only what that ratio happens to produce at
-     1440. Derived here so the size tracks this viewport instead of freezing
-     someone else's. Clamped 20px—36px so phones stay readable and very wide
-     screens stop growing. */
-  /* Three steps, not one. All three of these resolved to the same clamp while
-     the system ran on two sizes, which left a case title, a section heading
-     and the paragraph under it identical — the reference this scale came from
-     carries no long-form writing, and these pages are nothing but.
-     At 1440 the ladder is 46.1 / 37.4 / 30.2, steps of 1.23 and 1.24. The
-     heading came down from 3.6vw: it was 1.38 above the subheading against
-     1.24 below it, so the scale had one loud step and one quiet one. Anything
-     under 3vw closes the gap to the subheading instead of evening it.
-     The cap stays high on purpose: at 1920 both steps hit their ceilings,
-     and a 3rem cap left the heading 1.09 above a subheading capped at
-     2.75rem — almost the collapse this ladder exists to prevent. 3.4rem
-     holds 1.24 there. Lower the vw term to shrink the common case; the
-     cap governs a different problem. */
-  /* NOTE 2026-09-09: nothing consumes the heading step any more. The case
-     titles used to be its only readers and they came down to the subheading
-     step when they went Regular, which took the section headings down to the
-     reading step with them. The ladder in use is now two steps, not three:
-     37.4 / 30.2 at 1440. The token is left declared rather than deleted
-     because dropping the top of the scale is a system decision, not a
-     side effect of resizing one element — delete it or give it a reader. */
-  --text-heading-size: clamp(2rem, 3.2vw, 3.4rem);
+  --gutter: 24px;
+  --text-heading-size: clamp(1.875rem, 3.34vw, 3rem);
   --text-heading-leading: 1;
-  /* Tracking is size-specific, not one value for the whole system: at 52px
-     the words come apart at `normal`. Tightened here and nowhere else — the
-     smaller steps still run at normal, where they need the air. */
-  --text-heading-tracking: -.015em;
-
-  --text-subheading-size: clamp(1.5rem, 2.6vw, 2.75rem);
-  --text-subheading-leading: 1;
-  --text-subheading-tracking: normal;
-
+  --text-heading-tracking: -.02em;
+  --text-subheading-size: clamp(1.375rem, 2vw, 1.75rem);
+  --text-subheading-leading: 1.1;
+  --text-index-size: clamp(1.5rem, 2.5vw, 2.25rem);
+  --text-deck-size: clamp(1.25rem, 1.7vw, 1.5rem);
+  --text-prose-size: clamp(1.125rem, 1.4vw, 1.25rem);
+  --text-meta-size: .875rem;
   --text-body-size: clamp(1.25rem, 2.1vw, 2.25rem);
   --text-body-leading: 1;
   --text-body-tracking: normal;
@@ -255,7 +217,7 @@
 
 @media (max-width: 700px) {
   :root {
-    --text-heading-tracking: -.005em;
+    --gutter: 16px;
   }
 }
 
@@ -290,6 +252,7 @@ html, body {
    whole screen rather than a sheet laid on one. */
 body {
   min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
   align-items: stretch;
@@ -393,8 +356,8 @@ a { color: inherit; text-decoration: none; }
      edge of a notched phone instead of being letterboxed away from it — which
      is the whole premise of this system, the ground being the screen — and
      these keep the text out from under the notch and the home indicator. */
-  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
-           max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  padding: max(var(--gutter), env(safe-area-inset-top)) max(var(--gutter), env(safe-area-inset-right))
+           max(var(--gutter), env(safe-area-inset-bottom)) max(var(--gutter), env(safe-area-inset-left));
   display: flex;
   flex-direction: column;
   align-items: stretch;
@@ -612,47 +575,34 @@ html.vt .shell > footer {
 
 /* ---------- header (projects/about) ---------- */
 
-.name-middle {
+/* Treat the portrait and its two marks as a single piece of type. */
+.name-middle, .portrait-pair {
   display: flex;
   align-items: center;
   justify-content: center;
+}
+.name-middle { gap: clamp(48px, 5vw, 80px); }
+.portrait-pair {
+  --side: clamp(180px, 22vw, 320px);
+  flex: none;
   gap: 6px;
-  flex-wrap: wrap;
 }
 .paren {
-  font-family: var(--font-display);
   font-weight: 700;
-  /* Sized to bracket the plate, which is taller than the square it replaced. */
-  font-size: clamp(11rem, 31vw, 28rem);
-  color: var(--theme-text);
+  font-size: calc(var(--side) * 1.17);
   line-height: .78;
+  position: relative;
+  top: -.128em;
 }
-/* The portrait is a printed dot screen in two flat colours of the palette —
-   no photographic depth and no gradient, which is the only image treatment
-   that obeys the flat, no-shadow rule the rest of the system lives by.
-
-   Four layers, and the order is the whole effect: a dark plate; the portrait
-   in grayscale on `screen`, which maps its blacks to the plate; a radial dot
-   grid on `multiply`, which is the screen; and the accent on `multiply`,
-   which tints what survives. `isolation: isolate` keeps all of it off the
-   page ground.
-
-   The dots are CSS, not baked into the video. Measured both: baking the
-   screen into the file costs 863 KB against 246 KB, because a binary dot
-   pattern is the worst case for a DCT codec, not the best. */
 .plate {
   position: relative;
-  /* Square, because the source is square and so was the portrait it replaced.
-     A 4:5 plate threw away a third of the frame to no purpose. */
-  width: clamp(180px, 22vw, 320px);
-  aspect-ratio: 1 / 1;
+  width: var(--side);
+  aspect-ratio: 1;
   flex: none;
   isolation: isolate;
   background: #2b0044;
   overflow: hidden;
 }
-/* Holds only the media layers, so the button can sit outside it: a control
-   inside role="img" is presentational and invisible to assistive tech. */
 .plate-figure { position: absolute; inset: 0; }
 .plate-media {
   position: absolute;
@@ -706,20 +656,20 @@ html.vt .shell > footer {
    elements are not HTML: setting `.hidden` on an <rect> writes a JS expando
    and paints nothing differently. Both glyphs were drawn on top of each other
    and the control never acknowledged a press. */
+.plate-pause[hidden] { display: none; }
 .plate-pause svg { width: 14px; height: 14px; fill: currentColor; }
 .plate-pause .play-tri { display: none; }
 .plate-pause .pause-bars { display: inline; }
 .plate-pause.is-paused .play-tri { display: inline; }
 .plate-pause.is-paused .pause-bars { display: none; }
-.plate-pause:focus-visible { outline: 2px solid var(--c-white); outline-offset: -4px; }
+.plate-pause:focus-visible { outline: 2px solid #2b0044; outline-offset: -4px; }
 /* .97, not the .94 this pressed to until 2026-09-11: on a 28px control that
    read as a flinch rather than as a press. Subtle is the point — the band for
    press feedback is .95 to .98. The .1s it runs at is unchanged and is the
    timing every other press on the site uses. */
 .plate-pause:active { transform: scale(.97); }
 
-/* The clip loops. It is cut as a ping-pong, so the last frame is the first and
-   the seam is invisible. Looping is a deliberate exception to The Nothing
+/* The clip loops. Looping is a deliberate exception to The Nothing
    Moves Unbidden Rule — the one surface on the site that moves without being
    asked — and it is only shippable because the control above exists and
    because reduced motion stops it entirely. */
@@ -730,55 +680,51 @@ html.vt .shell > footer {
   /* Nothing to pause when nothing plays. */
   .plate-pause { display: none !important; }
 }
+.cover-lines { display: grid; gap: 24px; justify-items: start; }
 .tagline {
-  font-family: var(--font-display);
   font-size: var(--text-body-size);
-  font-weight: 400;
-  letter-spacing: var(--text-body-tracking);
-  line-height: var(--text-body-leading);
+  line-height: 1.1;
+  letter-spacing: -.015em;
   text-transform: uppercase;
-  text-align: left;
-  color: var(--theme-text);
-  margin-left: 12px;
+  margin: 0;
   white-space: nowrap;
 }
-/* The lines carry the breaks now, not <br>. Unconditional, so the shape of the
-   tagline never depends on whether the entrance runs. */
 .tagline .line { display: block; }
-
-@media (max-width: 700px) {
-  .tagline { margin-left: 0; white-space: normal; width: 100%; order: 3; margin-top: 8px; }
+.feature-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  margin-block: -10px;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 1px;
 }
-
-/* ---------- the home hero assembles itself ---------- */
-/* Home is seen once per visit, which is the tier this system spends its
-   delight budget at, and the tagline is the thesis: four hard-broken lines
-   that arrived as one undifferentiated block. They come in in sequence now,
-   and the parentheses close in around the portrait — the motif explaining
-   itself rather than simply being present.
-
-   All of it rides inside the shell's existing entrance rather than replacing
-   it, and all of it is opacity and transform. Under reduced motion none of it
-   is declared: the lines and the parens are simply there. */
+@media (max-width: 700px) {
+  .name-middle { flex-direction: column; gap: 28px; }
+  .portrait-pair { --side: min(45vw, 220px); }
+  .cover-lines { width: 100%; gap: 20px; }
+  .tagline { font-size: clamp(1.25rem, 6vw, 1.75rem); white-space: normal; }
+}
 @media (prefers-reduced-motion: no-preference) {
   .name-middle .paren {
     opacity: 0;
     animation: paren-in .55s var(--ease-spring) .05s forwards;
   }
   /* Parentheses only — the portrait and the tagline are the other children. */
-  .name-middle > .paren:nth-child(1) { --paren-from: -28px; }
-  .name-middle > .paren:nth-child(3) { --paren-from: 28px; }
+  .portrait-pair > .paren:nth-child(1) { --paren-from: max(-4vw, -28px); }
+  .portrait-pair > .paren:nth-child(3) { --paren-from: min(4vw, 28px); }
 
   .tagline .line {
     opacity: 0;
-    animation: line-in .5s var(--ease-spring) forwards;
+    animation: line-in .4s var(--ease-spring) forwards;
   }
   /* 70ms apart: enough to read as a sequence, short enough that the last line
      has landed before the half-second entrance around it finishes. */
-  .tagline .line:nth-child(1) { animation-delay: .18s; }
-  .tagline .line:nth-child(2) { animation-delay: .25s; }
-  .tagline .line:nth-child(3) { animation-delay: .32s; }
-  .tagline .line:nth-child(4) { animation-delay: .39s; }
+  .tagline .line:nth-child(1) { animation-delay: .1s; }
+  .tagline .line:nth-child(2) { animation-delay: .15s; }
+  .tagline .line:nth-child(3) { animation-delay: .2s; }
+  .tagline .line:nth-child(4) { animation-delay: .25s; }
 }
 @keyframes paren-in {
   from { opacity: 0; transform: translateX(var(--paren-from, 0)); }
@@ -794,324 +740,246 @@ html.vt .name-middle .paren,
 html.vt .tagline .line { animation: none; opacity: 1; transform: none; }
 
 /* ---------- PROJECTS INDEX ---------- */
-/* A contents page, not a grid. Four projects never filled three columns — that
-   was a row of three and a stranded fourth — and at list scale the titles do
-   the work the thumbnails were doing badly at a third of the screen.
-
-   The plate is not duplicated for the two readings. One image per project sits
-   inside its row; on a wide pointer screen every plate is lifted into the same
-   reserved column and only the pointed-at one is opaque. No second copy, no
-   script: `:hover` and `:focus-within` on the row are the whole mechanism, so
-   it answers a keyboard exactly as it answers a mouse. */
-.index {
-  position: relative;
-  width: 100%;
-  max-width: none;
-  margin: 0;
-  align-self: stretch;
-  display: flex;
-  flex-direction: column;
-}
+/* Contents. The links and images stay together until a pointer can drive
+   a separate sticky plate. With no script the list remains fully illustrated. */
+.index { display: grid; align-items: start; gap: 48px; }
+.index-list { min-width: 0; }
 .index-item {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 22px 0;
+  gap: 8px;
+  padding: 28px 0;
   border-top: 1px solid var(--theme-hairline);
-  transition: color .25s var(--ease-spring);
+}
+.index-item:first-child { padding-top: 0; border-top: 0; }
+.index-label, .case-label {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  line-height: 1;
+  letter-spacing: -.02em;
+  text-transform: uppercase;
 }
 .index-label {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-}
-/* The counter sits on the title's own line — same size, same weight, same
-   tracking, same colour — so `(01) CLOUD.RU WEBSITE` reads as one continuous
-   line of type. It briefly recessed by tone; at full strength the number is
-   part of the title rather than a label attached to it. */
-.index-num {
-  flex: none;
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: var(--text-subheading-size);
-  line-height: 1;
-  letter-spacing: var(--text-subheading-tracking);
-  color: var(--theme-text);
+  font-size: var(--text-index-size);
   transition: color .25s var(--ease-spring);
 }
-/* The title carries the row now, so it takes the heading step rather than the
-   caption one — and it is still the element the route transition morphs into
-   the case heading, so the name stays. */
-.index-title {
-  font-family: var(--font-display);
-  font-weight: 400;
-  text-transform: uppercase;
-  font-size: var(--text-subheading-size);
-  line-height: 1;
-  letter-spacing: var(--text-subheading-tracking);
-  color: var(--theme-text);
-  text-wrap: balance;
-  transition: color .25s var(--ease-spring);
-}
-/* Rules go BETWEEN rows, not around the set. The border above the first row
-   and the one above the closing note were bracketing the list rather than
-   separating anything. */
-.index-item:first-child { border-top: 0; padding-top: 0; }
-.index-cat { color: var(--theme-muted); text-wrap: pretty; }
-/* The description is in the flow by default — that is the touch and no-hover
-   reading, and the scriptless one. Only where a pointer exists does it collapse
-   and become something the row reveals. */
-.index-desc {
-  display: block;
-  font-size: var(--text-caption-size);
-  line-height: 1.4;
-  max-width: 62ch;
-  text-wrap: pretty;
+.index-num, .case-num { font-variant-numeric: tabular-nums; }
+.index-title, .case-h { text-wrap: balance; min-width: 0; overflow-wrap: anywhere; }
+.index-cat, .case-category, .case-meta, .index-progress {
+  font-size: var(--text-meta-size);
+  line-height: 1.3;
+  letter-spacing: .03em;
   color: var(--theme-muted);
 }
-/* `> *` rather than `img`: app.js wraps the plate in a .shot, so the child that
-   has to be a block is the wrapper when script has run and the image itself
-   when it has not. Deleting this with the grid left .shot inline, which meant
-   an aspect-ratio on a 2px-wide box and a preview that never appeared. */
-.index-shots > * { display: block; }
-.index-item img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  object-position: top left;
-  border-radius: 0;
-  background-color: var(--theme-fill);
+.index-desc { font-size: 1.125rem; line-height: 1.4; max-width: 52ch; margin-top: 4px; text-wrap: pretty; }
+.index-progress { border-top: 1px solid var(--theme-hairline); padding-top: 20px; margin: 0; }
+.index-shots { display: block; margin-bottom: 12px; container-type: inline-size; --crop: 3 / 2; }
+.index-shots picture {
   display: block;
-  border: 1px solid var(--theme-hairline);
+  aspect-ratio: var(--crop);
+  background: var(--theme-fill);
 }
-@media (hover: hover) {
-  .index-item:hover .index-title,
-  .index-item:hover .index-num { color: var(--theme-accent); }
-}
-.index-item:focus-visible { outline: 2px solid var(--theme-accent); outline-offset: 4px; }
-.index-item:focus-visible .index-title,
-.index-item:focus-visible .index-num { color: var(--theme-accent); }
-
-/* Wide, and a real pointer: the plates leave the flow and share one column. */
-@media (hover: hover) and (min-width: 900px) {
-  .index { padding-right: 490px; }
-  .index-item { gap: 8px; padding: 28px 0; }
-  /* 0fr -> 1fr is the one way to animate to an automatic height without
-     measuring it in script. The negative margin cancels the flex gap the
-     collapsed row would otherwise still pay for, and animates with it so the
-     row grows in one motion rather than jumping 8px first. */
-  .index-desc-wrap {
-    display: grid;
-    grid-template-rows: 0fr;
-    margin-top: -8px;
-    /* .26s, down from .34s on 2026-09-11. These two are the only layout
-       properties the system animates, and the row growing reflows every item
-       below it for the whole duration — so the duration is the cost. Hover is
-       seen on every pass down the list, which is the tier the 300ms ceiling
-       exists for; .34s was over it. The technique stays: 0fr -> 1fr is still
-       the only way to reach an automatic height without measuring it in
-       script, and the alternatives (absolute positioning, a permanently
-       reserved row) both change what the contents page looks like at rest. */
-    transition: grid-template-rows .26s var(--ease-spring), margin-top .26s var(--ease-spring);
-  }
-  .index-desc { overflow: hidden; opacity: 0; transform: translateY(-5px);
-    transition: opacity .26s var(--ease-spring) .05s, transform .26s var(--ease-spring) .05s; }
-  .index-item:hover .index-desc-wrap,
-  .index-item:focus-within .index-desc-wrap { grid-template-rows: 1fr; margin-top: 0; }
-  .index-item:hover .index-desc,
-  .index-item:focus-within .index-desc { opacity: 1; transform: none; }
-  /* 2026-11-29. The description is always shown. Revealing it on hover grew the
-     row and pushed every row below it down, so the next target moved away
-     from the pointer heading for it; and a reader should not have to sweep
-     the list to learn what each case is. */
-  .index-desc-wrap { grid-template-rows: 1fr; margin-top: 0; transition: none; }
-  .index-desc { opacity: 1; transform: none; transition: none; }
-  /* At rest the first case shows its screens, so the index is never a page
-     of titles with an empty third beside them; any hover or focus takes over. */
-  .index:not(:hover):not(:focus-within) > .index-item:first-child .index-shots { opacity: 1; clip-path: inset(0% 0% 0% 0%); }
-  .index:not(:hover):not(:focus-within) > .index-item:first-child .index-shots .shot img { transform: none; }
-
-  /* The label leads the row into the reveal: a small displacement, the same
-     4px the index cards used to lift by. */
-  .index-label, .index-cat {
-    transition: transform .3s var(--ease-spring);
-  }
-  .index-item:hover .index-label,
-  .index-item:focus-within .index-label { transform: translateX(6px); }
-  .index-item:hover .index-cat,
-  .index-item:focus-within .index-cat { transform: translateX(6px); }
-
-  /* The plate does not fade in, it is uncovered — a wipe from the top edge,
-     with the picture inside settling back from a slight overscale. The wipe
-     leads and the picture lands just behind it.
-
-     Retimed 2026-09-11. The overscale ran .62s and the fade .45s, against a
-     ceiling of .3s for anything seen at hover frequency — more than twice the
-     budget on the motion a reader triggers on every pass down the list. The
-     shape of the move is unchanged, the wipe still leads, and all three
-     properties now finish inside .3s. */
-  /* `.index` on the front of both selectors is load-bearing. The plate's own
-     `.index-shots` rule sits later in this block and the skeleton's
-     `.index-shots .shot img` sits later in the file — either would take the
-     transition back and the plate would appear rather than wipe. Winning on
-     specificity means the order of these blocks stops mattering.
-
-     Both clip endpoints are four values in the same unit: `inset(0 0 100% 0)`
-     computes to `inset(0px 0px 100%)` and `inset(0 0 0 0)` to `inset(0px)`,
-     which are different lengths and do not interpolate. */
-  .index .index-shots {
-    clip-path: inset(0% 0% 100% 0%);
-    transition: clip-path .26s var(--ease-spring), opacity .2s var(--ease-spring);
-  }
-  .index .index-shots .shot img {
-    transform: scale(1.05);
-    transition: opacity .3s var(--ease-spring), transform .3s var(--ease-spring);
-  }
-  .index .index-item:hover .index-shots,
-  .index .index-item:focus-within .index-shots { clip-path: inset(0% 0% 0% 0%); }
-  .index .index-item:hover .index-shots .shot img,
-  .index .index-item:focus-within .index-shots .shot img { transform: none; }
-  .index-shots {
-    position: absolute;
-    right: 0;
-    top: 84px;
-    width: 440px;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity .25s var(--ease-spring);
-  }
-  .index-item:hover .index-shots,
-  .index-item:focus-within .index-shots { opacity: 1; }
-}
-/* Reduced motion means fewer and gentler animations, not none: movement goes,
-   colour and opacity stay. `.index-title` and `.index-num` transition nothing
-   but colour and `.index-shots` nothing but opacity, and all three were in
-   this list until 2026-09-11 — which made the list harsher for the readers who
-   asked for calmer, not calmer. What is left here is the transforms and the
-   two layout properties. */
-@media (prefers-reduced-motion: reduce) {
-  .index-item,
-  .index-label, .index-cat, .index-desc, .index-desc-wrap { transition: none; }
-  /* The reveal still happens — it is information, not decoration. It simply
-     arrives rather than travels. */
-  .index .index-shots { clip-path: none; }
-  .index .index-shots .shot img { transform: none; }
-  .index-item:hover .index-label, .index-item:focus-within .index-label,
-  .index-item:hover .index-cat, .index-item:focus-within .index-cat { transform: none; }
-}
-
-/* ---------- CASE STUDY ---------- */
-/* The shell centres its children, so a flex child shrinks to its content's
-   preferred width — the prose and caption measures were pulling the whole
-   column in to ~720px. Stretching it holds the 800px the rest of the site
-   uses, and the ch-based measures still cap the text inside it. */
-.case {
+.index-shots picture img, .still > :is(img, video) {
+  display: block;
+  object-fit: cover;
   width: 100%;
-  max-width: 800px;
-  margin: 0 auto;
-  align-self: stretch;
-  display: flex;
-  flex-direction: column;
-  gap: 64px;
+  height: 100%;
 }
-.case-lede { display: flex; flex-direction: column; gap: 16px; }
-/* The line above the case title. It carried no rule at all — only .mono — so
-   it rendered at body strength and read as a heading rather than as a tag.
-   Now that --theme-muted is a real step down it can just use it. */
-.case-category { color: var(--theme-muted); }
-/* Mirrors .index-label exactly — same row, same baseline, same 12px. The
-   counter is a sibling of the heading rather than inside it, because .case-h
-   carries the view-transition name and morphs into .index-title: the two have
-   to hold identical text or the browser is interpolating one string into a
-   different one. The number arrives on its own, from the label beside it. */
-.case-label {
+.opener { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; container-type: inline-size; }
+.opener .case-caption {
   display: flex;
   align-items: baseline;
+  justify-content: space-between;
   gap: 12px;
+  max-width: none;
+  text-wrap: pretty;
 }
-.case-num {
-  flex: none;
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: var(--text-subheading-size);
-  line-height: var(--text-subheading-leading);
-  letter-spacing: var(--text-subheading-tracking);
-  color: var(--theme-text);
+.spread { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 12px; }
+.still { position: relative; overflow: hidden; background: var(--theme-fill); }
+.still > :is(img, video) { position: absolute; inset: 0; }
+.opener picture {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: var(--screen-ratio, 1.4);
+  background: var(--theme-fill);
 }
-.case-h {
-  font-family: var(--font-display);
-  font-weight: 400;
-  text-transform: uppercase;
-  font-size: var(--text-subheading-size);
-  letter-spacing: var(--text-subheading-tracking);
-  line-height: var(--text-subheading-leading);
-  color: var(--theme-text);
-  margin: 0;
+.opener picture img {
+  position: absolute;
+  width: var(--magnification);
+  max-width: none;
+  top: var(--crop-y, 50%);
+  left: var(--crop-x, 50%);
+  transform: translate(-50%, -50%);
 }
-/* The one place the system reads rather than annotates. Chrome stays uppercase
-   (see the Uppercase Chrome Rule); running prose does not — a paragraph of
-   uppercase mono is a wall, and a case study exists to be read. */
-/* 1.4, not the system's 1.0. That figure is for display steps and for the
-   short paired lead-ins, which are one or two lines and are meant to read as a
-   mass. These paragraphs wrap to seven, eight and ten lines at 30px, where the
-   measured clearance between the ink of one line and the next was 2.3px and
-   the face's own box overflowed the line box by 6.8px. A case study exists to
-   be read, so the reading step gets reading leading. */
-/* The reading step grows with the viewport while the column stays at 800px, so
-   past about 1600px the measure walks *down* out of range: 48 characters per
-   line at 1440, 41 at 1920 and beyond — under the 45 floor, on the pages whose
-   whole job is to be read, at the width a hiring manager's monitor actually
-   is. Capping the size at 32px holds the measure at 46+ without touching the
-   reading step itself, which the tagline and the paired lead-ins still use. */
-.case-prose {
-  font-family: var(--font-display);
-  font-size: clamp(1.125rem, 1.55vw, 1.5rem);
-  font-weight: 400;
-  letter-spacing: var(--text-body-tracking);
-  line-height: 1.4;
-  color: var(--theme-text);
-  margin: 0;
+/* Only crop the screen in the spread. Zoom still opens the complete image. */
+.detail-awardme { --screen-ratio: 1.75; --crop-y: 74%; --crop-x: 49%; --magnification: 135%; }
+.detail-workflow-studio { --crop-x: 30%; --crop-y: 47.5%; --magnification: 174%; }
+.detail-yandex-ask-learn { --magnification: 236%; }
+@media (max-width: 700px) {
+  .spread { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .still { aspect-ratio: 1.5; }
+  .detail-yandex-ask-learn .still video { object-position: 50% 43%; }
 }
-/* 2026-11-29. Running prose drops from the reading step (30px at 1440) to
-   18–24px: at 30px the 800px column held about 50 characters a line, so a
-   case read as a wall to scroll rather than as text to skim. The lede keeps
-   the display size it was designed at. */
-.case-lede .case-prose { font-size: min(var(--text-body-size), 2rem); }
 
+/* A typeset excerpt, separate from the sentence-timing study below. */
+.stream {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: var(--crop, 2.25);
+  background: #0c161b;
+  color: #f0f7f6;
+  padding: 5cqi 6cqi;
+  gap: clamp(16px, 2.1cqi, 28px);
+}
+.stream-byline {
+  display: flex;
+  align-items: center;
+  gap: .6em;
+  font-size: clamp(.875rem, 1.65cqi, 1.375rem);
+  line-height: 1.2;
+  color: #87ebd1;
+}
+.stream-byline svg { width: 1.4em; height: 1.4em; }
+.stream-copy {
+  display: block;
+  font-size: clamp(1.25rem, 3.75cqi, 3rem);
+  line-height: 1.09;
+  letter-spacing: -.035em;
+  overflow-wrap: anywhere;
+}
+.stream-copy span:first-child, .stream-copy span:nth-child(2) { color: #87ebd1; }
+.index-shots .stream-copy { font-size: 5.7cqi; }
+.index-shots .stream-byline { font-size: max(.8125rem, 3cqi); }
+@media (max-width: 700px) {
+  .stream-opener .stream-copy { font-size: max(1.25rem, 5.7cqi); }
+  .stream-opener .stream { aspect-ratio: auto; padding-block: 8cqi; }
+}
+@media print, (forced-colors: active) {
+  .stream, .stream * { color: inherit !important; background: none; }
+}
+.index-item:focus-visible, .index-preview:focus-visible { outline: 2px solid var(--theme-accent); outline-offset: 4px; }
+.index-item:focus-visible .index-label, .index-item:active .index-label,
+.index-item.is-current .index-label { color: var(--theme-accent); }
+.index-preview, .index-caption { display: none; }
+@media (hover: hover) {
+  .index-item:hover .index-label { color: var(--theme-accent); }
+}
+@media (hover: hover) and (min-width: 900px) {
+  .index.with-preview { grid-template-columns: minmax(0, 1fr) min(44%, 640px); }
+  .index-preview {
+    display: block;
+    position: sticky;
+    top: 24px;
+    align-self: start;
+  }
+  .index-preview .index-shots { margin: 0; --crop: 1; }
+  .index-preview .index-caption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 12px;
+    font-size: var(--text-caption-size);
+    color: var(--theme-muted);
+  }
+  .index-preview:hover .index-caption { color: var(--theme-accent); }
+  .index-preview:active .index-shots { transform: scale(.99); }
+  .index-preview .index-shots[hidden] { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .index-label, .feature-link, .zoom {
+    transition: transform .25s var(--ease-spring), color .25s var(--ease-spring);
+  }
+  .index-preview .index-shots { animation: plate-in .28s var(--ease-spring); }
+  @keyframes plate-in { from { opacity: .6; transform: translateY(4px); } }
+  @media (hover: hover) {
+    .index-item:hover .index-label, .feature-link:hover, .zoom:hover { transform: translateY(-4px); }
+  }
+  .index-item:active .index-label, .feature-link:active, .zoom:active { transform: scale(.99); transition-duration: .1s; }
+}
+
+/* Case openings read across a spread. Long explanations share one
+   narrower measure, with section titles in the outside column. */
+.case {
+  width: min(100%, 1280px);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.case-lede { display: grid; gap: 12px; }
+.case-label { min-width: 0; font-size: var(--text-heading-size); letter-spacing: var(--text-heading-tracking); }
+.case-h { font: inherit; margin: 0; }
+.case-prose {
+  font-size: var(--text-prose-size);
+  line-height: 1.48;
+  margin: 0;
+  max-width: 720px;
+  text-wrap: pretty;
+}
+.case-lede .case-prose {
+  font-size: var(--text-deck-size);
+  line-height: 1.3;
+  max-width: 800px;
+  margin-top: 4px;
+}
 .case-meta {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 20px 24px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
   margin: 0;
   padding-top: 24px;
   border-top: 1px solid var(--theme-hairline);
+  overflow-wrap: anywhere;
 }
-.case-meta div { display: flex; flex-direction: column; gap: 6px; }
-.case-meta dt { color: var(--theme-muted); }
+.case-meta div { display: grid; align-content: start; gap: 4px; }
 .case-meta dd { margin: 0; color: var(--theme-text); }
-
-.case-shots { display: flex; flex-direction: column; gap: 56px; }
-/* figure carries a UA margin of 1em 40px — left alone it insets every
-   screenshot 40px and breaks the left spine against the prose beside it. */
-.case-shot { display: flex; flex-direction: column; gap: 14px; margin: 0; }
-/* Every case screen is a <picture> now — a WebP source ahead of the JPEG, which
-   took the folder from 6.33MB to 2.30MB at the same rendered quality. A
-   <picture> is display: inline, so inside the zoom button it sat on a text
-   baseline and left four pixels of ground under the frame. */
+.case-shots { display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; }
+.case-shot { display: flex; flex-direction: column; gap: 12px; margin: 0; }
 .case-shot picture { display: block; }
 .case-shot img {
   width: 100%;
   height: auto;
   display: block;
   border-radius: 0;
-  background-color: var(--theme-fill);
-  /* Same hairline as the index previews — the same object, larger. */
+  background: var(--theme-fill);
   border: 1px solid var(--theme-hairline);
 }
-/* 1.4, not the caption step's 1.0. A caption naming a design decision is a
-   sentence, not a label: these run to two lines at 1440 and three at 360,
-   where 1.0 puts one line's descenders into the next line's ascenders. */
+.case .case-section, .case .case-note, .case .case-next {
+  width: min(100%, 1120px);
+  margin: 56px auto 0;
+}
+.case .case-section { display: grid; align-items: start; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+.case-section > :is(.case-shot, .case-shots) { grid-column: 1 / -1; margin-top: 4px; }
+.case-section .case-sh { letter-spacing: -.02em; text-wrap: balance; }
+.case .case-toc { margin-inline: 0; padding-block: 8px; }
+.case .case-toc a { font-size: .875rem; letter-spacing: .03em; min-height: 44px; display: flex; align-items: center; }
+@media (min-width: 701px) {
+  .case-lede { grid-template-columns: 1.15fr 1fr; gap: 12px 48px; align-items: start; }
+  .case-category { grid-column: 1 / -1; }
+  .case-lede .case-prose { margin: 0; }
+  .case .case-section { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: 48px; }
+  .case-section > :is(.case-prose,.case-list,.case-pairs) { grid-column: 2; }
+  .case-section > .case-sh { grid-column: 1; grid-row: 1; }
+  .case-section > .case-sh + :is(.case-shot,.case-shots) { margin-top: 0; }
+  .case-shots:has([data-shape="phone"]) { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); }
+  #blog .case-shots { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 24px; }
+  #events .case-shot { grid-column: 2; }
+  #blog .case-shot:last-child { grid-column: 1 / -1; width: min(100%, 720px); justify-self: center; }
+}
+@media (max-width: 700px) {
+  .case .case-section, .case .case-note, .case .case-next { margin-top: 24px; }
+  .case .case-section { gap: 16px; }
+  .case-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .case-shots { gap: 24px; }
+  .index-item { padding-block: 24px; }
+  .site-bar.mono, .site-bar .site-nav { column-gap: clamp(8px, calc(20vw - 56px), 16px); }
+  .site-bar.mono { font-size: clamp(.9375rem, 4.65vw, 1rem); }
+}
 .case-caption {
   font-family: var(--font-display);
   font-size: var(--text-caption-size);
@@ -1119,7 +987,8 @@ html.vt .tagline .line { animation: none; opacity: 1; transform: none; }
   line-height: 1.4;
   color: var(--theme-muted);
   margin: 0;
-  max-width: 62ch;
+  max-width: 68ch;
+  text-wrap: balance;
 }
 
 /* 1.4, not the chrome step's 1.1: this is three to four lines of honesty note,
@@ -1216,93 +1085,67 @@ html.vt .tagline .line { animation: none; opacity: 1; transform: none; }
 .case-shot[data-shape="phone"] picture,
 .case-shot[data-shape="phone"] .zoom { max-width: 360px; }
 
-/* A full desktop capture inside an 800px column puts its UI text near 6px.
-   Clicking opens the largest render at viewport scale so the interface can
-   actually be read — the thing a hiring manager came to judge. */
-.case-shot img { cursor: zoom-in; }
+/* The controls stay outside the scrollable image area. Native scrolling
+   and browser zoom remain available at every magnification. */
 .lightbox {
   position: fixed;
   inset: 0;
   z-index: 50;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-  /* Black at .94, not the navy ink this carried until 2026-08-18. That value
-     survived The No Pure Black Rule by eleven days: the rule was retired when
-     the palette went to pure black and white, and its retirement note exists
-     precisely to stop the navy being reinstated on one surface while the rest
-     of the system is black. This was that surface. */
-  background: rgba(0, 0, 0, .94);
+  padding: calc(64px + env(safe-area-inset-top)) 0 max(16px, env(safe-area-inset-bottom));
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: #000;
+  color: #fff;
   opacity: 0;
   transition: opacity .2s var(--ease-spring);
 }
 .lightbox[hidden] { display: none; }
 .lightbox.show { opacity: 1; }
-/* Tall full-page captures are the reason this exists, and fitting them to the
-   viewport height makes them *smaller* than the column they came from. So the
-   overlay scrolls and the image takes a readable width instead. */
-.lightbox {
-  overflow: auto;
-  align-items: flex-start;
-  /* Stops the scroll chaining into the page underneath once the capture hits
-     its end. */
-  overscroll-behavior: contain;
-}
 .lightbox img {
-  /* Capped at twice the source's own pixel width, which app.js measures and
-     publishes. A flat 1400px assumed every capture had 1400px to give: opening
-     the 194px-wide mobile awards page produced a 1392 x 12915 render — a 7.2x
-     upscale, fourteen screens of overlay, on the control that exists so the
-     work can be read. Two times is the line where a screenshot still reads as
-     a screenshot rather than as its own compression artefacts. */
-  width: min(var(--shot-max, 1400px), 1400px, 100%);
+  flex: none;
   height: auto;
+  max-width: none;
   margin: auto;
-  /* Same panel radius as the figures it enlarges — this is
-     the same media object, just bigger. */
+  align-self: flex-start;
   border-radius: 0;
-  cursor: zoom-out;
-  /* The overlay opens on the picture the reader was already looking at, then
-     sharpens. Measured at 1.6 Mbps on a 1x display: the backdrop was fully
-     opaque at 200ms and the large capture landed at 898ms, so the overlay
-     showed 700ms of empty black on the one component that exists so the work
-     can be read. app.js seeds the src from the decoded column image and swaps
-     when the full-size file arrives; this softens the swap. */
-  transition: opacity .45s var(--ease-spring);
+  cursor: zoom-in;
 }
-.lightbox img[data-state="loading"] { opacity: .999; }
-/* No reduced-motion override: this is an opacity fade that exists to stop the
-   swap to the full-size file landing as a pop, and a reader who asked for less
-   motion is the last one who should get the pop back. */
-/* fixed, not absolute. The overlay is the scroll container, so an absolutely
-   positioned control travels with the content: on a tall capture, scrolling to
-   the bottom put this button at top:-894px and left the overlay with no
-   visible way out. Pinned to the viewport it stays put at any scroll offset. */
+.lightbox img.enlarged { cursor: zoom-out; }
+.lightbox-tools {
+  position: fixed;
+  inset: 0 0 auto;
+  padding: calc(8px + env(safe-area-inset-top)) 12px 8px;
+  background: #000;
+  display: flex;
+  gap: 8px;
+}
+.lightbox-tools button, .lightbox .lightbox-close {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  background: #000;
+  color: #fff;
+  border-radius: 0;
+  border: 1px solid #888;
+  cursor: pointer;
+}
+.lightbox-tools button[aria-disabled=true] { color: #888; cursor: default; }
+.lightbox-tools button:focus-visible { outline: 2px solid var(--c-blue); outline-offset: 2px; }
+@media (hover: hover) {
+  .lightbox-tools button:not([aria-disabled=true]):hover { color: var(--c-blue); border-color: currentColor; }
+}
+.lightbox-tools button:active, .lightbox-close:active { color: var(--c-blue); }
 .lightbox-close {
   position: fixed;
-  top: 20px;
-  right: 20px;
-  width: 40px;
-  height: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  /* Paint, not a theme slot. Everything here sits on the overlay rather than on
-     the page ground, and --theme-bg — which this used to read — is #000 on a
-     case page: the glyph, the hover border and the focus ring all measured
-     1.09:1 against the overlay and none of them rendered. */
-  border: 1px solid rgba(255, 255, 255, .55);
-  border-radius: 0;
-  background: rgba(0, 0, 0, .8);
-  color: var(--c-white);
-  cursor: pointer;
-  transition: border-color .2s var(--ease-spring);
+  top: calc(8px + env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
 }
 @media (hover: hover) {
   .lightbox-close:hover { border-color: var(--c-white); }
 }
-.lightbox-close:focus-visible { outline: 2px solid var(--theme-accent); outline-offset: 3px; }
+.lightbox-close:focus-visible { outline: 2px solid var(--c-blue); outline-offset: 3px; }
 .lightbox-close svg { width: 14px; height: 14px; }
 
 /* The zoom trigger. Built by app.js around each figure image, because the
@@ -1407,12 +1250,12 @@ html.vt .tagline .line { animation: none; opacity: 1; transform: none; }
      asks, under the 44px a thumb actually wants, and it sits in a row that
      scrolls sideways, so a low tap scrolls the bar instead of jumping. 14px
      takes it to 45.6 and the bar has the height to spend. */
-  .case-toc a { padding-top: 14px; padding-bottom: 14px; }
+  .case-toc a { padding-block: 14px; }
 }
 
 /* Long-form sections. Headings stay English so the structure is navigable at a
    glance; the body keeps the language it was written in. */
-.case-section { display: flex; flex-direction: column; gap: 20px; }
+
 /* Clears the sticky tab bar when an anchor jumps here. The 72px was a constant
    measured against a one-row bar, and the bar is not always one row: it wraps
    at reading width and Russian chrome wraps sooner than English, so on the
@@ -1422,12 +1265,6 @@ html.vt .tagline .line { animation: none; opacity: 1; transform: none; }
    half. app.js publishes the measured height; the fallback is the old constant
    for the frame before the observer runs and for the no-script path. */
 .case-section[id] { scroll-margin-top: calc(var(--toc-h, 62px) + 10px); }
-/* A step below the case title, not level with it. The title came down to the
-   subheading step and to Regular, which left these h3s the same size as their
-   own h2 and heavier than it — a child heading outweighing its parent. They
-   drop to the reading step and keep 700, so the page reads title > section >
-   prose by size first and weight second. Section and prose now share a size;
-   what separates them is the weight and the 64px band above every section. */
 .case-sh {
   font-family: var(--font-display);
   font-weight: 700;
@@ -1437,40 +1274,73 @@ html.vt .tagline .line { animation: none; opacity: 1; transform: none; }
   color: var(--theme-text);
   margin: 0;
 }
+.replay { flex-shrink: 0; min-width: 7em; text-align: right; }
+@media (max-width: 700px) {
+  .opener .case-caption:has(.replay:not([hidden])) { flex-direction: column; gap: 4px; }
+  .replay { text-align: left; }
+}
+/* The text stays in flow throughout the opt-in timing example. */
+.timing {
+  border-block: 1px solid var(--theme-hairline);
+  padding-block: 12px 24px;
+  max-width: 720px;
+  display: grid;
+  gap: 16px;
+}
+@media (min-width: 701px) { .timing { grid-column: 2; } }
+.timing header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; }
+.timing p { margin: 0; line-height: 1.5; font-size: 1.125rem; }
+:is(.timing button, .replay) {
+  min-height: 44px;
+  font: inherit;
+  background: transparent;
+  color: var(--theme-text);
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+:is(.timing button, .replay):focus-visible { outline: 2px solid var(--theme-accent); outline-offset: 2px; }
+@media (hover: hover) { :is(.timing button, .replay):hover { color: var(--theme-accent); } }
+@media screen and (prefers-reduced-motion: no-preference) {
+  :is(.timing button, .replay) { transition: transform .25s var(--ease-spring), color .25s var(--ease-spring); }
+  @media (hover: hover) { :is(.timing button, .replay):hover { transform: translateY(-4px); } }
+  :is(.timing button, .replay):active { transform: scale(.99); transition-duration: .1s; }
+  .timing.playing p { position: relative; }
+  .timing.playing p::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(transparent 0 6px, var(--theme-hairline) 6px 21px, transparent 21px 27px);
+    animation: load-lines 2s both;
+  }
+  .timing.playing span { animation: sentence .3s var(--ease-spring) 2s both; }
+  .timing.playing span:nth-child(2) { animation-delay: 2.7s; }
+  .timing.playing span:nth-child(3) { animation-delay: 3.4s; }
+  @keyframes load-lines { 0%, 50%, 90% { opacity: 1; } 25%, 75% { opacity: .5; } 100% { opacity: 0; } }
+  @keyframes sentence { from { opacity: 0; } to { opacity: 1; } }
+}
+@media print, (prefers-reduced-motion: reduce) { :is(.timing button, .replay) { display: none; } }
+
 /* Paired statement + explanation: the lead-in carries weight, the body recedes.
    Both sentence case — these are prose, not labels. */
 .case-pairs { display: flex; flex-direction: column; gap: 24px; margin: 0; }
 .case-pairs div { display: flex; flex-direction: column; gap: 6px; }
 .case-pairs dt {
-  font-family: var(--font-display);
-  font-size: var(--text-body-size);
-  font-weight: 400;
-  letter-spacing: var(--text-body-tracking);
-  /* 1.4, matching .case-prose: same face, same size, and these lead-ins wrap.
-     At flat leading the ink of one line clears the next by 2.3px, and Cyrillic
-     descenders close that. Caps chrome keeps 1.1 — it has no descenders. */
-  line-height: 1.4;
-  color: var(--theme-text);
+  font-size: var(--text-deck-size);
+  line-height: 1.3;
 }
-.case-pairs dd {
+.case-pairs dd, .case-list {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: var(--text-caption-size);
-  letter-spacing: var(--text-caption-tracking);
-  line-height: 1.7;
-  color: var(--theme-muted);
-  max-width: 68ch;
+  font-size: var(--text-prose-size);
+  line-height: 1.48;
+  max-width: 720px;
 }
-.case-list {
-  margin: 0;
-  padding-left: 1.1em;
-  font-family: var(--font-display);
-  font-size: var(--text-caption-size);
-  letter-spacing: var(--text-caption-tracking);
-  line-height: 1.9;
-  color: var(--theme-text);
-  max-width: 68ch;
-}
+.case-pairs dd { color: var(--theme-muted); }
+.case-list { padding-left: 1.1em; }
+.case-list li + li { margin-top: 8px; }
 .case-list li::marker { color: var(--theme-accent); }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1546,30 +1416,11 @@ html.vt .tagline .line { animation: none; opacity: 1; transform: none; }
   .lang-switch a:hover { color: var(--theme-accent); }
 }
 
-/* ---------- about: one line, held at the reference's height ---------- */
-/* 40.3vh is where the line sits in the mock (322.5 of 800). The nav above it
-   occupies 16px of gutter plus a 20px line, so that much comes back off. */
-/* gap: 0 so the shell's 48px band does not add itself to the offset below —
-   the line's height is measured from the top of the viewport, not from the
-   element above it. */
-#view-about { justify-content: flex-start; gap: 0; }
-/* The shell aligns from the top so the statement can be held at a measured
-   height; the footer has to claim the remaining space itself. */
-#view-about .identity { margin-top: auto; }
-.statement {
-  margin-top: calc(40.3vh - 36px);
-  width: 100%;
-}
-.statement p {
-  margin: 0;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: var(--text-subheading-size);
-  line-height: var(--text-subheading-leading);
-  letter-spacing: var(--text-subheading-tracking);
-  color: var(--theme-text);
-}
-
+/* About uses a short standfirst and direct links to the work. */
+.statement { width: min(100%, 1080px); margin: auto; display: grid; gap: 24px; }
+.statement p { margin: 0; max-width: 42ch; font-size: var(--text-deck-size); line-height: 1.35; }
+.statement p:first-child { font-size: clamp(2rem, 5.2vw, 5rem); letter-spacing: -.035em; line-height: 1.04; max-width: 24ch; text-wrap: balance; }
+.statement a { text-decoration: underline; text-underline-offset: .15em; }
 /* ---------- identity block: role, name, contacts, pinned bottom-left ---------- */
 .identity {
   display: flex;
@@ -1612,7 +1463,7 @@ html.vt .tagline .line { animation: none; opacity: 1; transform: none; }
      the language switch on its own gap; this stack was the one place that did
      not. Measured: 6px gets to 23.6 and still fails, 8px to 25.6. */
   gap: 8px;
-  margin: 8px 0 0;
+  margin: 12px 0 0;
 }
 .identity-contacts div { display: flex; gap: 0; }
 /* 92px label column, straight from the mock — the values line up as a second
@@ -1650,39 +1501,18 @@ html.vt .tagline .line { animation: none; opacity: 1; transform: none; }
    still draw the frame, so the no-JS path is the current design unchanged.
    The wrapper is what the reveal fades, so it inherits the row's opacity. */
 .index-shots .shot {
-  /* No `display` here on purpose — see the visibility rules above. */
+  display: block;
   position: relative;
   overflow: hidden;
-  aspect-ratio: 4 / 3;
-  background-color: var(--theme-fill);
-  border: 1px solid var(--theme-hairline);
+  aspect-ratio: var(--crop, 3 / 2);
 }
-
-/* The frame now belongs to the wrapper, so the image drops its own border and
-   wash — stacked, the two hairlines would double to .51 alpha and read as a
-   heavier rule on the index than on a case page. */
-.index-shots .shot img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  aspect-ratio: auto;
-  border: 0;
-  background: none;
-  opacity: 0;
-  transition: opacity .45s var(--ease-spring);
-}
+.index-shots .shot img { opacity: 0; transition: opacity .25s var(--ease-spring); }
 .index-shots .shot[data-state="ready"] img { opacity: 1; }
-
-/* A failed image stops waiting. It keeps the plate and stays silent rather
-   than pulsing forever or revealing a broken-image box — these are decorative
-   (alt=""), so an empty frame costs nothing and lies about nothing. */
-.index-shots .shot[data-state="failed"] img { opacity: 0; }
-
-/* The one timer-driven animation in the system, and the exception is narrow:
-   it reports that something is in flight, it stops the moment the picture
-   lands, and it never touches content the reader is trying to read. Amplitude
-   is small on purpose — this is a status, not a shimmer sweeping the page. */
+@media (min-width: 701px) {
+  .identity { display: grid; grid-template-columns: auto 1fr; column-gap: 24px; align-items: end; }
+  .identity-name { grid-column: 1; }
+  .identity-contacts { grid-column: 2; grid-row: 1 / 3; justify-self: end; margin: 0; }
+}
 @media (prefers-reduced-motion: no-preference) {
   .index-shots .shot[data-state="loading"] {
     animation: plate-wait 1.8s ease-in-out infinite;
@@ -1788,13 +1618,13 @@ html.vt .tagline .line { animation: none; opacity: 1; transform: none; }
 @media (pointer: coarse) {
   .site-nav a,
   .lang-switch a,
-  .lang-switch span,
-  .case-toc a {
+  .lang-switch span {
     /* 14, not 13: the chrome line box is 17.6px, so 13 each side lands on
        43.6 — a target that rounds to 44 in a readout and misses it in fact. */
     padding-block: 14px;
     margin-block: -14px;
   }
+  .site-nav a[aria-current="page"]::after { bottom: 10px; }
   .identity-contacts div { padding-block: 6px; }
   .identity-contacts { margin-top: 2px; }
 }
@@ -1810,18 +1640,19 @@ html.vt .tagline .line { animation: none; opacity: 1; transform: none; }
 @media (orientation: landscape) and (max-height: 560px) and (min-width: 600px) {
   .shell { gap: 16px; }
   .paren { font-size: min(clamp(11rem, 31vw, 28rem), 30vh); }
-  .name-middle { flex-wrap: nowrap; }
+  .name-middle { flex-direction: row; gap: 24px; }
+  .portrait-pair { --side: min(22vw, 34vh); }
+  .cover-lines { width: auto; gap: 12px; }
   .tagline {
     order: 0;
     width: auto;
     white-space: nowrap;
-    margin-left: 12px;
-    margin-top: 0;
+    font-size: var(--text-body-size);
   }
   /* The plate is square and sized on width, so it is the tallest thing in the
      room once the phone turns — 187px of a 393px viewport. Capped against
      height it stops being the constraint. */
-  .plate { width: min(clamp(180px, 22vw, 320px), 34vh); }
+
   /* The coarse-pointer rule above spends 36px here growing the contact rows
      to a real target size. That is the right trade on a phone held upright
      and the wrong one with 393px of height to spend, so the rows go back to

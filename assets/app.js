@@ -1,5 +1,7 @@
 (() => {
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let reduceMotion = motion.matches;
+  motion.addEventListener('change', () => { reduceMotion = motion.matches; });
   // Both pointer-reactive effects — the name's blur and the ground's wash —
   // want a real cursor, and neither may exist without one. Asked once here
   // rather than separately at each site.
@@ -37,6 +39,96 @@
     : { dialog: 'Enlarged screen', close: 'Close',
         enlarge: 'Enlarge screen', enlargeThis: (alt) => 'Enlarge: ' + alt };
 
+  // Only the artwork plays. Selection, text layout and reading order stay put.
+  const stream = document.querySelector('.stream');
+  if (stream) {
+    const copy = stream.querySelector('.stream-copy');
+    const replay = stream.closest('figure')?.querySelector('.replay');
+    const words = copy.textContent.trim().split(' ').map(text => {
+      const span = document.createElement('span');
+      span.textContent = text;
+      return span;
+    });
+    copy.replaceChildren(...words.flatMap((word, i) => i ? [' ', word] : [word]));
+    const stop = () => {
+      copy.getAnimations({ subtree: true }).forEach(effect => effect.cancel());
+      if (replay) replay.textContent = RU ? 'Повторить' : 'Replay';
+    };
+    const play = () => {
+      if (reduceMotion) return;
+      stop();
+      if (replay) replay.textContent = RU ? 'Показать сразу' : 'Show all';
+      let delay = 160;
+      words.slice(2).forEach((word, i) => {
+        const effect = word.animate([
+          { opacity: 0, color: '#87ebd1' },
+          { opacity: 1, color: '#87ebd1', offset: .33 },
+          { opacity: 1, color: '#f0f7f6' }
+        ], { duration: 540, delay, fill: 'backwards' });
+        delay += 80 + Math.min(word.textContent.length, 10) * 7;
+        if (word.textContent.endsWith('.')) delay += 260;
+        if (i === words.length - 3) effect.onfinish = stop;
+      });
+    };
+    if (replay) {
+      replay.hidden = false;
+      replay.addEventListener('click', () => copy.getAnimations({ subtree: true }).length ? stop() : play());
+    }
+    motion.addEventListener('change', stop);
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(([entry]) => {
+        if (entry.intersectionRatio >= .35) {
+          play();
+          if (replay || !matchMedia('(hover: hover) and (min-width: 900px)').matches) observer.disconnect();
+        } else if (!entry.isIntersecting) stop();
+      }, { threshold: [0, .35] });
+      observer.observe(stream);
+    }
+  }
+
+  const clip = document.querySelector('.still video');
+  if (clip) {
+    const control = clip.closest('figure').querySelector('.replay');
+    const label = () => {
+      control.textContent = !clip.paused ? (RU ? 'Пауза' : 'Pause')
+        : clip.ended ? (RU ? 'Повторить' : 'Replay')
+        : clip.currentTime ? (RU ? 'Продолжить' : 'Resume') : (RU ? 'Смотреть' : 'Play');
+    };
+    const play = () => { if (!reduceMotion) clip.play().catch(label); };
+    control.hidden = false;
+    label();
+    control.addEventListener('click', () => clip.paused ? play() : clip.pause());
+    ['play', 'pause', 'ended'].forEach(event => clip.addEventListener(event, label));
+    clip.addEventListener('error', () => { control.hidden = true; });
+    motion.addEventListener('change', () => { if (reduceMotion) clip.pause(); });
+    if ('IntersectionObserver' in window) {
+      let started = false;
+      const observer = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) clip.pause();
+        else if (!started && entry.intersectionRatio >= .35) { started = true; play(); }
+      }, { threshold: .35 });
+      observer.observe(clip);
+    }
+  }
+
+  const example = document.querySelector('.timing');
+  if (example) {
+    const play = example.querySelector('button');
+    const start = play.textContent;
+    const stop = () => {
+      example.classList.remove('playing');
+      play.textContent = start;
+    };
+    play.hidden = false;
+    play.addEventListener('click', () => {
+      if (reduceMotion || example.classList.contains('playing')) return stop();
+      example.classList.add('playing');
+      play.textContent = RU ? 'Остановить' : 'Stop';
+    });
+    example.querySelector('span:last-child').addEventListener('animationend', stop);
+    motion.addEventListener('change', stop);
+  }
+
   /* ---------- case screens: click to enlarge ---------- */
   const shots = [...document.querySelectorAll('.case-shot img')];
   if (shots.length) {
@@ -69,13 +161,50 @@
     const closeBtn = box.querySelector('.lightbox-close');
     const shell = document.querySelector('.shell');
     let lastFocus = null;
+    const toolbar = document.createElement('div');
+    toolbar.className = 'lightbox-tools';
+    box.prepend(toolbar);
+    const sizes = [1, 1.5, 2, 3, 4];
+    let level = 0;
+    const setLevel = (next) => {
+      const before = bigImg.getBoundingClientRect();
+      const cx = box.clientWidth / 2;
+      const cy = box.clientHeight / 2;
+      const fx = (cx - before.left) / (before.width || 1);
+      const fy = (cy - before.top) / (before.height || 1);
+      level = next;
+      bigImg.style.width = (100 * sizes[level]) + '%';
+      bigImg.classList.toggle('enlarged', level > 0);
+      const after = bigImg.getBoundingClientRect();
+      box.scrollLeft = level ? box.scrollLeft + after.left + fx * after.width - cx : 0;
+      box.scrollTop = level ? box.scrollTop + after.top + fy * after.height - cy : 0;
+      less.setAttribute('aria-disabled', String(level === 0));
+      more.setAttribute('aria-disabled', String(level === sizes.length - 1));
+    };
+    const control = (label, path, next) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.setAttribute('aria-label', label);
+      button.innerHTML = '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="' + path + '"/></svg>';
+      button.addEventListener('click', () => {
+        if (button.getAttribute('aria-disabled') !== 'true') setLevel(next());
+      });
+      toolbar.append(button);
+      return button;
+    };
+    const less = control(RU ? 'Уменьшить' : 'Zoom out', 'M2 9h14', () => level - 1);
+    const fit = control(RU ? 'Вписать по ширине' : 'Fit width', 'M2 2v14M16 2v14M4 9h10M7 6 4 9l3 3m4-6 3 3-3 3', () => 0);
+    const more = control(RU ? 'Увеличить' : 'Zoom in', 'M2 9h14M9 2v14', () => level + 1);
+    const stops = [box, less, fit, more, closeBtn];
+    let closing;
+
 
     const close = (morphing) => {
       box.classList.remove('show');
       const done = () => { box.hidden = true; bigImg.removeAttribute('src'); };
       // The view transition is already animating the whole surface; a second
       // 200ms opacity fade underneath it would double the exit.
-      if (reduceMotion || morphing) done(); else setTimeout(done, 200);
+      if (reduceMotion || morphing) done(); else closing = setTimeout(done, 200);
       document.body.style.overflow = '';
       if (shell) shell.removeAttribute('inert');
       if (lastFocus) lastFocus.focus();
@@ -84,7 +213,8 @@
     const open = (img, morphing) => {
       // Take the largest candidate the srcset offers rather than the rendered
       // src, which is the 900px version sized for the column.
-      const set = img.getAttribute('srcset') || '';
+      const source = img.currentSrc.endsWith('.webp') && img.closest('picture')?.querySelector('source[type="image/webp"]');
+      const set = (source || img).getAttribute('srcset') || '';
       const largest = set.split(',').map((s) => s.trim().split(/\s+/))
         .filter((p) => p.length === 2)
         .sort((a, b) => parseInt(b[1]) - parseInt(a[1]))[0];
@@ -96,14 +226,6 @@
       // picture sharpens rather than appearing.
       const seed = img.currentSrc || img.src;
       const full = largest ? largest[0] : seed;
-      // How wide the overlay is allowed to go. The descriptors are the source's
-      // real pixel widths, so the largest one is how much picture there
-      // actually is; the stylesheet takes the smaller of twice that and its own
-      // 1400px ceiling. Without it the overlay trusted a flat 1400 and blew a
-      // 194px capture up 7.2x into fourteen screens of overlay.
-      const src = largest ? parseInt(largest[1], 10) : img.naturalWidth;
-      if (src > 0) box.style.setProperty('--shot-max', (src * 2) + 'px');
-      else box.style.removeProperty('--shot-max');
       bigImg.src = seed;
       bigImg.alt = img.alt || '';
       if (full !== seed) {
@@ -118,8 +240,10 @@
         hi.onerror = () => bigImg.removeAttribute('data-state');
         hi.src = full;
       }
-      lastFocus = document.activeElement;
+      clearTimeout(closing);
+      lastFocus = img.closest('button');
       box.hidden = false;
+      setLevel(0);
       document.body.style.overflow = 'hidden';
       // Takes the page behind the overlay out of the accessibility tree and
       // the tab order both, which the Tab handler below cannot do on its own.
@@ -131,7 +255,7 @@
       // The container, not the button: it is the scroll container, and it
       // carries the dialog role and label a screen reader announces on entry.
       // Close is one Tab away, and Escape works from either.
-      box.focus();
+      box.focus({ preventScroll: true });
     };
 
     // The overlay grows out of the picture it enlarges instead of fading in on
@@ -205,21 +329,16 @@
       }
     });
     box.addEventListener('click', (e) => {
-      // Anywhere outside the image closes, including the image itself — at
-      // this size there is nothing to do but dismiss.
-      if (e.target !== box && !e.target.closest('.lightbox-close') && e.target !== bigImg) return;
-      closeTo();
+      if (e.target === box || e.target.closest('.lightbox-close')) closeTo();
+      if (e.target === bigImg) setLevel(level ? 0 : 2);
     });
     document.addEventListener('keydown', (e) => {
-      if (box.hidden) return;
+      if (box.hidden || e.defaultPrevented) return;
       if (e.key === 'Escape') closeTo();
-      // Two stops inside, and Tab cycles between them. It used to pin focus to
-      // the close button on every press, which trapped it there: once you
-      // tabbed off the overlay you could never focus it again, and with it went
-      // the only way to scroll a tall capture.
       if (e.key === 'Tab') {
         e.preventDefault();
-        (document.activeElement === closeBtn ? box : closeBtn).focus();
+        const pos = stops.indexOf(document.activeElement);
+        stops[(pos + (e.shiftKey ? -1 : 1) + stops.length) % stops.length].focus({ preventScroll: true });
       }
     });
   }
@@ -233,8 +352,9 @@
     shot.className = 'shot';
     // Decorative already (alt=""), and the wrapper adds no meaning of its own.
     shot.setAttribute('aria-hidden', 'true');
-    img.parentNode.insertBefore(shot, img);
-    shot.appendChild(img);
+    const picture = img.closest('picture');
+    picture.before(shot);
+    shot.appendChild(picture);
 
     const settle = (state) => shot.setAttribute('data-state', state);
 
@@ -248,6 +368,48 @@
     img.addEventListener('load', () => settle('ready'), { once: true });
     img.addEventListener('error', () => settle('failed'), { once: true });
   });
+
+  // Move the existing plates, so a resize never downloads a duplicate set.
+  const index = document.querySelector('.index');
+  if (index && plates.length) {
+    const wide = matchMedia('screen and (hover: hover) and (min-width: 900px)');
+    const cards = [...index.querySelectorAll('.index-item')];
+    const frames = cards.map(card => card.querySelector('.index-shots'));
+    const preview = document.createElement('a');
+    preview.className = 'index-preview';
+    // The accessible links are the adjacent titles, in their original order.
+    preview.tabIndex = -1;
+    const select = (card) => {
+      if (!wide.matches) return;
+      cards.forEach((item, i) => {
+        item.classList.toggle('is-current', item === card);
+        frames[i].hidden = item !== card;
+      });
+      preview.href = card.href;
+      preview.setAttribute('aria-label', card.querySelector('.index-title').textContent);
+    };
+    cards.forEach(card => {
+      card.addEventListener('pointerenter', () => select(card));
+      card.addEventListener('focus', () => select(card));
+    });
+    const layout = () => {
+      index.classList.toggle('with-preview', wide.matches);
+      if (wide.matches) {
+        preview.append(...frames);
+        index.append(preview);
+        select(cards.find(card => card.matches(':focus')) || cards[0]);
+      } else {
+        preview.remove();
+        cards.forEach((card, i) => {
+          card.classList.remove('is-current');
+          frames[i].hidden = false;
+          card.prepend(frames[i]);
+        });
+      }
+    };
+    wide.addEventListener('change', layout);
+    layout();
+  }
 
   /* ---------- case study section tabs ---------- */
   const toc = document.querySelector('.case-toc');
@@ -272,12 +434,19 @@
       .filter(Boolean);
 
     if (sections.length) {
+      const language = document.querySelector('.lang-switch a');
+      const syncLanguage = () => {
+        if (language) language.hash = toc.getBoundingClientRect().top <= 1
+          ? (toc.querySelector('[aria-current]')?.hash || '') : '';
+      };
+      language?.addEventListener('click', syncLanguage);
       const setCurrent = (id) => {
         links.forEach((a) => {
           const on = a.getAttribute('href') === '#' + id;
           if (on) a.setAttribute('aria-current', 'true');
           else a.removeAttribute('aria-current');
         });
+        syncLanguage();
       };
 
       // The topmost section still intersecting the band below the sticky bar
@@ -408,7 +577,7 @@
   // the button hidden too; there is nothing to stop.
   const plateVideo = document.querySelector('.plate-media');
   const platePause = document.querySelector('.plate-pause');
-  if (plateVideo && platePause && !reduceMotion) {
+  if (plateVideo && platePause) {
     const T2 = RU
       ? { pause: 'Остановить портрет', play: 'Запустить портрет' }
       : { pause: 'Pause the portrait', play: 'Play the portrait' };
@@ -420,7 +589,13 @@
       platePause.setAttribute('aria-label', playing ? T2.pause : T2.play);
     };
 
-    platePause.hidden = false;
+    const syncPortrait = () => {
+      platePause.hidden = motion.matches;
+      if (motion.matches) plateVideo.pause();
+      else plateVideo.play().catch(paint);
+    };
+    motion.addEventListener('change', syncPortrait);
+    syncPortrait();
     platePause.addEventListener('click', () => {
       if (plateVideo.paused) plateVideo.play().catch(() => {}); else plateVideo.pause();
     });
@@ -450,7 +625,7 @@
     // shut well before it — the counters in S and A start closing at 3.2, and
     // by 3.5 the name has stopped reading. 3 is the last step that still
     // spends every bit of the effect without costing a letter.
-    const MAX_BLUR = 3;    // stdDeviation at the centre of the name
+    const MAX_BLUR = 1.6;    // stdDeviation at the centre of the name
     const RADIUS = 260;    // distance at which the effect reaches zero (was 850: the name was never fully sharp while the pointer was on screen)
     const NS = 'http://www.w3.org/2000/svg';
 
@@ -510,7 +685,7 @@
     filter.append(blur, shape, mask, harden);
     svg.appendChild(filter);
     document.body.appendChild(svg);
-    nameEl.style.filter = 'url(#name-gooey)';
+
 
     let pending = false, px = -9999, py = -9999, applied = -1;
 
@@ -540,7 +715,11 @@
       // Whichever input is asking for more, capped at the same ceiling. They
       // are not added: two effects stacking would take the name past legible.
       const v = +Math.min(MAX_BLUR, Math.max(near, velBlur)).toFixed(2);
-      if (v !== applied) { applied = v; blur.setAttribute('stdDeviation', v); }
+      if (v !== applied) {
+        applied = v;
+        nameEl.style.filter = v && !reduceMotion ? 'url(#name-gooey)' : '';
+        blur.setAttribute('stdDeviation', v);
+      }
     }
 
     // Already inside the shared frame callback, so this paints directly rather
@@ -550,9 +729,10 @@
     let visible = true;
     new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
-      if (!visible && applied !== 0) { applied = 0; velBlur = 0; blur.setAttribute('stdDeviation', 0); }
+      if (!visible && applied !== 0) { applied = 0; velBlur = 0; nameEl.style.filter = ''; blur.setAttribute('stdDeviation', 0); }
     }).observe(nameEl);
 
+    motion.addEventListener('change', () => { nameEl.style.filter = ''; applied = 0; });
     onPointerMove((x, y) => { px = x; py = y; if (visible) paint(); });
     window.addEventListener('scroll', () => {
       if (!visible) { lastY = window.scrollY; lastT = performance.now(); return; }

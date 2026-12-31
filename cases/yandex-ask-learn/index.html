@@ -27,7 +27,7 @@
  "@type": "CreativeWork",
  "name": "Yandex Ask & Learn",
  "headline": "Yandex Ask & Learn",
- "description": "Yandex Ask &amp; Learn: redesign of an internal Q&amp;A platform for developers — social mechanics, a rebuilt tag system, and a clearer question card.",
+ "description": "Yandex Ask & Learn: redesign of an internal Q&A platform for developers — social mechanics, a rebuilt tag system, and a clearer question card.",
  "url": "https://wandaofu.github.io/Portfolio/cases/yandex-ask-learn/",
  "image": "https://wandaofu.github.io/Portfolio/assets/cases/ydx-tagmodal-after-1440.jpg",
  "inLanguage": "en",
@@ -48,6 +48,7 @@
 }
 </script>
 <link rel="stylesheet" href="../../assets/styles.css">
+<link rel="stylesheet" href="../../assets/ask.css">
 </head>
 <body>
 <div class="shell" id="view-case">
@@ -65,70 +66,254 @@
     </div>
   </div>
 
-  <main id="main" tabindex="-1" class="case">
+  <main id="main" tabindex="-1" class="case ask">
     <div class="case-lede">
-      <div class="case-category mono">Developer platform / Redesign</div>
       <div class="case-label">
         <span class="case-num" aria-hidden="true">(04)</span>
         <h2 class="case-h">Yandex Ask &amp; Learn</h2>
       </div>
-      <p class="case-prose" lang="ru">Yandex Ask &amp; Learn&nbsp;— платформа для&nbsp;программистов и&nbsp;разработчиков, где ищут ответы на&nbsp;технические вопросы. В&nbsp;редизайне я&nbsp;сделал интерфейс современнее и&nbsp;понятнее, а&nbsp;заодно разобрался с&nbsp;проблемами старой версии, которые мешали людям находить ответы и&nbsp;участвовать в&nbsp;обсуждениях.</p>
+      <div class="case-category mono">Developer platform / Redesign</div>
     </div>
+
+    <figure class="opener detail-yandex-ask-learn">
+      <div class="spread">
+        <div class="still"><video muted playsinline preload="none" width="720" height="960" poster="../../assets/editorial/yandex.webp" src="../../assets/editorial/yandex.mp4" aria-label="The red Django divider slides up from a drawer of index cards."></video></div>
+        <div class="cover-text">
+          <p class="case-prose">I moved accepted answers next to their questions and redesigned tag pages to help developers find experts. The original notes are in Russian.</p>
+          <a class="jump link-hover" href="#before">Compare answer positions<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 2v15m-7-7 7 7 7-7"/></svg></a>
+        </div>
+        <div class="case-shot">
+          <picture>
+            <source type="image/webp" srcset="../../assets/cases/ydx-tagmodal-after-900.webp 900w, ../../assets/cases/ydx-tagmodal-after-1440.webp 1440w" sizes="(max-width: 700px) 236vw, 1440px">
+            <img src="../../assets/cases/ydx-tagmodal-after-900.jpg"
+                 srcset="../../assets/cases/ydx-tagmodal-after-900.jpg 900w, ../../assets/cases/ydx-tagmodal-after-1440.jpg 1440w"
+                 sizes="(max-width: 700px) 236vw, 1440px"
+                 alt="A tag detail modal for Django showing question and follower counts, a description, its category path, who created it and the tag experts."
+                 width="1440" height="823" fetchpriority="high" decoding="async">
+          </picture>
+        </div>
+      </div>
+      <figcaption class="case-caption">The tag card shows its category and the people behind it. <button class="replay" type="button" hidden>Replay</button></figcaption>
+    </figure>
 
     <dl class="case-meta mono">
       <div><dt>Role</dt><dd>Product Designer</dd></div>
       <div><dt>Company</dt><dd>Yandex</dd></div>
-      <div><dt>Platform</dt><dd>Desktop &amp; mobile</dd></div>
+      <div><dt>Platform</dt><dd>Desktop shown</dd></div>
       <div><dt>Year</dt><dd>2024</dd></div>
     </dl>
 
     <nav class="case-toc mono" aria-label="Case sections">
+      <a href="#before" class="link-hover">Answer</a>
+      <a href="#thread" class="link-hover">Answers</a>
+      <a href="#tags" class="link-hover">Tags</a>
+      <a href="#card" class="link-hover">Card</a>
+      <a href="#creation" class="link-hover">Editor</a>
       <a href="#problem" class="link-hover">Problem</a>
-      <a href="#before" class="link-hover">Before</a>
-      <a href="#jtbd" class="link-hover">JTBD</a>
+      <a href="#jtbd" class="link-hover">Jobs</a>
       <a href="#hypotheses" class="link-hover">Hypotheses</a>
-      <a href="#tags" class="link-hover">Tag system</a>
-      <a href="#card" class="link-hover">Question card</a>
-      <a href="#thread" class="link-hover">Question page</a>
-      <a href="#creation" class="link-hover">Creation</a>
       <a href="#process" class="link-hover">Process</a>
     </nav>
 
-    <section class="case-section" id="problem">
-      <h3 class="case-sh">The problem</h3>
-      <p class="case-prose" lang="ru">В&nbsp;старом интерфейсе почти не&nbsp;было механик, рассчитанных на&nbsp;людей и&nbsp;общение между ними. Без&nbsp;социальных функций и&nbsp;рекомендаций пользователям было сложно следить за&nbsp;интересными темами. Новички подолгу ждали ответов, а&nbsp;опытные специалисты не&nbsp;видели причин подключаться к&nbsp;нужным обсуждениям.</p>
-      <p class="case-prose" lang="ru">Тег-система тоже мешала работе: теги нельзя было редактировать, объединять и&nbsp;сортировать. Из-за этого контент было трудно упорядочивать и&nbsp;находить.</p>
+    <section class="case-section answer-study" id="before" data-compare>
+      <div class="study-intro">
+        <h3 class="case-sh">Where’s the answer?</h3>
+        <div class="switch" role="group" aria-label="Answer placement" hidden>
+          <button type="button" aria-pressed="true">In the thread</button>
+          <button type="button" aria-pressed="false">Below the question</button>
+        </div>
+        <div class="explanation" aria-live="polite">
+          <p class="case-prose version">The green border marks the accepted answer, but readers still have to scroll to find it.</p>
+          <p class="case-prose version">I moved the accepted answer up so readers can see the solution first and explore the discussion below.</p>
+        </div>
+      </div>
+      <figure class="answer-model">
+        <div class="case-shot">
+          <img src="../../assets/cases/ydx-thread-question.png" width="900" height="293"
+               alt="A question about YDB capacity followed by tags and a heading for 20 comments." loading="lazy" decoding="async">
+          <div class="answer-order">
+            <div class="solution">
+              <img src="../../assets/cases/ydx-thread-solution.png" width="900" height="260"
+                   alt="The accepted answer recommends SSD storage. A green border and an Answer badge distinguish it from the other comments." loading="lazy" decoding="async">
+            </div>
+            <div class="discussion">
+              <img src="../../assets/cases/ydx-thread-comment.png" width="900" height="356"
+                   alt="A comment with a SQL example, reactions and a link to nine replies." loading="lazy" decoding="async">
+            </div>
+          </div>
+        </div>
+        <figcaption class="case-caption">Excerpts from the Figma design. Only the order of the replies changes.</figcaption>
+      </figure>
     </section>
 
-    <section class="case-section" id="before">
-      <h3 class="case-sh">Before</h3>
-      <div class="case-shots">
-        <figure class="case-shot">
+    <section class="case-section thread" id="thread" data-compare>
+      <h3 class="case-sh">The work behind a question</h3>
+      <div class="thread-copy">
+        <p class="case-prose" lang="ru">Отдельная строка связывает вопрос с&nbsp;задачей в&nbsp;трекере и&nbsp;показывает её&nbsp;статус. Так техническое обсуждение остаётся привязанным к&nbsp;работе, из&nbsp;которой оно выросло.</p>
+        <details class="notes">
+          <summary>Inside the discussion</summary>
+          <p class="case-prose" lang="ru">Принятый ответ поднят к&nbsp;вопросу и&nbsp;обведён рамкой: читателю не&nbsp;нужно проходить весь тред, чтобы найти решение. Остальные ответы идут ниже, во&nbsp;вложенных ветках, чтобы обсуждение не&nbsp;терялось, но&nbsp;и&nbsp;не&nbsp;спорило с&nbsp;ответом за&nbsp;внимание.</p>
+          <p class="case-prose" lang="ru">Реакции сильнее простого плюса: несколько эмодзи дают увидеть, чем ответ оказался полезен. Автор, репутация и&nbsp;роль стоят у&nbsp;каждого сообщения&nbsp;— это и&nbsp;есть та&nbsp;самая метка «надёжного источника» из&nbsp;гипотез, только не&nbsp;отдельным элементом, а&nbsp;частью каждой реплики. Справа&nbsp;— блок Related: похожие вопросы, темы и&nbsp;статьи вики, чтобы страница отвечала и&nbsp;тем, кто пришёл не&nbsp;совсем с&nbsp;тем же&nbsp;вопросом.</p>
+        </details>
+      </div>
+      <figure class="reader">
+        <div class="viewport">
           <picture>
-            <source type="image/webp" srcset="../../assets/cases/ydx-card-before-900.webp 900w, ../../assets/cases/ydx-card-before-1440.webp 1440w" sizes="(max-width: 840px) 100vw, 800px">
-            <img src="../../assets/cases/ydx-card-before-900.jpg"
-                 srcset="../../assets/cases/ydx-card-before-900.jpg 900w, ../../assets/cases/ydx-card-before-1440.jpg 1440w"
-                 sizes="(max-width: 840px) 100vw, 800px"
-                 alt="The old question card: a dark, cramped block with the title, one tag, the author and a like and comment count."
-                 width="1440" height="343" loading="lazy" decoding="async">
+            <source type="image/webp" srcset="../../assets/cases/ydx-thread-after-1800.webp">
+            <img src="../../assets/cases/ydx-thread-after-1800.jpg" width="1137" height="1800" loading="lazy"
+                 alt="The YDB question with its linked issue, status and tags beneath the description.">
           </picture>
-          <figcaption class="case-caption" lang="ru">Старая карточка вопроса: метаданные, теги и&nbsp;счётчики без&nbsp;выраженной иерархии.</figcaption>
-        </figure>
-        <figure class="case-shot">
+        </div>
+        <figcaption class="case-caption">
+          <span>Question page detail</span>
+          <span class="switch" role="group" aria-label="View detail" hidden>
+            <button type="button" aria-pressed="true">Question</button>
+            <button type="button" aria-pressed="false">Linked issue</button>
+          </span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="case-section gallery" id="tags" data-compare>
+      <header class="change-head">
+        <h3 class="case-sh">From a tag to an expert</h3>
+        <div class="switch" role="group" aria-label="Tag views" hidden>
+          <button type="button" aria-pressed="true">Directory</button>
+          <button type="button" aria-pressed="false">Django card</button>
+        </div>
+      </header>
+      <p class="case-prose" lang="ru">Теги получили категории, поиск, сортировку и&nbsp;понятные действия&nbsp;— создание, редактирование, объединение и&nbsp;удаление. Контент стало проще упорядочивать и&nbsp;находить.</p>
+      <div class="versions">
+        <div class="version">
+          <figure class="case-shot">
           <picture>
-            <source type="image/webp" srcset="../../assets/cases/ydx-form-before-900.webp 900w, ../../assets/cases/ydx-form-before-1440.webp 1440w" sizes="(max-width: 840px) 100vw, 800px">
-            <img src="../../assets/cases/ydx-form-before-900.jpg"
-                 srcset="../../assets/cases/ydx-form-before-900.jpg 900w, ../../assets/cases/ydx-form-before-1440.jpg 1440w"
-                 sizes="(max-width: 840px) 100vw, 800px"
-                 alt="The old question creation form: a required-field error under the title, a dense formatting toolbar, and mentions, tags and anonymity controls stacked below."
-                 width="1440" height="908" loading="lazy" decoding="async">
+            <source type="image/webp" srcset="../../assets/cases/ydx-tags-after-900.webp 900w, ../../assets/cases/ydx-tags-after-1440.webp 1440w" sizes="(max-width: 1168px) 100vw, 1120px">
+            <img src="../../assets/cases/ydx-tags-after-900.jpg"
+                 srcset="../../assets/cases/ydx-tags-after-900.jpg 900w, ../../assets/cases/ydx-tags-after-1440.jpg 1440w"
+                 sizes="(max-width: 1168px) 100vw, 1120px"
+                 alt="The redesigned tags page: a left rail of categories including programming, network infrastructure, databases, API and integration, unsorted and archived, with tags grouped under headings."
+                 width="1440" height="823" loading="lazy" decoding="async">
           </picture>
-          <figcaption class="case-caption" lang="ru">Старая форма создания вопроса: плотная панель форматирования и&nbsp;поля без&nbsp;ясного порядка.</figcaption>
+          <figcaption class="case-caption" lang="ru">Категории вместо одного плоского списка: у&nbsp;тегов появилась структура, а&nbsp;«Unsorted» и&nbsp;«Archived» делают беспорядок видимым, а&nbsp;не&nbsp;скрытым.</figcaption>
         </figure>
+        </div>
+        <div class="version">
+          <figure class="case-shot">
+          <picture>
+            <source type="image/webp" srcset="../../assets/cases/ydx-tagmodal-after-900.webp 900w, ../../assets/cases/ydx-tagmodal-after-1440.webp 1440w" sizes="(max-width: 1168px) 100vw, 1120px">
+            <img src="../../assets/cases/ydx-tagmodal-after-900.jpg"
+                 srcset="../../assets/cases/ydx-tagmodal-after-900.jpg 900w, ../../assets/cases/ydx-tagmodal-after-1440.jpg 1440w"
+                 sizes="(max-width: 1168px) 100vw, 1120px"
+                 alt="A tag detail modal for Django showing question and follower counts, a description, its category path, who created it and the tag experts."
+                 width="1440" height="823" loading="lazy" decoding="async">
+          </picture>
+          <figcaption class="case-caption" lang="ru">Карточка тега: описание, путь по&nbsp;категориям, автор и&nbsp;эксперты&nbsp;— понятно, о&nbsp;чём тег и&nbsp;к&nbsp;кому идти с&nbsp;вопросом.</figcaption>
+        </figure>
+        </div>
       </div>
     </section>
 
-    <section class="case-section" id="jtbd">
+    <section class="case-section change card" id="card" data-compare>
+      <header class="change-head">
+        <h3 class="case-sh">The question card</h3>
+        <div class="switch" role="group" aria-label="The question card" hidden>
+          <button type="button" aria-pressed="false">Before</button>
+          <button type="button" aria-pressed="false">After</button>
+          <button type="button" data-pair aria-pressed="true">Compare</button>
+        </div>
+      </header>
+      <div class="versions">
+        <div class="version">
+          <p class="edition-note mono">Before / original screen</p>
+          <figure class="case-shot">
+          <picture>
+            <source type="image/webp" srcset="../../assets/cases/ydx-card-before-900.webp 900w, ../../assets/cases/ydx-card-before-1440.webp 1440w" sizes="(max-width: 1168px) 100vw, 1120px">
+            <img src="../../assets/cases/ydx-card-before-900.jpg"
+                 srcset="../../assets/cases/ydx-card-before-900.jpg 900w, ../../assets/cases/ydx-card-before-1440.jpg 1440w"
+                 sizes="(max-width: 1168px) 100vw, 1120px"
+                 alt="The old question card: a dark, cramped block with the title, one tag, the author and a like and comment count."
+                 width="1440" height="343" loading="lazy" decoding="async">
+          </picture>
+          </figure>
+          <p class="change-caption">The author sits below the tag. Likes and comments share the bottom row.</p>
+        </div>
+        <div class="version">
+          <p class="edition-note mono">After / Figma design</p>
+          <figure class="case-shot">
+            <img src="../../assets/cases/ydx-card-after.png"
+                 alt="A question about YDB capacity. The author and accepted answer indicator appear at the top, with five tags and engagement counts below."
+                 width="841" height="200" loading="lazy" decoding="async">
+          </figure>
+          <p class="change-caption">The author’s name, reputation and role now sit above the title. The bottom row adds a view count alongside likes and comments.</p>
+        </div>
+      </div>
+      <details class="notes"><summary>Design details</summary>
+        <ul class="case-list" lang="ru">
+        <li>Вопрос, метаданные и&nbsp;счётчики получили ясную иерархию&nbsp;— карточку проще просмотреть по&nbsp;диагонали.</li>
+        <li>Репутация, роли и&nbsp;теги с&nbsp;подсказками дают контекст ещё до&nbsp;перехода в&nbsp;обсуждение.</li>
+        <li>При&nbsp;наведении тег раскрывает краткую справку по&nbsp;теме, поэтому интересующий контент легче оценить сразу.</li>
+        <li>Лайки, комментарии и&nbsp;просмотры вынесены на&nbsp;видное место: заметно, какие обсуждения уже заинтересовали коллег.</li>
+        <li>Больше воздуха и&nbsp;аккуратная типографика упростили чтение.</li>
+        <li>Карточка собрана из&nbsp;модульных компонентов Gravity UI, поэтому её&nbsp;легко развивать вместе с&nbsp;остальным сервисом.</li>
+        <li>Метка «изменено» показывает, насколько свежий материал перед пользователем.</li>
+      </ul>
+      </details>
+    </section>
+
+    <section class="case-section change creation" id="creation" data-compare>
+      <header class="change-head">
+        <h3 class="case-sh">Writing a question</h3>
+        <div class="switch" role="group" aria-label="Writing a question" hidden>
+          <button type="button" aria-pressed="false">Before</button>
+          <button type="button" aria-pressed="false">After</button>
+          <button type="button" data-pair aria-pressed="true">Compare</button>
+        </div>
+      </header>
+      <div class="versions">
+        <div class="version">
+          <p class="edition-note mono">Before / original screen</p>
+          <figure class="case-shot">
+          <picture>
+            <source type="image/webp" srcset="../../assets/cases/ydx-form-before-900.webp 900w, ../../assets/cases/ydx-form-before-1440.webp 1440w" sizes="(max-width: 1168px) 100vw, 1120px">
+            <img src="../../assets/cases/ydx-form-before-900.jpg"
+                 srcset="../../assets/cases/ydx-form-before-900.jpg 900w, ../../assets/cases/ydx-form-before-1440.jpg 1440w"
+                 sizes="(max-width: 1168px) 100vw, 1120px"
+                 alt="The old question creation form: a required-field error under the title, a dense formatting toolbar, and mentions, tags and anonymity controls stacked below."
+                 width="1440" height="908" loading="lazy" decoding="async">
+          </picture>
+          </figure>
+          <p class="change-caption">Mentions come first. The tags field gives no indication of how many tags the author can add.</p>
+        </div>
+        <div class="version">
+          <p class="edition-note mono">After / Figma design</p>
+          <figure class="case-shot">
+            <img src="../../assets/cases/ydx-form-after.png"
+                 alt="The redesigned question form with a 0/5 tag counter below the editor, followed by mentions, Create question and Cancel."
+                 width="892" height="620" loading="lazy" decoding="async">
+          </figure>
+          <p class="change-caption">Tags now come before mentions. The 0/5 counter shows the limit, and a note explains who gets notified.</p>
+        </div>
+      </div>
+      <details class="notes"><summary>Design details</summary>
+        <ul class="case-list" lang="ru">
+        <li>Поля выстроены по&nbsp;важности, поэтому форма ведёт пользователя от&nbsp;заголовка к&nbsp;публикации.</li>
+        <li>Теги и&nbsp;упоминания разделены и&nbsp;подписаны: сразу понятно, что&nbsp;и&nbsp;где добавлять.</li>
+        <li>Единые отступы, типографика и&nbsp;выравнивание сделали форму спокойнее и&nbsp;проще для&nbsp;чтения.</li>
+        <li>Лимит тегов 0/5 и&nbsp;понятные кнопки подсказывают следующий шаг по&nbsp;ходу заполнения.</li>
+        <li>Аккуратный интерфейс без&nbsp;визуального шума помогает сосредоточиться на&nbsp;самом вопросе.</li>
+      </ul>
+      </details>
+    </section>
+
+    <section class="case-section context" id="problem">
+      <h3 class="case-sh">Why experts were hard to find</h3>
+      <div class="thread-copy">
+        <p class="case-prose" lang="ru">В&nbsp;старом интерфейсе почти не&nbsp;было механик, рассчитанных на&nbsp;людей и&nbsp;общение между ними. Без&nbsp;социальных функций и&nbsp;рекомендаций пользователям было сложно следить за&nbsp;интересными темами. Новички подолгу ждали ответов, а&nbsp;опытные специалисты не&nbsp;видели причин подключаться к&nbsp;нужным обсуждениям.</p>
+      <p class="case-prose" lang="ru">Тег-система тоже мешала работе: теги нельзя было редактировать, объединять и&nbsp;сортировать. Из-за этого контент было трудно упорядочивать и&nbsp;находить.</p>
+      </div>
+    </section>
+
+    <section class="case-section research" id="jtbd">
       <h3 class="case-sh">Jobs to be done</h3>
       <dl class="case-pairs" lang="ru">
         <div>
@@ -154,7 +339,7 @@
       </dl>
     </section>
 
-    <section class="case-section" id="hypotheses">
+    <section class="case-section research" id="hypotheses">
       <h3 class="case-sh">Hypotheses</h3>
       <dl class="case-pairs" lang="ru">
         <div>
@@ -176,85 +361,14 @@
       </dl>
     </section>
 
-    <section class="case-section" id="tags">
-      <h3 class="case-sh">The rebuilt tag system</h3>
-      <p class="case-prose" lang="ru">Теги получили категории, поиск, сортировку и&nbsp;понятные действия&nbsp;— создание, редактирование, объединение и&nbsp;удаление. Контент стало проще упорядочивать и&nbsp;находить.</p>
-      <div class="case-shots">
-        <figure class="case-shot">
-          <picture>
-            <source type="image/webp" srcset="../../assets/cases/ydx-tags-after-900.webp 900w, ../../assets/cases/ydx-tags-after-1440.webp 1440w" sizes="(max-width: 840px) 100vw, 800px">
-            <img src="../../assets/cases/ydx-tags-after-900.jpg"
-                 srcset="../../assets/cases/ydx-tags-after-900.jpg 900w, ../../assets/cases/ydx-tags-after-1440.jpg 1440w"
-                 sizes="(max-width: 840px) 100vw, 800px"
-                 alt="The redesigned tags page: a left rail of categories including programming, network infrastructure, databases, API and integration, unsorted and archived, with tags grouped under headings."
-                 width="1440" height="823" loading="lazy" decoding="async">
-          </picture>
-          <figcaption class="case-caption" lang="ru">Категории вместо одного плоского списка: у&nbsp;тегов появилась структура, а&nbsp;«Unsorted» и&nbsp;«Archived» делают беспорядок видимым, а&nbsp;не&nbsp;скрытым.</figcaption>
-        </figure>
-        <figure class="case-shot">
-          <picture>
-            <source type="image/webp" srcset="../../assets/cases/ydx-tagmodal-after-900.webp 900w, ../../assets/cases/ydx-tagmodal-after-1440.webp 1440w" sizes="(max-width: 840px) 100vw, 800px">
-            <img src="../../assets/cases/ydx-tagmodal-after-900.jpg"
-                 srcset="../../assets/cases/ydx-tagmodal-after-900.jpg 900w, ../../assets/cases/ydx-tagmodal-after-1440.jpg 1440w"
-                 sizes="(max-width: 840px) 100vw, 800px"
-                 alt="A tag detail modal for Django showing question and follower counts, a description, its category path, who created it and the tag experts."
-                 width="1440" height="823" loading="lazy" decoding="async">
-          </picture>
-          <figcaption class="case-caption" lang="ru">Карточка тега: описание, путь по&nbsp;категориям, автор и&nbsp;эксперты&nbsp;— понятно, о&nbsp;чём тег и&nbsp;к&nbsp;кому идти с&nbsp;вопросом.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="case-section" id="card">
-      <h3 class="case-sh">Question card</h3>
-      <ul class="case-list" lang="ru">
-        <li>Вопрос, метаданные и&nbsp;счётчики получили ясную иерархию&nbsp;— карточку проще просмотреть по&nbsp;диагонали.</li>
-        <li>Репутация, роли и&nbsp;теги с&nbsp;подсказками дают контекст ещё до&nbsp;перехода в&nbsp;обсуждение.</li>
-        <li>При&nbsp;наведении тег раскрывает краткую справку по&nbsp;теме, поэтому интересующий контент легче оценить сразу.</li>
-        <li>Лайки, комментарии и&nbsp;просмотры вынесены на&nbsp;видное место: заметно, какие обсуждения уже заинтересовали коллег.</li>
-        <li>Больше воздуха и&nbsp;аккуратная типографика упростили чтение.</li>
-        <li>Карточка собрана из&nbsp;модульных компонентов Gravity UI, поэтому её&nbsp;легко развивать вместе с&nbsp;остальным сервисом.</li>
-        <li>Метка «изменено» показывает, насколько свежий материал перед пользователем.</li>
-      </ul>
-    </section>
-
-    <section class="case-section" id="thread">
-      <h3 class="case-sh">Question page</h3>
-      <p class="case-prose" lang="ru">Принятый ответ поднят к&nbsp;вопросу и&nbsp;обведён рамкой: читателю не&nbsp;нужно проходить весь тред, чтобы найти решение. Остальные ответы идут ниже, во&nbsp;вложенных ветках, чтобы обсуждение не&nbsp;терялось, но&nbsp;и&nbsp;не&nbsp;спорило с&nbsp;ответом за&nbsp;внимание.</p>
-      <p class="case-prose" lang="ru">Реакции сильнее простого плюса: несколько эмодзи дают увидеть, чем ответ оказался полезен. Автор, репутация и&nbsp;роль стоят у&nbsp;каждого сообщения&nbsp;— это и&nbsp;есть та&nbsp;самая метка «надёжного источника» из&nbsp;гипотез, только не&nbsp;отдельным элементом, а&nbsp;частью каждой реплики. Справа&nbsp;— блок Related: похожие вопросы, темы и&nbsp;статьи вики, чтобы страница отвечала и&nbsp;тем, кто пришёл не&nbsp;совсем с&nbsp;тем же&nbsp;вопросом.</p>
-      <p class="case-prose" lang="ru">Отдельная строка связывает вопрос с&nbsp;задачей в&nbsp;трекере и&nbsp;показывает её&nbsp;статус. Так техническое обсуждение остаётся привязанным к&nbsp;работе, из&nbsp;которой оно выросло.</p>
+    <section class="case-section process" id="process">
+      <h3 class="case-sh">The working board</h3>
       <figure class="case-shot">
         <picture>
-          <source type="image/webp" srcset="../../assets/cases/ydx-thread-after-900.webp 568w, ../../assets/cases/ydx-thread-after-1800.webp 1137w" sizes="(max-width: 840px) 100vw, 800px">
-          <img src="../../assets/cases/ydx-thread-after-900.jpg"
-               srcset="../../assets/cases/ydx-thread-after-900.jpg 568w, ../../assets/cases/ydx-thread-after-1800.jpg 1137w"
-               sizes="(max-width: 840px) 100vw, 800px"
-               alt="The redesigned question page: the question with tags and a linked tracker issue, an accepted answer outlined in green, threaded replies with emoji reactions and author reputation, a rich-text reply editor, and a Related panel listing similar questions, preferred topics and wiki guides."
-               width="1137" height="1800" loading="lazy" decoding="async">
-        </picture>
-        <figcaption class="case-caption" lang="ru">Принятый ответ поднят к&nbsp;вопросу, обсуждение&nbsp;— ниже. Решение не&nbsp;приходится искать в&nbsp;треде.</figcaption>
-      </figure>
-    </section>
-
-    <section class="case-section" id="creation">
-      <h3 class="case-sh">Creating a question</h3>
-      <ul class="case-list" lang="ru">
-        <li>Поля выстроены по&nbsp;важности, поэтому форма ведёт пользователя от&nbsp;заголовка к&nbsp;публикации.</li>
-        <li>Теги и&nbsp;упоминания разделены и&nbsp;подписаны: сразу понятно, что&nbsp;и&nbsp;где добавлять.</li>
-        <li>Единые отступы, типографика и&nbsp;выравнивание сделали форму спокойнее и&nbsp;проще для&nbsp;чтения.</li>
-        <li>Лимит тегов 0/5 и&nbsp;понятные кнопки подсказывают следующий шаг по&nbsp;ходу заполнения.</li>
-        <li>Аккуратный интерфейс без&nbsp;визуального шума помогает сосредоточиться на&nbsp;самом вопросе.</li>
-      </ul>
-    </section>
-
-    <section class="case-section" id="process">
-      <h3 class="case-sh">Process</h3>
-      <figure class="case-shot">
-        <picture>
-          <source type="image/webp" srcset="../../assets/cases/ydx-tags-board-900.webp 451w, ../../assets/cases/ydx-tags-board-1440.webp 722w" sizes="(max-width: 840px) 100vw, 800px">
+          <source type="image/webp" srcset="../../assets/cases/ydx-tags-board-900.webp 451w, ../../assets/cases/ydx-tags-board-1440.webp 722w" sizes="(max-width: 1168px) 100vw, 1120px">
           <img src="../../assets/cases/ydx-tags-board-900.jpg"
                srcset="../../assets/cases/ydx-tags-board-900.jpg 451w, ../../assets/cases/ydx-tags-board-1440.jpg 722w"
-               sizes="(max-width: 840px) 100vw, 800px"
+               sizes="(max-width: 1168px) 100vw, 1120px"
                alt="The working board for the tag system redesign: problem statement, constraints, goals, competitor analysis, page states, and flows for creating, editing, merging and deleting a tag."
                width="722" height="1440" loading="lazy" decoding="async">
         </picture>
@@ -265,9 +379,9 @@
     <p class="case-note mono">Selected screens from the desktop redesign. The mobile version was built from scratch and is not shown here.</p>
 
     <nav class="case-next" aria-label="More work">
-      <a class="case-next-item" href="../animating-ux/">
+      <a class="case-next-item" href="../awardme/">
         <span class="case-next-label mono">Next case</span>
-        <span class="case-next-title">Animating UX at Cloud.ru</span>
+        <span class="case-next-title">AwardMe</span>
       </a>
       <a class="case-next-item" href="../../projects/">
         <span class="case-next-label mono">Back to</span>
@@ -297,5 +411,6 @@
 </div>
 
 <script src="../../assets/app.js"></script>
+<script src="../../assets/ask.js"></script>
 </body>
 </html>

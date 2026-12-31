@@ -71,8 +71,25 @@
         <span class="case-num" aria-hidden="true">(03)</span>
         <h2 class="case-h">Workflow Studio</h2>
       </div>
-      <p class="case-prose">A concept for agent-assisted pipeline building inside Cloud.ru's Evolution platform. You describe the engineering task in plain language, and an agent proposes the steps and hands back an ordinary workflow you can edit like any other.</p>
+      <p class="case-prose">I explored how engineers could describe a task in plain language, inspect the pipeline an agent proposes and edit each step in Cloud.ru Evolution.</p>
     </div>
+
+    <figure class="opener detail-workflow-studio">
+      <div class="spread">
+        <div class="still"><video muted playsinline preload="none" width="720" height="960" poster="../../assets/editorial/workflow.webp" src="../../assets/editorial/workflow.mp4" aria-label="A pulse of light travels through a metal model and splits into three branches."></video></div>
+        <div class="case-shot">
+          <picture>
+          <source type="image/webp" srcset="../../assets/cases/workflow-result-api-900.webp 900w, ../../assets/cases/workflow-result-api-1800.webp 1800w" sizes="(max-width: 700px) 174vw, (max-width: 1328px) 105vw, 1337px">
+          <img src="../../assets/cases/workflow-result-api-900.jpg"
+               srcset="../../assets/cases/workflow-result-api-900.jpg 900w, ../../assets/cases/workflow-result-api-1800.jpg 1800w"
+               sizes="(max-width: 700px) 174vw, (max-width: 1328px) 105vw, 1337px"
+               alt="A generated workflow that branches: a trigger leads to an API Gateway node, which fans out to three parallel container service nodes."
+               width="1800" height="1000" fetchpriority="high" decoding="async">
+        </picture>
+        </div>
+      </div>
+      <figcaption class="case-caption">An API gateway connects to three services in parallel. <button class="replay" type="button" hidden>Replay</button></figcaption>
+    </figure>
 
     <dl class="case-meta mono">
       <div><dt>Role</dt><dd>Product Designer</dd></div>
@@ -82,12 +99,41 @@
     </dl>
 
     <nav class="case-toc mono" aria-label="Case sections">
+      <a href="#result" class="link-hover">Result</a>
       <a href="#entry" class="link-hover">Entry</a>
       <a href="#agent" class="link-hover">Agent</a>
-      <a href="#result" class="link-hover">Generated workflow</a>
-      <a href="#catalog" class="link-hover">Step catalogue</a>
+      <a href="#catalog" class="link-hover">Steps</a>
       <a href="#scenarios" class="link-hover">Scenarios</a>
     </nav>
+
+    <section class="case-section" id="result">
+      <h3 class="case-sh">Checking the generated graph</h3>
+      <p class="case-prose">The graph makes the order of dependencies visible. The network comes before the cluster, then the database. Engineers can inspect and edit individual steps.</p>
+      <div class="case-shots">
+        <figure class="case-shot">
+        <picture>
+          <source type="image/webp" srcset="../../assets/cases/workflow-result-dev-900.webp 900w, ../../assets/cases/workflow-result-dev-1800.webp 1800w" sizes="(max-width: 1168px) 100vw, 1120px">
+          <img src="../../assets/cases/workflow-result-dev-900.jpg"
+               srcset="../../assets/cases/workflow-result-dev-900.jpg 900w, ../../assets/cases/workflow-result-dev-1800.jpg 1800w"
+               sizes="(max-width: 1168px) 100vw, 1120px"
+               alt="The generated workflow for a dev environment: a trigger node followed by SNAT, Subnet, a Kubernetes cluster, a Kubernetes node pool and PostgreSQL, connected left to right on the canvas."
+               width="1800" height="1000" loading="lazy" decoding="async">
+        </picture>
+        <figcaption class="case-caption">The prompt resolved. “Create a Dev environment on Kubernetes and PostgreSQL” becomes six typed steps in dependency order: networking, then cluster, then database. Each one lands as a node the engineer can edit.</figcaption>
+        </figure>
+        <figure class="case-shot">
+        <picture>
+          <source type="image/webp" srcset="../../assets/cases/workflow-result-api-900.webp 900w, ../../assets/cases/workflow-result-api-1800.webp 1800w" sizes="(max-width: 1168px) 100vw, 1120px">
+          <img src="../../assets/cases/workflow-result-api-900.jpg"
+               srcset="../../assets/cases/workflow-result-api-900.jpg 900w, ../../assets/cases/workflow-result-api-1800.jpg 1800w"
+               sizes="(max-width: 1168px) 100vw, 1120px"
+               alt="A generated workflow that branches: a trigger leads to an API Gateway node, which fans out to three parallel container service nodes."
+               width="1800" height="1000" loading="lazy" decoding="async">
+        </picture>
+        <figcaption class="case-caption">A branching result: an API gateway feeding three container services in parallel.</figcaption>
+        </figure>
+      </div>
+    </section>
 
     <section class="case-section" id="entry">
       <h3 class="case-sh">Entry point</h3>
@@ -96,10 +142,10 @@
       <div class="case-shots">
         <figure class="case-shot">
         <picture>
-          <source type="image/webp" srcset="../../assets/cases/workflow-home-900.webp 900w, ../../assets/cases/workflow-home-1440.webp 1440w" sizes="(max-width: 840px) 100vw, 800px">
+          <source type="image/webp" srcset="../../assets/cases/workflow-home-900.webp 900w, ../../assets/cases/workflow-home-1440.webp 1440w" sizes="(max-width: 1168px) 100vw, 1120px">
           <img src="../../assets/cases/workflow-home-900.jpg"
                srcset="../../assets/cases/workflow-home-900.jpg 900w, ../../assets/cases/workflow-home-1440.jpg 1440w"
-               sizes="(max-width: 840px) 100vw, 800px"
+               sizes="(max-width: 1168px) 100vw, 1120px"
                alt="Workflow Studio home screen with a prompt field reading 'describe your task and our AI agent will solve it', domain chips for inference, CI/CD, cloud events and containers, and template cards."
                width="1440" height="800" loading="lazy" decoding="async">
         </picture>
@@ -107,17 +153,17 @@
         </figure>
       </div>
     </section>
+
     <section class="case-section" id="agent">
       <h3 class="case-sh">Agent canvas</h3>
-      <p class="case-prose">While the agent works, the original request stays pinned in the left panel. Generated output can only be judged against what was asked, and someone who has lost sight of their own prompt cannot tell a good result from a plausible one.</p>
-      <p class="case-prose">The YAML and Visual toggle sits in the same bar as zoom and fit, so the code reads as a peer of the diagram and an engineer can check what the agent produced.</p>
+      <p class="case-prose">I kept the request beside the canvas so engineers could compare the proposal with their brief. The YAML and Visual views let them inspect the same workflow as code or as a diagram.</p>
       <div class="case-shots">
         <figure class="case-shot">
         <picture>
-          <source type="image/webp" srcset="../../assets/cases/workflow-agent-900.webp 900w, ../../assets/cases/workflow-agent-1440.webp 1440w" sizes="(max-width: 840px) 100vw, 800px">
+          <source type="image/webp" srcset="../../assets/cases/workflow-agent-900.webp 900w, ../../assets/cases/workflow-agent-1440.webp 1440w" sizes="(max-width: 1168px) 100vw, 1120px">
           <img src="../../assets/cases/workflow-agent-900.jpg"
                srcset="../../assets/cases/workflow-agent-900.jpg 900w, ../../assets/cases/workflow-agent-1440.jpg 1440w"
-               sizes="(max-width: 840px) 100vw, 800px"
+               sizes="(max-width: 1168px) 100vw, 1120px"
                alt="Workflow Studio canvas while the AI agent works: the user's request sits in a left panel, the agent reports it is thinking through the steps, and the canvas awaits the generated workflow."
                width="1440" height="800" loading="lazy" decoding="async">
         </picture>
@@ -125,35 +171,7 @@
         </figure>
       </div>
     </section>
-    <section class="case-section" id="result">
-      <h3 class="case-sh">Generated workflow</h3>
-      <p class="case-prose">The output is a graph of typed nodes, each labelled with its service. A graph can be rearranged, partially rerun and diffed; a generated block of config cannot.</p>
-      <p class="case-prose">Position shows dependency order. Networking resolves before the cluster, the cluster before the database, and the second example shows the agent is not limited to a chain: an API gateway fans out to three parallel services, so the proposal has real topology.</p>
-      <div class="case-shots">
-        <figure class="case-shot">
-        <picture>
-          <source type="image/webp" srcset="../../assets/cases/workflow-result-dev-900.webp 900w, ../../assets/cases/workflow-result-dev-1800.webp 1800w" sizes="(max-width: 840px) 100vw, 800px">
-          <img src="../../assets/cases/workflow-result-dev-900.jpg"
-               srcset="../../assets/cases/workflow-result-dev-900.jpg 900w, ../../assets/cases/workflow-result-dev-1800.jpg 1800w"
-               sizes="(max-width: 840px) 100vw, 800px"
-               alt="The generated workflow for a dev environment: a trigger node followed by SNAT, Subnet, a Kubernetes cluster, a Kubernetes node pool and PostgreSQL, connected left to right on the canvas."
-               width="1800" height="1000" loading="lazy" decoding="async">
-        </picture>
-        <figcaption class="case-caption">The prompt resolved. “Create a Dev environment on Kubernetes and PostgreSQL” becomes six typed steps in dependency order: networking, then cluster, then database. Each one lands as a node the engineer can edit.</figcaption>
-        </figure>
-        <figure class="case-shot">
-        <picture>
-          <source type="image/webp" srcset="../../assets/cases/workflow-result-api-900.webp 900w, ../../assets/cases/workflow-result-api-1800.webp 1800w" sizes="(max-width: 840px) 100vw, 800px">
-          <img src="../../assets/cases/workflow-result-api-900.jpg"
-               srcset="../../assets/cases/workflow-result-api-900.jpg 900w, ../../assets/cases/workflow-result-api-1800.jpg 1800w"
-               sizes="(max-width: 840px) 100vw, 800px"
-               alt="A generated workflow that branches: a trigger leads to an API Gateway node, which fans out to three parallel container service nodes."
-               width="1800" height="1000" loading="lazy" decoding="async">
-        </picture>
-        <figcaption class="case-caption">A branching result: an API gateway feeding three container services in parallel.</figcaption>
-        </figure>
-      </div>
-    </section>
+
     <section class="case-section" id="catalog">
       <h3 class="case-sh">Step catalogue</h3>
       <p class="case-prose">The agent is one way in; the catalogue is the other. The catalogue groups steps by domain: utilities, AI Factory, containers, applications, infrastructure, networking, disks, databases, data platform. Every group has a plain-language line under it, because a name like AI Factory tells an engineer nothing about whether their model serving belongs there.</p>
@@ -161,10 +179,10 @@
       <div class="case-shots">
         <figure class="case-shot">
           <picture>
-            <source type="image/webp" srcset="../../assets/cases/workflow-catalog-900.webp 900w, ../../assets/cases/workflow-catalog-1800.webp 1800w" sizes="(max-width: 840px) 100vw, 800px">
+            <source type="image/webp" srcset="../../assets/cases/workflow-catalog-900.webp 900w, ../../assets/cases/workflow-catalog-1800.webp 1800w" sizes="(max-width: 1168px) 100vw, 1120px">
             <img src="../../assets/cases/workflow-catalog-900.jpg"
                  srcset="../../assets/cases/workflow-catalog-900.jpg 900w, ../../assets/cases/workflow-catalog-1800.jpg 1800w"
-                 sizes="(max-width: 840px) 100vw, 800px"
+                 sizes="(max-width: 1168px) 100vw, 1120px"
                  alt="Workflow Studio step catalogue opening as a right-hand drawer, listing domains such as utilities, AI Factory, containers, applications, infrastructure, networking, disks, databases and data platform, each with a one-line description."
                  width="1800" height="1000" loading="lazy" decoding="async">
           </picture>
@@ -180,10 +198,10 @@
       <div class="case-shots">
         <figure class="case-shot">
         <picture>
-          <source type="image/webp" srcset="../../assets/cases/workflow-scenarios-900.webp 900w, ../../assets/cases/workflow-scenarios-1440.webp 1440w" sizes="(max-width: 840px) 100vw, 800px">
+          <source type="image/webp" srcset="../../assets/cases/workflow-scenarios-900.webp 900w, ../../assets/cases/workflow-scenarios-1440.webp 1440w" sizes="(max-width: 1168px) 100vw, 1120px">
           <img src="../../assets/cases/workflow-scenarios-900.jpg"
                srcset="../../assets/cases/workflow-scenarios-900.jpg 900w, ../../assets/cases/workflow-scenarios-1440.jpg 1440w"
-               sizes="(max-width: 840px) 100vw, 800px"
+               sizes="(max-width: 1168px) 100vw, 1120px"
                alt="Workflow Studio saved scenarios list, a table of workflows with author, updated date and created date columns."
                width="1440" height="808" loading="lazy" decoding="async">
         </picture>

@@ -68,76 +68,90 @@
     <div class="case-lede">
       <div class="case-category mono">Recognition platform / Product</div>
       <div class="case-label">
-        <span class="case-num" aria-hidden="true">(02)</span>
+        <span class="case-num" aria-hidden="true">(01)</span>
         <h2 class="case-h">AwardMe</h2>
       </div>
-      <p class="case-prose">A corporate recognition platform built at Cloud.ru. Organisations define skill badges, issue them to employees, and publish public badge pages, so a credential earned inside the company still means something to someone outside it. AwardMe issues every badge to the Open Badges standard. Each one has embedded metadata naming its issuer, its criteria, the evidence and the date, so anyone outside the company can check it.</p>
+      <p class="case-prose">I designed how companies issue skill badges and how people share them. Anyone can check who issued a badge, when, and what it took to earn it.</p>
     </div>
+
+    <figure class="opener detail-awardme">
+      <div class="spread">
+        <div class="still"><video muted playsinline preload="none" width="720" height="960" poster="../../assets/editorial/awardme.webp" src="../../assets/editorial/awardme.mp4" aria-label="A pixel heart in enamel on a jacket lapel."></video></div>
+        <div class="case-shot">
+          <picture>
+          <source type="image/webp" srcset="../../assets/cases/awardme-badge-900.webp 900w, ../../assets/cases/awardme-badge-1440.webp 1440w" sizes="(max-width: 700px) 135vw, (max-width: 1328px) 81vw, 1037px">
+          <img src="../../assets/cases/awardme-badge-900.jpg"
+               srcset="../../assets/cases/awardme-badge-900.jpg 900w, ../../assets/cases/awardme-badge-1440.jpg 1440w"
+               sizes="(max-width: 700px) 135vw, (max-width: 1328px) 81vw, 1037px"
+               alt="AwardMe public badge page showing the badge artwork, its issuing organisation, description, related skills and the conditions for earning it."
+               width="1440" height="1044" fetchpriority="high" decoding="async">
+        </picture>
+        </div>
+      </div>
+      <figcaption class="case-caption">A public badge page shows the issuer, skills and criteria. <button class="replay" type="button" hidden>Replay</button></figcaption>
+    </figure>
 
     <dl class="case-meta mono">
       <div><dt>Role</dt><dd>Product Designer</dd></div>
       <div><dt>Company</dt><dd>Cloud.ru</dd></div>
-      <div><dt>Scope</dt><dd>36 pages · 489 frames</dd></div>
+      <div><dt>Scope</dt><dd>Issuing and verification</dd></div>
       <div><dt>Year</dt><dd>2025</dd></div>
     </dl>
 
     <nav class="case-toc mono" aria-label="Case sections">
-      <a href="#dashboard" class="link-hover">Dashboard</a>
-      <a href="#badge" class="link-hover">Badge page</a>
       <a href="#creation" class="link-hover">Creation</a>
+      <a href="#badge" class="link-hover">Badge</a>
+      <a href="#dashboard" class="link-hover">Dashboard</a>
       <a href="#organisation" class="link-hover">Organisation</a>
       <a href="#admin" class="link-hover">Admin</a>
       <a href="#profile" class="link-hover">Profile</a>
     </nav>
 
-    <section class="case-section" id="dashboard">
-      <h3 class="case-sh">Welcome dashboard</h3>
-      <p class="case-prose">The dashboard has one job on first open: make the newest badge feel like an event, then get out of the way. The most recent award takes the largest tile with its share action attached, because the moment someone earns a credential is the moment they are most likely to publish it. Everything else is a small labelled door (profile, organisation, interests, settings), sized so none of them competes with the award.</p>
-      <p class="case-prose">Recommendations run on declared interests, so an empty interests tile is an invitation to fill it in. Below it, skills in high demand and the organisation's other badges give a next step to someone who has just arrived and earned nothing yet.</p>
+    <section class="case-section" id="creation">
+      <h3 class="case-sh">Choosing the audience first</h3>
+      <p class="case-prose">Authors choose visibility before writing the title and description. A badge for colleagues can use familiar terms. A public one has to make sense to a stranger. A preview lets authors check their wording before they publish.</p>
       <figure class="case-shot">
         <picture>
-          <source type="image/webp" srcset="../../assets/cases/awardme-dash-900.webp 713w, ../../assets/cases/awardme-dash-1800.webp 1427w" sizes="(max-width: 840px) 100vw, 800px">
-          <img src="../../assets/cases/awardme-dash-900.jpg"
-               srcset="../../assets/cases/awardme-dash-900.jpg 713w, ../../assets/cases/awardme-dash-1800.jpg 1427w"
-               sizes="(max-width: 840px) 100vw, 800px"
-               alt="AwardMe welcome dashboard: a greeting, the most recently earned badge in a large tile with share and edit actions, quick-entry tiles for profile, organisation, interests and settings, and carousels of recommended skills and badges."
-               width="1427" height="1800" loading="lazy" decoding="async">
+          <source type="image/webp" srcset="../../assets/cases/awardme-create-900.webp 900w, ../../assets/cases/awardme-create-1440.webp 1440w" sizes="(max-width: 1168px) 100vw, 1120px">
+          <img src="../../assets/cases/awardme-create-900.jpg"
+               srcset="../../assets/cases/awardme-create-900.jpg 900w, ../../assets/cases/awardme-create-1440.jpg 1440w"
+               sizes="(max-width: 1168px) 100vw, 1120px"
+               alt="AwardMe badge creation form, step one of three, with visibility options described in full sentences, name and description fields with character counters, and an image upload."
+               width="1440" height="1050" loading="lazy" decoding="async">
         </picture>
-        <figcaption class="case-caption">The newest award is the only element allowed to be large.</figcaption>
+        <figcaption class="case-caption">Both options explain who will see the badge.</figcaption>
       </figure>
     </section>
 
     <section class="case-section" id="badge">
-      <h3 class="case-sh">Badge page</h3>
-      <p class="case-prose">The public badge page is what leaves the product. It has to make sense to someone who has never opened AwardMe and never will: a hiring manager following a link from a CV. So the page leads with the artefact and its issuing organisation, then answers the two questions an outsider has: what does this represent, and what did it take to earn it?</p>
-      <p class="case-prose">Criteria sit as discrete steps with their own icons, so someone can check them off. The metadata strip (employees only, free, no expiry, medium difficulty) sits under the description, where it qualifies the claim before anyone scrolls.</p>
+      <h3 class="case-sh">What a badge proves</h3>
+      <p class="case-prose">AwardMe uses Open Badges. Each credential carries its issuer, criteria, evidence and issue date. A hiring manager following a link from a CV can check the credential without knowing the company’s internal awards system.</p>
       <figure class="case-shot">
         <picture>
-          <source type="image/webp" srcset="../../assets/cases/awardme-badge-900.webp 900w, ../../assets/cases/awardme-badge-1440.webp 1440w" sizes="(max-width: 840px) 100vw, 800px">
+          <source type="image/webp" srcset="../../assets/cases/awardme-badge-900.webp 900w, ../../assets/cases/awardme-badge-1440.webp 1440w" sizes="(max-width: 1168px) 100vw, 1120px">
           <img src="../../assets/cases/awardme-badge-900.jpg"
                srcset="../../assets/cases/awardme-badge-900.jpg 900w, ../../assets/cases/awardme-badge-1440.jpg 1440w"
-               sizes="(max-width: 840px) 100vw, 800px"
+               sizes="(max-width: 1168px) 100vw, 1120px"
                alt="AwardMe public badge page showing the badge artwork, its issuing organisation, description, related skills and the conditions for earning it."
                width="1440" height="1044" loading="lazy" decoding="async">
         </picture>
-        <figcaption class="case-caption">Everything a visitor from outside needs is above the fold.</figcaption>
+        <figcaption class="case-caption">The requirements show what someone had to do to earn the badge.</figcaption>
       </figure>
     </section>
 
-    <section class="case-section" id="creation">
-      <h3 class="case-sh">Badge creation</h3>
-      <p class="case-prose">Creation is three steps, and visibility is the first field, before the name and before the artwork. The order matters because whether a badge is internal or public changes who its description is written for, and asking it last would mean rewriting everything above it. The two options are stated as full sentences, because a toggle label does not carry the consequence.</p>
-      <p class="case-prose">Character counters show from the first keystroke, and preview opens before the final step, so an author can check the artefact without committing to it.</p>
+    <section class="case-section" id="dashboard">
+      <h3 class="case-sh">Sharing a new badge</h3>
+      <p class="case-prose">The latest badge takes the largest tile on the dashboard. I placed the share action on the tile, so the recipient can send it straight away. Interests and recommendations give new members a way to explore before they earn their first badge.</p>
       <figure class="case-shot">
         <picture>
-          <source type="image/webp" srcset="../../assets/cases/awardme-create-900.webp 900w, ../../assets/cases/awardme-create-1440.webp 1440w" sizes="(max-width: 840px) 100vw, 800px">
-          <img src="../../assets/cases/awardme-create-900.jpg"
-               srcset="../../assets/cases/awardme-create-900.jpg 900w, ../../assets/cases/awardme-create-1440.jpg 1440w"
-               sizes="(max-width: 840px) 100vw, 800px"
-               alt="AwardMe badge creation form, step one of three, with visibility options described in full sentences, name and description fields with character counters, and an image upload."
-               width="1440" height="1050" loading="lazy" decoding="async">
+          <source type="image/webp" srcset="../../assets/cases/awardme-dash-900.webp 713w, ../../assets/cases/awardme-dash-1800.webp 1427w" sizes="(max-width: 1168px) 100vw, 1120px">
+          <img src="../../assets/cases/awardme-dash-900.jpg"
+               srcset="../../assets/cases/awardme-dash-900.jpg 713w, ../../assets/cases/awardme-dash-1800.jpg 1427w"
+               sizes="(max-width: 1168px) 100vw, 1120px"
+               alt="AwardMe welcome dashboard: a greeting, the most recently earned badge in a large tile with share and edit actions, quick-entry tiles for profile, organisation, interests and settings, and carousels of recommended skills and badges."
+               width="1427" height="1800" loading="lazy" decoding="async">
         </picture>
-        <figcaption class="case-caption">Visibility is asked first, because it governs how everything after it gets written.</figcaption>
+        <figcaption class="case-caption">Profile and organisation shortcuts stay next to the award.</figcaption>
       </figure>
     </section>
 
@@ -147,10 +161,10 @@
       <p class="case-prose">The organisation's own description sits above the tabs. For a visitor who arrived from a badge link, the company is the context that makes the credential legible.</p>
       <figure class="case-shot">
         <picture>
-          <source type="image/webp" srcset="../../assets/cases/awardme-company-900.webp 900w, ../../assets/cases/awardme-company-1440.webp 1440w" sizes="(max-width: 840px) 100vw, 800px">
+          <source type="image/webp" srcset="../../assets/cases/awardme-company-900.webp 900w, ../../assets/cases/awardme-company-1440.webp 1440w" sizes="(max-width: 1168px) 100vw, 1120px">
           <img src="../../assets/cases/awardme-company-900.jpg"
                srcset="../../assets/cases/awardme-company-900.jpg 900w, ../../assets/cases/awardme-company-1440.jpg 1440w"
-               sizes="(max-width: 840px) 100vw, 800px"
+               sizes="(max-width: 1168px) 100vw, 1120px"
                alt="AwardMe organisation page for Cloud.ru with tabs for badges and collections, search, sorting and a paginated grid of badges."
                width="1440" height="1102" loading="lazy" decoding="async">
         </picture>
@@ -160,44 +174,42 @@
 
     <section class="case-section" id="admin">
       <h3 class="case-sh">Administration</h3>
-      <p class="case-prose">The admin view is the same object seen by the person accountable for it. A left rail names what an administrator manages: organisation, badges, collections, participants, integrations. The sections mirror what an administrator is allowed to manage.</p>
-      <p class="case-prose">The pinned block carries an explicit budget, six of ten. Without a cap the featured list turns into an archive within a quarter. Under it, the activity feed records who did what and when, because administration in a shared workspace has to stay attributable, and every entry names its author.</p>
+      <p class="case-prose">The administration area groups badges, collections, members and integrations by responsibility. The activity feed records who changed what and when.</p>
       <figure class="case-shot">
         <picture>
-          <source type="image/webp" srcset="../../assets/cases/awardme-admin-900.webp 865w, ../../assets/cases/awardme-admin-1800.webp 1730w" sizes="(max-width: 840px) 100vw, 800px">
+          <source type="image/webp" srcset="../../assets/cases/awardme-admin-900.webp 865w, ../../assets/cases/awardme-admin-1800.webp 1730w" sizes="(max-width: 1168px) 100vw, 1120px">
           <img src="../../assets/cases/awardme-admin-900.jpg"
                srcset="../../assets/cases/awardme-admin-900.jpg 865w, ../../assets/cases/awardme-admin-1800.jpg 1730w"
-               sizes="(max-width: 840px) 100vw, 800px"
-               alt="AwardMe administration view with a left rail for organisation, badges, collections, participants and integrations, a pinned block showing six of ten slots used, and an attributed activity feed."
+               sizes="(max-width: 1168px) 100vw, 1120px"
+               alt="AwardMe administration view with a left rail for organisation, badges, collections, participants and integrations, pinned badges and collections, and an attributed activity feed."
                width="1730" height="1800" loading="lazy" decoding="async">
         </picture>
-        <figcaption class="case-caption">A pin limit of 6/10, and a feed that names who changed what.</figcaption>
+        <figcaption class="case-caption">Pinned badges and collections appear above the activity feed.</figcaption>
       </figure>
     </section>
 
     <section class="case-section" id="profile">
       <h3 class="case-sh">User profile</h3>
-      <p class="case-prose">A profile here is a portfolio of credentials, so the badge grid leads and the biography sits under it as a caption. Each badge shows its issuer and date, because provenance is what makes it checkable.</p>
-      <p class="case-prose">Privacy is set per badge, not per profile. The lock and hidden-eye markers let someone choose what to show, which is the difference between a profile people maintain and one they abandon after their first internal award. Outbound links to Telegram, a personal site, HeadHunter and LinkedIn treat the profile as something that points outward.</p>
+      <p class="case-prose">The profile opens with a short bio. Each badge below it shows the issuer and date. The owner chooses which badges to display.</p>
       <figure class="case-shot">
         <picture>
-          <source type="image/webp" srcset="../../assets/cases/awardme-profile-900.webp 900w, ../../assets/cases/awardme-profile-1800.webp 1800w" sizes="(max-width: 840px) 100vw, 800px">
+          <source type="image/webp" srcset="../../assets/cases/awardme-profile-900.webp 900w, ../../assets/cases/awardme-profile-1800.webp 1800w" sizes="(max-width: 1168px) 100vw, 1120px">
           <img src="../../assets/cases/awardme-profile-900.jpg"
                srcset="../../assets/cases/awardme-profile-900.jpg 900w, ../../assets/cases/awardme-profile-1800.jpg 1800w"
-               sizes="(max-width: 840px) 100vw, 800px"
+               sizes="(max-width: 1168px) 100vw, 1120px"
                alt="AwardMe user profile: avatar, name, role, biography, join date and location, outbound social links, and a grid of earned badges with issuer, date, a new marker and per-badge privacy icons."
                width="1800" height="1620" loading="lazy" decoding="async">
         </picture>
-        <figcaption class="case-caption">Privacy is set per badge, so people choose what to show and keep the profile worth maintaining.</figcaption>
+        <figcaption class="case-caption">Visibility can be changed for each badge separately.</figcaption>
       </figure>
     </section>
 
     <p class="case-note mono">Selected screens. Company and member data shown is placeholder content from the design file.</p>
 
     <nav class="case-next" aria-label="More work">
-      <a class="case-next-item" href="../workflow-studio/">
+      <a class="case-next-item" href="../cloud-ru-site/">
         <span class="case-next-label mono">Next case</span>
-        <span class="case-next-title">Workflow Studio</span>
+        <span class="case-next-title">Cloud.ru website</span>
       </a>
       <a class="case-next-item" href="../../projects/">
         <span class="case-next-label mono">Back to</span>
