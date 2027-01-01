@@ -239,13 +239,15 @@
     };
 
     const open = (img, morphing) => {
-      // Take the largest candidate the srcset offers rather than the rendered
-      // src, which is the 900px version sized for the column.
-      const source = img.currentSrc.endsWith('.webp') && img.closest('picture')?.querySelector('source[type="image/webp"]');
+      // Zoom the selected composition. The mobile profile and desktop profile
+      // have different card layouts, each with its own density candidates.
+      const source = [...(img.closest('picture')?.querySelectorAll('source') || [])]
+        .find(node => node.srcset.split(',').some(candidate =>
+          new URL(candidate.trim().split(/\s+/)[0], document.baseURI).href === img.currentSrc));
       const set = (source || img).getAttribute('srcset') || '';
       const largest = set.split(',').map((s) => s.trim().split(/\s+/))
         .filter((p) => p.length === 2)
-        .sort((a, b) => parseInt(b[1]) - parseInt(a[1]))[0];
+        .sort((a, b) => parseFloat(b[1]) - parseFloat(a[1]))[0];
       // Seed from the picture the reader is already looking at. That file is
       // decoded and in cache, so the overlay opens on the screenshot instead of
       // on an empty box — measured, the large capture took 898ms to arrive on a
@@ -253,7 +255,7 @@
       // file is fetched behind it and swapped in when it is ready, so the
       // picture sharpens rather than appearing.
       const seed = img.currentSrc || img.src;
-      const full = largest ? largest[0] : seed;
+      const full = largest ? new URL(largest[0], document.baseURI).href : seed;
       bigImg.src = seed;
       bigImg.alt = img.alt || '';
       if (full !== seed) {

@@ -105,6 +105,143 @@
     return stop;
   }
 
+  // Coordinates in the original Figma exports, independent of display density.
+  // detail = [left, top, width, height], band = vertical extent of the moving row.
+  const studies = {
+    creation: {
+      ratio: .63, overview: .82,
+      frames: [
+        { detail: [244, 297, 442, 280], band: [511, 576] },
+        { detail: [342, 277, 532, 250], band: [289, 413] }
+      ]
+    },
+    badge: {
+      ratio: .72,
+      frames: [
+        { detail: [532, 391, 690, 460], band: [711, 842] },
+        { detail: [490, 114, 744, 552], band: [391, 491] }
+      ]
+    },
+    organisation: {
+      ratio: .36,
+      frames: [
+        { detail: [0, 340, 1021, 379], band: [352, 427] },
+        { detail: [178, 272, 1084, 394], band: [284, 386] }
+      ]
+    }
+  };
+
+  document.querySelectorAll('.award [data-compare].is-ready').forEach(section => {
+    const study = studies[section.id];
+    const scale = section.querySelector('.study-scale');
+    const strip = section.querySelector('.versions');
+    const images = [...strip.querySelectorAll('img')];
+    const buttons = [...section.querySelectorAll('.switch button')];
+    const selected = () => buttons.findIndex(button => button.getAttribute('aria-pressed') === 'true');
+    let current = selected();
+    let detail = true;
+    let layer;
+
+    function clear() {
+      layer?.getAnimations({ subtree: true }).forEach(animation => animation.cancel());
+      layer?.remove();
+      layer = null;
+    }
+
+    function frame() {
+      clear();
+      const ratio = detail ? study.ratio : (study.overview ?? .765);
+      section.classList.toggle('detail', detail);
+      section.style.setProperty('--frame-height', ratio * 100 + '%');
+      scale.querySelector('span').textContent = detail ? scale.dataset.overview : scale.dataset.detail;
+      images.forEach((img, i) => {
+        const w = Number(img.getAttribute('width'));
+        const h = Number(img.getAttribute('height'));
+        const [x, y, width, height] = detail ? study.frames[i].detail : [0, 0, w, h];
+        // Keep the viewport centred on the component. Taller originals continue
+        // below the fold and can be opened in full with the normal zoom button.
+        const factor = w / width;
+        const offset = y + (detail ? (height - width * ratio) / 2 : 0);
+        const tx = -100 * x / width;
+        const ty = -100 * offset * factor / h;
+        img.style.setProperty('--camera', `translate(${tx}%, ${ty}%) scale(${factor})`);
+        img.style.setProperty('--mask', `inset(${100*y/h}% 0 ${100*(h-y-height)/h}% 0)`);
+      });
+    }
+
+    // Follow the control, tags or catalogue toolbar across the two layouts.
+    // The shared comparison script handles selection, focus and the base dissolve.
+    function moveRow(from, to) {
+      const row = i => {
+        const img = images[i];
+        const rect = img.getBoundingClientRect();
+        const picture = img.closest('picture');
+        const bounds = picture.getBoundingClientRect();
+        const top = rect.top - bounds.top;
+        const px = rect.width / Number(img.getAttribute('width'));
+        const [a, b] = study.frames[i].band;
+        return { img, picture, width: rect.width, x: rect.left - bounds.left, y: top + a*px, height: (b-a)*px, source: a*px };
+      };
+      const a = row(from);
+      const b = row(to);
+      const dy = a.y + a.height/2 - b.y - b.height/2;
+      layer = document.createElement('span');
+      layer.className = 'award-motion';
+      layer.setAttribute('aria-hidden', 'true');
+      b.picture.append(layer);
+      const cover = document.createElement('span');
+      Object.assign(cover.style, {
+        left: 0, right: 0, top: b.y + 'px', height: b.height + 'px',
+        background: section.id === 'organisation' ? '#edf0f4' : '#fcfcfc'
+      });
+      layer.append(cover);
+      const parts = [a, b].flatMap((r, i) => {
+        const part = document.createElement('span');
+        Object.assign(part.style, {
+          left: 0, right: 0, top: r.y + 'px', height: r.height + 'px',
+          backgroundImage: 'url("' + r.img.currentSrc + '")',
+          backgroundSize: r.width + 'px auto',
+          backgroundPosition: `${r.x}px -${r.source}px`
+        });
+        layer.append(part);
+        // Finish fading the old label before the new one appears, while the
+        // motion continues along the same path in both directions.
+        return [
+          part.animate([
+            { transform: 'translateY(' + (i ? dy : 0) + 'px)' },
+            { transform: 'translateY(' + (i ? 0 : -dy) + 'px)' }
+          ], { duration: 450, easing: spring, fill: 'both' }),
+          part.animate([{ opacity: 1-i }, { opacity: i }], {
+            duration: i ? 110 : 65, delay: i ? 65 : 0, fill: 'both'
+          })
+        ];
+      });
+      const overlay = layer;
+      Promise.allSettled(parts.map(part => part.finished)).then(() => {
+        if (layer === overlay) clear();
+      });
+    }
+
+    buttons.forEach(button => button.addEventListener('click', event => {
+      const from = current;
+      current = selected();
+      clear();
+      if (from === current || !images[from] || !images[current] || !event.detail || reduced.matches ||
+          !strip.animate || !strip.getAnimations || !images.every(img => img.complete && img.naturalWidth && !img.getAnimations().length)) return;
+      moveRow(from, current);
+    }));
+    scale.addEventListener('click', () => {
+      detail = !detail;
+      frame();
+    });
+    reduced.addEventListener('change', clear);
+    mobile.addEventListener('change', clear);
+    strip.addEventListener('click', clear, true);
+    frame();
+    section.classList.add('framed');
+    scale.hidden = false;
+  });
+
   document.querySelectorAll('.award-views').forEach(container => {
     const section = container.closest('section');
     const group = section.querySelector('.switch');
