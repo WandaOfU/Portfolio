@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Page not found — Vladislav Sapelin</title>
-<meta name="description" content="That address does not exist on this site. The work is on the projects index.">
+<meta name="description" content="Page not found. Browse all projects or return home.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="/Portfolio/favicon.png">
 <link rel="apple-touch-icon" href="/Portfolio/favicon.png">
@@ -31,19 +31,17 @@
   <main id="main" tabindex="-1" class="case brief missing">
     <div class="case-lede">
       <div class="case-label">
-        <h2 class="case-h" data-t="title">Nothing at this address</h2>
+        <h2 class="case-h" data-t="title">Page not found</h2>
       </div>
-      <div class="case-category mono" data-t="cat">404 / Page not found</div>
+      <div class="case-category mono" data-t="cat">404</div>
     </div>
-    <p class="case-prose" data-t="body">The link is wrong, or the page moved. All cases are on the projects index.</p>
+    <p class="case-prose" data-t="body">Browse all projects or return to the home page</p>
 
     <nav class="case-next" aria-label="Where to go" data-t-label="where">
       <a class="case-next-item" href="/Portfolio/projects/">
-        <span class="case-next-label mono" data-t="go-label">Go to</span>
         <span class="case-next-title" data-t="go-title">All projects</span>
       </a>
       <a class="case-next-item" href="/Portfolio/">
-        <span class="case-next-label mono" data-t="home-label">Back to</span>
         <span class="case-next-title" data-t="home-title">Home</span>
       </a>
     </nav>
@@ -58,7 +56,7 @@
         <dd><a class="link-hover" href="https://t.me/lost_endeavor" target="_blank" rel="noopener" aria-label="Telegram @lost_endeavor, opens in a new tab" data-t="tg-label">@lost_endeavor</a></dd>
       </div>
       <div>
-        <dt data-t="mail">Mail</dt>
+        <dt data-t="mail">Email</dt>
         <dd><a class="link-hover" href="mailto:vladsapelin@mail.ru">vladsapelin@mail.ru</a></dd>
       </div>
       <div>
@@ -79,14 +77,15 @@
   if (!/\/ru(\/|$)/.test(location.pathname)) return;
   const RU = {
     'nav-home': 'Главная', 'nav-projects': 'Проекты', 'nav-about': 'О себе',
-    cat: '404 / Страница не найдена',
-    title: 'По этому адресу ничего нет',
-    body: 'Ссылка неверная, или страница переехала. Все кейсы собраны в списке проектов.',
-    'go-label': 'Перейти', 'go-title': 'Все проекты',
-    'home-label': 'Вернуться', 'home-title': 'Главная',
+    cat: '404',
+    title: 'Страница не найдена',
+    body: 'Открой список проектов или вернись на главную',
+    'go-title': 'Все проекты',
+    'home-title': 'На главную',
     role: 'Продуктовый дизайнер', mail: 'Почта', hh: 'Резюме',
   };
   document.documentElement.lang = 'ru';
+  document.querySelector('meta[name="description"]').setAttribute('content', 'Страница не найдена. Открой список проектов или вернись на главную.');
   document.title = 'Страница не найдена — Vladislav Sapelin';
   document.querySelector('.sr-only').textContent = 'Страница не найдена — Vladislav Sapelin';
   document.querySelector('.skip-link').textContent = 'Перейти к содержимому';

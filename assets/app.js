@@ -34,10 +34,10 @@
   // already declares which language it is in; nothing else has to.
   const RU = document.documentElement.lang === 'ru';
   const T = RU
-    ? { dialog: 'Увеличенный экран', close: 'Закрыть',
-        enlarge: 'Увеличить экран', enlargeThis: (alt) => 'Увеличить: ' + alt }
-    : { dialog: 'Enlarged screen', close: 'Close',
-        enlarge: 'Enlarge screen', enlargeThis: (alt) => 'Enlarge: ' + alt };
+    ? { dialog: 'Увеличенный макет', close: 'Закрыть',
+        enlarge: 'Увеличить макет', enlargeThis: (alt) => 'Увеличить: ' + alt }
+    : { dialog: 'Enlarged design', close: 'Close',
+        enlarge: 'Enlarge design', enlargeThis: (alt) => 'Enlarge: ' + alt };
 
   // Only the artwork plays. Selection, text layout and reading order stay put.
   const stream = document.querySelector('.stream');
@@ -57,7 +57,7 @@
     const play = () => {
       if (reduceMotion) return;
       stop();
-      if (replay) replay.textContent = RU ? 'Показать сразу' : 'Show all';
+      if (replay) replay.textContent = RU ? 'Показать весь текст' : 'Show full text';
       let delay = 160;
       words.slice(2).forEach((word, i) => {
         const effect = word.animate([

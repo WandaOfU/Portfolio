@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Yandex Ask &amp; Learn — Vladislav Sapelin</title>
-<meta name="description" content="Yandex Ask &amp; Learn: redesign of an internal Q&amp;A platform for developers — social mechanics, a rebuilt tag system, and a clearer question card.">
+<meta name="description" content="I redesigned parts of Yandex’s internal Q&amp;A platform for developers, including accepted answers, tag pages and the question editor.">
 <link rel="canonical" href="https://wandaofu.github.io/Portfolio/cases/yandex-ask-learn/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Yandex Ask &amp; Learn — Vladislav Sapelin">
-<meta property="og:description" content="Redesign of an internal Q&amp;A platform for developers: social mechanics, a rebuilt tag system, and a clearer question card.">
+<meta property="og:description" content="A redesign of Yandex’s internal Q&amp;A platform. Accepted answers sit below questions, and tag pages list experts.">
 <meta property="og:url" content="https://wandaofu.github.io/Portfolio/cases/yandex-ask-learn/">
 <meta property="og:image" content="https://wandaofu.github.io/Portfolio/assets/cases/ydx-tagmodal-after-1440.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -27,7 +27,7 @@
  "@type": "CreativeWork",
  "name": "Yandex Ask & Learn",
  "headline": "Yandex Ask & Learn",
- "description": "Yandex Ask & Learn: redesign of an internal Q&A platform for developers — social mechanics, a rebuilt tag system, and a clearer question card.",
+ "description": "I redesigned parts of Yandex’s internal Q&A platform for developers, including accepted answers, tag pages and the question editor.",
  "url": "https://wandaofu.github.io/Portfolio/cases/yandex-ask-learn/",
  "image": "https://wandaofu.github.io/Portfolio/assets/cases/ydx-tagmodal-after-1440.jpg",
  "inLanguage": "en",
@@ -80,8 +80,8 @@
       <div class="spread">
         <div class="still"><video autoplay muted loop playsinline preload="metadata" width="720" height="960" poster="../../assets/editorial/yandex.webp" src="../../assets/editorial/yandex.mp4" aria-label="The red Django divider slides up from a drawer of index cards."></video></div>
         <div class="cover-text">
-          <p class="case-prose">I moved accepted answers next to their questions and redesigned tag pages to help developers find experts. The original notes are in Russian.</p>
-          <a class="jump link-hover" href="#before">Compare answer positions<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 2v15m-7-7 7 7 7-7"/></svg></a>
+          <p class="case-prose">I moved accepted answers directly below questions and added expert lists to tag pages. The original design notes are in Russian.</p>
+          <a class="jump link-hover" href="#before">Compare answer placement<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 2v15m-7-7 7 7 7-7"/></svg></a>
         </div>
         <div class="case-shot">
           <picture>
@@ -89,29 +89,29 @@
             <img src="../../assets/cases/ydx-tagmodal-after-900.jpg"
                  srcset="../../assets/cases/ydx-tagmodal-after-900.jpg 900w, ../../assets/cases/ydx-tagmodal-after-1440.jpg 1440w"
                  sizes="(max-width: 700px) 236vw, 1440px"
-                 alt="A tag detail modal for Django showing question and follower counts, a description, its category path, who created it and the tag experts."
+                 alt="The Django tag card shows its category, author, experts and the number of questions and followers."
                  width="1440" height="823" fetchpriority="high" decoding="async">
           </picture>
         </div>
       </div>
-      <figcaption class="case-caption">The tag card shows its category and the people behind it.</figcaption>
+      <figcaption class="case-caption">The Django tag card lists its category and experts on the topic.</figcaption>
     </figure>
 
     <dl class="case-meta mono">
-      <div><dt>Role</dt><dd>Product Designer</dd></div>
+      <div><dt>Role</dt><dd>Product designer</dd></div>
       <div><dt>Company</dt><dd>Yandex</dd></div>
       <div><dt>Platform</dt><dd>Desktop shown</dd></div>
       <div><dt>Year</dt><dd>2024</dd></div>
     </dl>
 
     <nav class="case-toc mono" aria-label="Case sections">
-      <a href="#before" class="link-hover">Answer</a>
-      <a href="#thread" class="link-hover">Answers</a>
+      <a href="#before" class="link-hover">Solution</a>
+      <a href="#thread" class="link-hover">Discussion</a>
       <a href="#tags" class="link-hover">Tags</a>
       <a href="#card" class="link-hover">Card</a>
       <a href="#creation" class="link-hover">Editor</a>
       <a href="#problem" class="link-hover">Problem</a>
-      <a href="#jtbd" class="link-hover">Jobs</a>
+      <a href="#jtbd" class="link-hover">User goals</a>
       <a href="#hypotheses" class="link-hover">Hypotheses</a>
       <a href="#process" class="link-hover">Process</a>
     </nav>
@@ -143,18 +143,18 @@
             </div>
           </div>
         </div>
-        <figcaption class="case-caption">Excerpts from the Figma design. Only the order of the replies changes.</figcaption>
+        <figcaption class="case-caption">I changed the order of the replies in one Figma design to show both layouts.</figcaption>
       </figure>
     </section>
 
     <section class="case-section thread" id="thread" data-compare>
-      <h3 class="case-sh">The work behind a question</h3>
+      <h3 class="case-sh">The linked issue</h3>
       <div class="thread-copy">
-        <p class="case-prose" lang="ru">Отдельная строка связывает вопрос с&nbsp;задачей в&nbsp;трекере и&nbsp;показывает её&nbsp;статус. Так техническое обсуждение остаётся привязанным к&nbsp;работе, из&nbsp;которой оно выросло.</p>
+        <p class="case-prose" lang="ru">Под&nbsp;вопросом я&nbsp;показал связанную задачу в&nbsp;трекере и&nbsp;её&nbsp;статус.</p>
         <details class="notes">
           <summary>Inside the discussion</summary>
-          <p class="case-prose" lang="ru">Принятый ответ поднят к&nbsp;вопросу и&nbsp;обведён рамкой: читателю не&nbsp;нужно проходить весь тред, чтобы найти решение. Остальные ответы идут ниже, во&nbsp;вложенных ветках, чтобы обсуждение не&nbsp;терялось, но&nbsp;и&nbsp;не&nbsp;спорило с&nbsp;ответом за&nbsp;внимание.</p>
-          <p class="case-prose" lang="ru">Реакции сильнее простого плюса: несколько эмодзи дают увидеть, чем ответ оказался полезен. Автор, репутация и&nbsp;роль стоят у&nbsp;каждого сообщения&nbsp;— это и&nbsp;есть та&nbsp;самая метка «надёжного источника» из&nbsp;гипотез, только не&nbsp;отдельным элементом, а&nbsp;частью каждой реплики. Справа&nbsp;— блок Related: похожие вопросы, темы и&nbsp;статьи вики, чтобы страница отвечала и&nbsp;тем, кто пришёл не&nbsp;совсем с&nbsp;тем же&nbsp;вопросом.</p>
+          <p class="case-prose" lang="ru">Принятый ответ выделен зелёной рамкой. Остальные ответы и&nbsp;комментарии идут ниже, во&nbsp;вложенных ветках.</p>
+          <p class="case-prose" lang="ru">У&nbsp;каждого сообщения видны имя, роль и&nbsp;репутация автора. На&nbsp;ответ можно отреагировать эмодзи. Справа в&nbsp;блоке Related собраны похожие вопросы, темы и&nbsp;статьи вики.</p>
         </details>
       </div>
       <figure class="reader">
@@ -183,7 +183,7 @@
           <button type="button" aria-pressed="false">Django card</button>
         </div>
       </header>
-      <p class="case-prose" lang="ru">Теги получили категории, поиск, сортировку и&nbsp;понятные действия&nbsp;— создание, редактирование, объединение и&nbsp;удаление. Контент стало проще упорядочивать и&nbsp;находить.</p>
+      <p class="case-prose" lang="ru">Я&nbsp;сгруппировал теги по&nbsp;категориям и&nbsp;добавил поиск и&nbsp;сортировку. Теги можно создавать, редактировать, объединять и&nbsp;удалять.</p>
       <div class="versions">
         <div class="version">
           <figure class="case-shot">
@@ -192,10 +192,10 @@
             <img src="../../assets/cases/ydx-tags-after-900.jpg"
                  srcset="../../assets/cases/ydx-tags-after-900.jpg 900w, ../../assets/cases/ydx-tags-after-1440.jpg 1440w"
                  sizes="(max-width: 1168px) 100vw, 1120px"
-                 alt="The redesigned tags page: a left rail of categories including programming, network infrastructure, databases, API and integration, unsorted and archived, with tags grouped under headings."
+                 alt="Tag categories appear on the left. The page groups tags by category, with separate sections for unsorted and archived tags."
                  width="1440" height="823" loading="lazy" decoding="async">
           </picture>
-          <figcaption class="case-caption" lang="ru">Категории вместо одного плоского списка: у&nbsp;тегов появилась структура, а&nbsp;«Unsorted» и&nbsp;«Archived» делают беспорядок видимым, а&nbsp;не&nbsp;скрытым.</figcaption>
+          <figcaption class="case-caption" lang="ru">Теги без&nbsp;категории собраны в&nbsp;Unsorted, архивные&nbsp;— в&nbsp;Archived.</figcaption>
         </figure>
         </div>
         <div class="version">
@@ -205,10 +205,10 @@
             <img src="../../assets/cases/ydx-tagmodal-after-900.jpg"
                  srcset="../../assets/cases/ydx-tagmodal-after-900.jpg 900w, ../../assets/cases/ydx-tagmodal-after-1440.jpg 1440w"
                  sizes="(max-width: 1168px) 100vw, 1120px"
-                 alt="A tag detail modal for Django showing question and follower counts, a description, its category path, who created it and the tag experts."
+                 alt="The Django tag card shows its category, author, experts and the number of questions and followers."
                  width="1440" height="823" loading="lazy" decoding="async">
           </picture>
-          <figcaption class="case-caption" lang="ru">Карточка тега: описание, путь по&nbsp;категориям, автор и&nbsp;эксперты&nbsp;— понятно, о&nbsp;чём тег и&nbsp;к&nbsp;кому идти с&nbsp;вопросом.</figcaption>
+          <figcaption class="case-caption" lang="ru">В&nbsp;карточке Django есть описание, категория, автор тега и&nbsp;эксперты по&nbsp;теме.</figcaption>
         </figure>
         </div>
       </div>
@@ -232,7 +232,7 @@
             <img src="../../assets/cases/ydx-card-before-900.jpg"
                  srcset="../../assets/cases/ydx-card-before-900.jpg 900w, ../../assets/cases/ydx-card-before-1440.jpg 1440w"
                  sizes="(max-width: 1168px) 100vw, 1120px"
-                 alt="The old question card: a dark, cramped block with the title, one tag, the author and a like and comment count."
+                 alt="The original question card shows one tag, the author below it, and like and comment counts."
                  width="1440" height="343" loading="lazy" decoding="async">
           </picture>
           </figure>
@@ -242,7 +242,7 @@
           <p class="edition-note mono">After / Figma design</p>
           <figure class="case-shot">
             <img src="../../assets/cases/ydx-card-after.png"
-                 alt="A question about YDB capacity. The author and accepted answer indicator appear at the top, with five tags and engagement counts below."
+                 alt="The question card shows the author and accepted answer marker above the title. Five tags and counts for likes, comments and views appear below."
                  width="841" height="200" loading="lazy" decoding="async">
           </figure>
           <p class="change-caption">The author’s name, reputation and role now sit above the title. The bottom row adds a view count alongside likes and comments.</p>
@@ -250,13 +250,11 @@
       </div>
       <details class="notes"><summary>Design details</summary>
         <ul class="case-list" lang="ru">
-        <li>Вопрос, метаданные и&nbsp;счётчики получили ясную иерархию&nbsp;— карточку проще просмотреть по&nbsp;диагонали.</li>
-        <li>Репутация, роли и&nbsp;теги с&nbsp;подсказками дают контекст ещё до&nbsp;перехода в&nbsp;обсуждение.</li>
-        <li>При&nbsp;наведении тег раскрывает краткую справку по&nbsp;теме, поэтому интересующий контент легче оценить сразу.</li>
-        <li>Лайки, комментарии и&nbsp;просмотры вынесены на&nbsp;видное место: заметно, какие обсуждения уже заинтересовали коллег.</li>
-        <li>Больше воздуха и&nbsp;аккуратная типографика упростили чтение.</li>
-        <li>Карточка собрана из&nbsp;модульных компонентов Gravity UI, поэтому её&nbsp;легко развивать вместе с&nbsp;остальным сервисом.</li>
-        <li>Метка «изменено» показывает, насколько свежий материал перед пользователем.</li>
+        <li>Роль и&nbsp;репутация автора видны в&nbsp;списке вопросов.</li>
+        <li>При&nbsp;наведении на&nbsp;тег появляется краткое описание темы.</li>
+        <li>Лайки, комментарии и&nbsp;просмотры собраны в&nbsp;одной строке.</li>
+        <li>Я&nbsp;собрал карточку из&nbsp;компонентов Gravity UI.</li>
+        <li>Метка «изменено» показывает, что&nbsp;вопрос редактировали.</li>
       </ul>
       </details>
     </section>
@@ -279,7 +277,7 @@
             <img src="../../assets/cases/ydx-form-before-900.jpg"
                  srcset="../../assets/cases/ydx-form-before-900.jpg 900w, ../../assets/cases/ydx-form-before-1440.jpg 1440w"
                  sizes="(max-width: 1168px) 100vw, 1120px"
-                 alt="The old question creation form: a required-field error under the title, a dense formatting toolbar, and mentions, tags and anonymity controls stacked below."
+                 alt="The title field shows an error. Below the formatting toolbar, mentions come before tags and the anonymity switch."
                  width="1440" height="908" loading="lazy" decoding="async">
           </picture>
           </figure>
@@ -297,11 +295,8 @@
       </div>
       <details class="notes"><summary>Design details</summary>
         <ul class="case-list" lang="ru">
-        <li>Поля выстроены по&nbsp;важности, поэтому форма ведёт пользователя от&nbsp;заголовка к&nbsp;публикации.</li>
-        <li>Теги и&nbsp;упоминания разделены и&nbsp;подписаны: сразу понятно, что&nbsp;и&nbsp;где добавлять.</li>
-        <li>Единые отступы, типографика и&nbsp;выравнивание сделали форму спокойнее и&nbsp;проще для&nbsp;чтения.</li>
-        <li>Лимит тегов 0/5 и&nbsp;понятные кнопки подсказывают следующий шаг по&nbsp;ходу заполнения.</li>
-        <li>Аккуратный интерфейс без&nbsp;визуального шума помогает сосредоточиться на&nbsp;самом вопросе.</li>
+        <li>У&nbsp;тегов и&nbsp;упоминаний появились отдельные подписи.</li>
+        <li>Я&nbsp;выровнял поля и&nbsp;задал одинаковые отступы между ними.</li>
       </ul>
       </details>
     </section>
@@ -309,33 +304,33 @@
     <section class="case-section context" id="problem">
       <h3 class="case-sh">Why experts were hard to find</h3>
       <div class="thread-copy">
-        <p class="case-prose" lang="ru">В&nbsp;старом интерфейсе почти не&nbsp;было механик, рассчитанных на&nbsp;людей и&nbsp;общение между ними. Без&nbsp;социальных функций и&nbsp;рекомендаций пользователям было сложно следить за&nbsp;интересными темами. Новички подолгу ждали ответов, а&nbsp;опытные специалисты не&nbsp;видели причин подключаться к&nbsp;нужным обсуждениям.</p>
-      <p class="case-prose" lang="ru">Тег-система тоже мешала работе: теги нельзя было редактировать, объединять и&nbsp;сортировать. Из-за этого контент было трудно упорядочивать и&nbsp;находить.</p>
+        <p class="case-prose" lang="ru">В&nbsp;старой версии почти не&nbsp;было рекомендаций по&nbsp;темам. Задача редизайна&nbsp;— показать, к&nbsp;кому обратиться с&nbsp;вопросом.</p>
+      <p class="case-prose" lang="ru">Теги нельзя было редактировать, объединять и&nbsp;сортировать.</p>
       </div>
     </section>
 
     <section class="case-section research" id="jtbd">
-      <h3 class="case-sh">Jobs to be done</h3>
+      <h3 class="case-sh">What developers need to do</h3>
       <dl class="case-pairs" lang="ru">
         <div>
-          <dt>Быстро найти решение или ответ</dt>
-          <dd>Когда возникает проблема или вопрос, хочется сразу найти готовый ответ. Если его нет&nbsp;— задать свой вопрос.</dd>
+          <dt>Найти готовый ответ</dt>
+          <dd>Сначала разработчик ищет похожий вопрос. Если ответа нет, задаёт свой.</dd>
         </div>
         <div>
-          <dt>Поделиться опытом, который пригодится другим</dt>
-          <dd>Опытные коллеги делятся знаниями, чтобы получить статус «надёжного источника», укрепить репутацию и&nbsp;стать заметнее в&nbsp;сообществе.</dd>
+          <dt>Поделиться решением</dt>
+          <dd>В&nbsp;ответе коллега может показать, как&nbsp;решил похожую задачу. Рядом с&nbsp;его именем видны роль и&nbsp;репутация.</dd>
         </div>
         <div>
-          <dt>Найти проверенное решение</dt>
-          <dd>Пользователю нужен ответ из&nbsp;надёжного источника: так он&nbsp;быстрее решит задачу и&nbsp;не&nbsp;потратит время на&nbsp;чужие ошибки.</dd>
+          <dt>Оценить ответ</dt>
+          <dd>Разработчик может сверить роль автора, репутацию и&nbsp;оценки коллег.</dd>
         </div>
         <div>
-          <dt>Разобраться в&nbsp;теме вместе с&nbsp;более опытными коллегами</dt>
-          <dd>Иногда одного ответа мало. Пользователю важно понять контекст задачи и&nbsp;узнать, как&nbsp;на&nbsp;неё смотрят коллеги с&nbsp;другим опытом.</dd>
+          <dt>Обсудить решение с&nbsp;коллегами</dt>
+          <dd>В&nbsp;комментариях можно уточнить детали и&nbsp;сравнить подходы коллег.</dd>
         </div>
         <div>
-          <dt>Внести вклад, который учтут на&nbsp;ревью</dt>
-          <dd>Ответы на&nbsp;вопросы помогают коллегам и&nbsp;заодно показывают экспертизу автора&nbsp;— этот вклад можно учесть на&nbsp;следующем ревью.</dd>
+          <dt>Собрать примеры работы к&nbsp;ревью</dt>
+          <dd>На&nbsp;ревью можно показать ответы, в&nbsp;которых разработчик помог коллегам.</dd>
         </div>
       </dl>
     </section>
@@ -345,19 +340,19 @@
       <dl class="case-pairs" lang="ru">
         <div>
           <dt>Поиск</dt>
-          <dd>Если ответ легко найти через фильтры и&nbsp;сортировку по&nbsp;дате или числу голосов, пользователи будут чаще возвращаться на&nbsp;платформу.</dd>
+          <dd>Если добавить фильтры и&nbsp;сортировку по&nbsp;дате или числу голосов, разработчики могут чаще возвращаться на&nbsp;платформу.</dd>
         </div>
         <div>
           <dt>Признание</dt>
-          <dd>Награды за&nbsp;ответы&nbsp;— бейджи, теги, рейтинг или деньги&nbsp;— дают понятную причину чаще помогать другим.</dd>
+          <dd>Возможно, участники будут чаще отвечать, если за&nbsp;ответы давать бейджи, теги, баллы рейтинга или денежные награды.</dd>
         </div>
         <div>
           <dt>«Надёжный источник»</dt>
-          <dd>Метки «Лучший ответ» и&nbsp;«Сотрудник сервиса», рейтинг и&nbsp;голоса участников показывают, каким ответам можно доверять. Так пользователю проще выбрать решение и&nbsp;вернуться на&nbsp;платформу в&nbsp;следующий раз.</dd>
+          <dd>Если показать роль автора, голоса и&nbsp;метки «Лучший ответ» и&nbsp;«Сотрудник сервиса», разработчикам может быть проще выбрать ответ.</dd>
         </div>
         <div>
-          <dt>Вовлечение новичков</dt>
-          <dd>Онбординг, понятное объяснение рейтинга и&nbsp;короткие подсказки помогают новичкам быстрее освоиться и&nbsp;начать пользоваться платформой.</dd>
+          <dt>Первый вопрос</dt>
+          <dd>Если при&nbsp;знакомстве с&nbsp;платформой объяснить рейтинг и&nbsp;показать подсказки, новичкам может быть проще задать первый вопрос.</dd>
         </div>
       </dl>
     </section>
@@ -370,14 +365,14 @@
           <img src="../../assets/cases/ydx-tags-board-900.jpg"
                srcset="../../assets/cases/ydx-tags-board-900.jpg 451w, ../../assets/cases/ydx-tags-board-1440.jpg 722w"
                sizes="(max-width: 1168px) 100vw, 1120px"
-               alt="The working board for the tag system redesign: problem statement, constraints, goals, competitor analysis, page states, and flows for creating, editing, merging and deleting a tag."
+               alt="The tag design board shows constraints, related products and flows for creating, editing, merging and deleting tags."
                width="722" height="1440" loading="lazy" decoding="async">
         </picture>
-        <figcaption class="case-caption" lang="ru">Рабочая доска по&nbsp;тег-системе: проблемы, предпосылки, задачи, аналоги, состояния страниц и&nbsp;флоу&nbsp;— создание, редактирование, объединение и&nbsp;удаление тега.</figcaption>
+        <figcaption class="case-caption" lang="ru">На&nbsp;доске я&nbsp;собрал проблемы, задачи и&nbsp;примеры других сервисов. Для&nbsp;тегов разобрал четыре сценария&nbsp;— создание, редактирование, объединение и&nbsp;удаление.</figcaption>
       </figure>
     </section>
 
-    <p class="case-note mono">Selected screens from the desktop redesign. The mobile version was built from scratch and is not shown here.</p>
+    <p class="case-note mono">This case shows the desktop redesign. The mobile version was designed separately from scratch.</p>
 
     <nav class="case-next" aria-label="More work">
       <a class="case-next-item" href="../awardme/">
@@ -385,7 +380,6 @@
         <span class="case-next-title">AwardMe</span>
       </a>
       <a class="case-next-item" href="../../projects/">
-        <span class="case-next-label mono">Back to</span>
         <span class="case-next-title">All projects</span>
       </a>
     </nav>
@@ -400,7 +394,7 @@
         <dd><a class="link-hover" href="https://t.me/lost_endeavor" target="_blank" rel="noopener" aria-label="Telegram @lost_endeavor, opens in a new tab">@lost_endeavor</a></dd>
       </div>
       <div>
-        <dt>Mail</dt>
+        <dt>Email</dt>
         <dd><a class="link-hover" href="mailto:vladsapelin@mail.ru">vladsapelin@mail.ru</a></dd>
       </div>
       <div>

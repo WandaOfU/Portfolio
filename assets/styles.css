@@ -652,6 +652,8 @@ html.vt .shell > footer {
   margin: 0;
   white-space: nowrap;
 }
+/* Keep the longer Russian first line beside the portrait above 700px. */
+:where(html[lang="ru"]) .tagline { font-size: min(9vw - 37px, 4.3vw, 4rem); }
 .tagline .line { display: block; }
 .feature-link {
   font-size: 1.125rem;
@@ -669,6 +671,7 @@ html.vt .shell > footer {
   .portrait-pair { --side: min(45vw, 220px); }
   .cover-lines { width: 100%; gap: 20px; }
   .tagline { font-size: clamp(1.625rem, 8.6vw, 3.5rem); white-space: normal; }
+  :where(html[lang="ru"]) .tagline { font-size: clamp(1.5rem, 8.25vw, 3.5rem); }
 }
 @media (prefers-reduced-motion: no-preference) {
   .name-middle .paren {
