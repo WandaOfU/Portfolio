@@ -1368,9 +1368,8 @@ html.vt .tagline .line { animation: none; opacity: 1; transform: none; }
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap: 48px;
-  align-items: center;
+  align-items: start;
 }
-.statement .portrait { display: block; width: 100%; height: auto; border-radius: 0; }
 .profile-copy { display: grid; gap: 24px; justify-items: start; }
 .statement h2 {
   margin: 0;
@@ -1384,7 +1383,6 @@ html.vt .tagline .line { animation: none; opacity: 1; transform: none; }
 .statement p a { text-decoration: underline; text-underline-offset: .15em; }
 @media (max-width: 700px) {
   .statement { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  .statement .portrait { width: min(55vw, 320px); }
   .statement h2 { font-size: var(--text-heading-size); }
   .profile-copy { gap: 20px; }
 }
