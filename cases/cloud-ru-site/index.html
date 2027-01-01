@@ -96,7 +96,7 @@
           </picture>
         </div>
       </div>
-      <figcaption class="case-caption">The cover reveals one word at a time. The product shows a full sentence at each step. <button class="replay" type="button" hidden>Replay</button></figcaption>
+      <figcaption class="case-caption">The cover animation runs word by word. In the blog, each sentence appears in full. <button class="replay" type="button" hidden>Replay</button></figcaption>
     </figure>
 
     <dl class="case-meta mono">
@@ -119,8 +119,8 @@
 
     <section class="case-section chapter split" id="blog">
       <div class="chapter-copy">
-        <h3 class="case-sh">How the AI summary unfolds</h3>
-        <p class="case-prose">I specified four states. The summary starts collapsed. When readers open it, loading bars appear for two seconds. Sentences follow <span class="duration">700 ms</span> apart. Once the text is complete, readers can rate it.</p>
+        <h3 class="case-sh">How the summary loads</h3>
+        <p class="case-prose">When a reader opens the summary, loading bars appear for two seconds. Sentences appear <span class="duration">700 ms</span> apart. Readers can rate the summary once the last sentence is visible.</p>
         <div class="switch" role="group" aria-label="Summary state" hidden>
           <button type="button" aria-pressed="false">Collapsed</button>
           <button type="button" aria-pressed="false">Play sequence</button>
@@ -262,7 +262,7 @@
 
     <section class="case-section chapter wide" id="event-page">
       <div class="chapter-copy">
-        <h3 class="case-sh">Registration comes first</h3>
+        <h3 class="case-sh">Event registration</h3>
         <p class="case-prose">I put the registration button under the date and format on smaller screens. Visitors can sign up before scrolling past the illustration.</p>
         <div class="switch" role="group" aria-label="Event page layout" hidden>
           <button type="button" aria-pressed="true">Desktop</button>
@@ -339,7 +339,7 @@
     <section class="case-section chapter reverse" id="blocks">
       <div class="chapter-copy">
         <h3 class="case-sh">Carousels</h3>
-        <p class="case-prose">I wrote one specification for the carousels. It covers card counts, arrow and dot states, and how the layout changes on smaller screens.</p>
+        <p class="case-prose">I specified how many cards fit at each screen width, when the arrows are active and which dot marks the current position.</p>
       </div>
       <figure class="case-shot">
         <picture>
@@ -350,7 +350,7 @@
                alt="A carousel specification shows card layouts and counts at different screen widths."
                width="1448" height="1800" loading="lazy" decoding="async">
         </picture>
-        <figcaption class="case-caption">The specification covers several carousel layouts.</figcaption>
+        <figcaption class="case-caption">Card counts and navigation controls by screen width</figcaption>
       </figure>
     </section>
 

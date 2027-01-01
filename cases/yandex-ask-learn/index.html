@@ -118,14 +118,14 @@
 
     <section class="case-section answer-study" id="before" data-compare>
       <div class="study-intro">
-        <h3 class="case-sh">Where’s the answer?</h3>
+        <h3 class="case-sh">The accepted answer</h3>
         <div class="switch" role="group" aria-label="Answer placement" hidden>
           <button type="button" aria-pressed="true">In the thread</button>
           <button type="button" aria-pressed="false">Below the question</button>
         </div>
         <div class="explanation" aria-live="polite">
           <p class="case-prose version">The green border marks the accepted answer, but readers still have to scroll to find it.</p>
-          <p class="case-prose version">I moved the accepted answer up so readers can see the solution first and explore the discussion below.</p>
+          <p class="case-prose version">I moved the accepted answer directly below the question, ahead of the rest of the discussion.</p>
         </div>
       </div>
       <figure class="answer-model">
@@ -150,11 +150,11 @@
     <section class="case-section thread" id="thread" data-compare>
       <h3 class="case-sh">The linked issue</h3>
       <div class="thread-copy">
-        <p class="case-prose" lang="ru">Под&nbsp;вопросом я&nbsp;показал связанную задачу в&nbsp;трекере и&nbsp;её&nbsp;статус.</p>
+        <p class="case-prose" lang="ru">Если к&nbsp;вопросу привязана задача в&nbsp;трекере, её&nbsp;статус виден прямо в&nbsp;обсуждении.</p>
         <details class="notes">
           <summary>Inside the discussion</summary>
-          <p class="case-prose" lang="ru">Принятый ответ выделен зелёной рамкой. Остальные ответы и&nbsp;комментарии идут ниже, во&nbsp;вложенных ветках.</p>
-          <p class="case-prose" lang="ru">У&nbsp;каждого сообщения видны имя, роль и&nbsp;репутация автора. На&nbsp;ответ можно отреагировать эмодзи. Справа в&nbsp;блоке Related собраны похожие вопросы, темы и&nbsp;статьи вики.</p>
+          <p class="case-prose" lang="ru">У&nbsp;каждого ответа своя ветка комментариев. В&nbsp;ней можно задать автору уточняющий вопрос.</p>
+          <p class="case-prose" lang="ru">Рядом с&nbsp;именем автора указаны его роль и&nbsp;репутация. На&nbsp;ответ можно отреагировать эмодзи. Справа в&nbsp;разделе Related собраны похожие вопросы, темы и&nbsp;статьи вики.</p>
         </details>
       </div>
       <figure class="reader">
@@ -177,13 +177,13 @@
 
     <section class="case-section gallery" id="tags" data-compare>
       <header class="change-head">
-        <h3 class="case-sh">From a tag to an expert</h3>
+        <h3 class="case-sh">Topic experts</h3>
         <div class="switch" role="group" aria-label="Tag views" hidden>
           <button type="button" aria-pressed="true">Directory</button>
           <button type="button" aria-pressed="false">Django card</button>
         </div>
       </header>
-      <p class="case-prose" lang="ru">Я&nbsp;сгруппировал теги по&nbsp;категориям и&nbsp;добавил поиск и&nbsp;сортировку. Теги можно создавать, редактировать, объединять и&nbsp;удалять.</p>
+      <p class="case-prose" lang="ru">Я&nbsp;сгруппировал теги по&nbsp;категориям и&nbsp;добавил поиск. В&nbsp;каталоге можно создать тег, отредактировать его, объединить с&nbsp;другим или удалить.</p>
       <div class="versions">
         <div class="version">
           <figure class="case-shot">
@@ -208,7 +208,7 @@
                  alt="The Django tag card shows its category, author, experts and the number of questions and followers."
                  width="1440" height="823" loading="lazy" decoding="async">
           </picture>
-          <figcaption class="case-caption" lang="ru">В&nbsp;карточке Django есть описание, категория, автор тега и&nbsp;эксперты по&nbsp;теме.</figcaption>
+          <figcaption class="case-caption" lang="ru">На&nbsp;странице Django видно, кто создал тег и&nbsp;к&nbsp;кому обратиться с&nbsp;вопросом по&nbsp;этой теме.</figcaption>
         </figure>
         </div>
       </div>
@@ -236,7 +236,7 @@
                  width="1440" height="343" loading="lazy" decoding="async">
           </picture>
           </figure>
-          <p class="change-caption">The author sits below the tag. Likes and comments share the bottom row.</p>
+          <p class="change-caption">The author’s name appears below the tag, with likes and comments on the right.</p>
         </div>
         <div class="version">
           <p class="edition-note mono">After / Figma design</p>
@@ -245,7 +245,7 @@
                  alt="The question card shows the author and accepted answer marker above the title. Five tags and counts for likes, comments and views appear below."
                  width="841" height="200" loading="lazy" decoding="async">
           </figure>
-          <p class="change-caption">The author’s name, reputation and role now sit above the title. The bottom row adds a view count alongside likes and comments.</p>
+          <p class="change-caption">I moved the author’s name, reputation and role above the title. The bottom row now includes views alongside likes and comments.</p>
         </div>
       </div>
       <details class="notes"><summary>Design details</summary>
@@ -254,7 +254,7 @@
         <li>При&nbsp;наведении на&nbsp;тег появляется краткое описание темы.</li>
         <li>Лайки, комментарии и&nbsp;просмотры собраны в&nbsp;одной строке.</li>
         <li>Я&nbsp;собрал карточку из&nbsp;компонентов Gravity UI.</li>
-        <li>Метка «изменено» показывает, что&nbsp;вопрос редактировали.</li>
+        <li>У&nbsp;вопросов, которые автор правил после публикации, есть метка «изменено».</li>
       </ul>
       </details>
     </section>
@@ -281,7 +281,7 @@
                  width="1440" height="908" loading="lazy" decoding="async">
           </picture>
           </figure>
-          <p class="change-caption">Mentions come first. The tags field gives no indication of how many tags the author can add.</p>
+          <p class="change-caption">Mentions come first. The form doesn’t say how many tags are allowed.</p>
         </div>
         <div class="version">
           <p class="edition-note mono">After / Figma design</p>
@@ -302,35 +302,35 @@
     </section>
 
     <section class="case-section context" id="problem">
-      <h3 class="case-sh">Why experts were hard to find</h3>
+      <h3 class="case-sh">Finding someone who can help</h3>
       <div class="thread-copy">
-        <p class="case-prose" lang="ru">В&nbsp;старой версии почти не&nbsp;было рекомендаций по&nbsp;темам. Задача редизайна&nbsp;— показать, к&nbsp;кому обратиться с&nbsp;вопросом.</p>
-      <p class="case-prose" lang="ru">Теги нельзя было редактировать, объединять и&nbsp;сортировать.</p>
+        <p class="case-prose" lang="ru">По&nbsp;тегу Django можно было найти вопросы о&nbsp;фреймворке. Я&nbsp;хотел, чтобы разработчик мог там же&nbsp;найти коллегу, к&nbsp;которому стоит обратиться за&nbsp;помощью.</p>
+      <p class="case-prose" lang="ru">Так в&nbsp;карточке тега появился список экспертов. В&nbsp;каталог я&nbsp;добавил сортировку, редактирование и&nbsp;объединение тегов.</p>
       </div>
     </section>
 
     <section class="case-section research" id="jtbd">
-      <h3 class="case-sh">What developers need to do</h3>
+      <h3 class="case-sh">Why developers use the service</h3>
       <dl class="case-pairs" lang="ru">
         <div>
           <dt>Найти готовый ответ</dt>
-          <dd>Сначала разработчик ищет похожий вопрос. Если ответа нет, задаёт свой.</dd>
+          <dd>Проверить, не&nbsp;разбирал ли&nbsp;уже кто-то похожую задачу. Если нет, задать свой вопрос.</dd>
         </div>
         <div>
           <dt>Поделиться решением</dt>
-          <dd>В&nbsp;ответе коллега может показать, как&nbsp;решил похожую задачу. Рядом с&nbsp;его именем видны роль и&nbsp;репутация.</dd>
+          <dd>Описать, что&nbsp;сработало в&nbsp;похожей ситуации и&nbsp;при&nbsp;каких условиях.</dd>
         </div>
         <div>
-          <dt>Оценить ответ</dt>
-          <dd>Разработчик может сверить роль автора, репутацию и&nbsp;оценки коллег.</dd>
+          <dt>Выбрать ответ</dt>
+          <dd>Сравнить оценки ответов и&nbsp;репутацию их&nbsp;авторов.</dd>
         </div>
         <div>
-          <dt>Обсудить решение с&nbsp;коллегами</dt>
-          <dd>В&nbsp;комментариях можно уточнить детали и&nbsp;сравнить подходы коллег.</dd>
+          <dt>Уточнить детали</dt>
+          <dd>Спросить автора в&nbsp;комментариях, подойдёт ли&nbsp;его решение для&nbsp;другой задачи.</dd>
         </div>
         <div>
-          <dt>Собрать примеры работы к&nbsp;ревью</dt>
-          <dd>На&nbsp;ревью можно показать ответы, в&nbsp;которых разработчик помог коллегам.</dd>
+          <dt>Подготовиться к&nbsp;ревью</dt>
+          <dd>Собрать ссылки на&nbsp;ответы, которые помогли коллегам.</dd>
         </div>
       </dl>
     </section>
@@ -340,25 +340,25 @@
       <dl class="case-pairs" lang="ru">
         <div>
           <dt>Поиск</dt>
-          <dd>Если добавить фильтры и&nbsp;сортировку по&nbsp;дате или числу голосов, разработчики могут чаще возвращаться на&nbsp;платформу.</dd>
+          <dd>Будут ли&nbsp;разработчики чаще возвращаться в&nbsp;сервис, если добавить фильтры и&nbsp;сортировку по&nbsp;дате или числу голосов?</dd>
         </div>
         <div>
-          <dt>Признание</dt>
-          <dd>Возможно, участники будут чаще отвечать, если за&nbsp;ответы давать бейджи, теги, баллы рейтинга или денежные награды.</dd>
+          <dt>Награды за&nbsp;ответы</dt>
+          <dd>Повлияют ли&nbsp;награды на&nbsp;то, как&nbsp;часто коллеги отвечают на&nbsp;вопросы? Среди вариантов были бейджи, теги, баллы рейтинга и&nbsp;деньги.</dd>
         </div>
         <div>
-          <dt>«Надёжный источник»</dt>
-          <dd>Если показать роль автора, голоса и&nbsp;метки «Лучший ответ» и&nbsp;«Сотрудник сервиса», разработчикам может быть проще выбрать ответ.</dd>
+          <dt>Доверие к&nbsp;ответу</dt>
+          <dd>Как&nbsp;роль автора, голоса коллег и&nbsp;метки «Лучший ответ» и&nbsp;«Сотрудник сервиса» влияют на&nbsp;выбор решения?</dd>
         </div>
         <div>
           <dt>Первый вопрос</dt>
-          <dd>Если при&nbsp;знакомстве с&nbsp;платформой объяснить рейтинг и&nbsp;показать подсказки, новичкам может быть проще задать первый вопрос.</dd>
+          <dd>Помогут ли&nbsp;подсказки и&nbsp;объяснение рейтинга новичку задать первый вопрос?</dd>
         </div>
       </dl>
     </section>
 
     <section class="case-section process" id="process">
-      <h3 class="case-sh">The working board</h3>
+      <h3 class="case-sh">Tag research</h3>
       <figure class="case-shot">
         <picture>
           <source type="image/webp" srcset="../../assets/cases/ydx-tags-board-900.webp 451w, ../../assets/cases/ydx-tags-board-1440.webp 722w" sizes="(max-width: 1168px) 100vw, 1120px">
@@ -368,11 +368,11 @@
                alt="The tag design board shows constraints, related products and flows for creating, editing, merging and deleting tags."
                width="722" height="1440" loading="lazy" decoding="async">
         </picture>
-        <figcaption class="case-caption" lang="ru">На&nbsp;доске я&nbsp;собрал проблемы, задачи и&nbsp;примеры других сервисов. Для&nbsp;тегов разобрал четыре сценария&nbsp;— создание, редактирование, объединение и&nbsp;удаление.</figcaption>
+        <figcaption class="case-caption" lang="ru">На&nbsp;доске я&nbsp;собрал примеры из&nbsp;других сервисов и&nbsp;разобрал, какие действия с&nbsp;тегами нужны в&nbsp;Яндексе.</figcaption>
       </figure>
     </section>
 
-    <p class="case-note mono">This case shows the desktop redesign. The mobile version was designed separately from scratch.</p>
+    <p class="case-note mono">These are the desktop screens. The mobile version was designed from scratch.</p>
 
     <nav class="case-next" aria-label="More work">
       <a class="case-next-item" href="../awardme/">

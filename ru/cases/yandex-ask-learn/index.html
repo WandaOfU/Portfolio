@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Yandex Ask &amp; Learn — Vladislav Sapelin</title>
-<meta name="description" content="Как я изменил обсуждения в Яндексе. Принятый ответ теперь прямо под вопросом, а в карточке тега видны эксперты по теме.">
+<meta name="description" content="Редизайн внутреннего сервиса вопросов и ответов Яндекса. Как изменились обсуждения, теги и редактор вопросов.">
 <link rel="canonical" href="https://wandaofu.github.io/Portfolio/ru/cases/yandex-ask-learn/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Yandex Ask &amp; Learn — Vladislav Sapelin">
@@ -28,7 +28,7 @@
  "@type": "CreativeWork",
  "name": "Yandex Ask & Learn",
  "headline": "Yandex Ask & Learn",
- "description": "Как я изменил обсуждения в Яндексе. Принятый ответ теперь прямо под вопросом, а в карточке тега видны эксперты по теме.",
+ "description": "Редизайн внутреннего сервиса вопросов и ответов Яндекса. Как изменились обсуждения, теги и редактор вопросов.",
  "url": "https://wandaofu.github.io/Portfolio/ru/cases/yandex-ask-learn/",
  "image": "https://wandaofu.github.io/Portfolio/assets/cases/ydx-tagmodal-after-1440.jpg",
  "inLanguage": "ru",
@@ -81,8 +81,8 @@
       <div class="spread">
         <div class="still"><video autoplay muted loop playsinline preload="metadata" width="720" height="960" poster="../../../assets/editorial/yandex.webp" src="../../../assets/editorial/yandex.mp4" aria-label="Красный разделитель Django выдвигается из картотеки."></video></div>
         <div class="cover-text">
-          <p class="case-prose">Я&nbsp;перенёс принятый ответ под&nbsp;вопрос. В&nbsp;карточке тега показал, кто разбирается в&nbsp;теме.</p>
-          <a class="jump link-hover" href="#before">Сравнить расположение ответа<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 2v15m-7-7 7 7 7-7"/></svg></a>
+          <p class="case-prose">В&nbsp;Яндексе есть внутренний сервис, где разработчики задают друг другу вопросы. Я&nbsp;перенёс принятый ответ в&nbsp;начало обсуждения и&nbsp;добавил в&nbsp;карточки тегов списки экспертов.</p>
+          <a class="jump link-hover" href="#before">Сравнить две версии<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 2v15m-7-7 7 7 7-7"/></svg></a>
         </div>
         <div class="case-shot">
           <picture>
@@ -119,14 +119,14 @@
 
     <section class="case-section answer-study" id="before" data-compare>
       <div class="study-intro">
-        <h3 class="case-sh">Где искать ответ</h3>
+        <h3 class="case-sh">Принятый ответ</h3>
         <div class="switch" role="group" aria-label="Порядок ответов" hidden>
           <button type="button" aria-pressed="true">В&nbsp;обсуждении</button>
           <button type="button" aria-pressed="false">Под&nbsp;вопросом</button>
         </div>
         <div class="explanation" aria-live="polite">
-          <p class="case-prose version">Зелёная рамка выделяет принятый ответ внутри обсуждения. Чтобы его увидеть, нужно прокрутить страницу.</p>
-          <p class="case-prose version">Я&nbsp;поставил принятый ответ сразу под&nbsp;вопросом. Обсуждение осталось ниже.</p>
+          <p class="case-prose version">Зелёная рамка выделяет принятый ответ. В&nbsp;длинном обсуждении до&nbsp;него приходится прокручивать страницу.</p>
+          <p class="case-prose version">Я&nbsp;перенёс принятый ответ под&nbsp;вопрос, а&nbsp;остальные оставил ниже.</p>
         </div>
       </div>
       <figure class="answer-model">
@@ -144,18 +144,18 @@
             </div>
           </div>
         </div>
-        <figcaption class="case-caption">Оба варианта собраны из&nbsp;одного макета Figma. Для&nbsp;сравнения я&nbsp;поменял ответы местами.</figcaption>
+        <figcaption class="case-caption">Для&nbsp;сравнения я&nbsp;взял один макет из&nbsp;Figma и&nbsp;поменял порядок ответов.</figcaption>
       </figure>
     </section>
 
     <section class="case-section thread" id="thread" data-compare>
       <h3 class="case-sh">Задача в&nbsp;трекере</h3>
       <div class="thread-copy">
-        <p class="case-prose" lang="ru">Под&nbsp;вопросом я&nbsp;показал связанную задачу в&nbsp;трекере и&nbsp;её&nbsp;статус.</p>
+        <p class="case-prose" lang="ru">Если к&nbsp;вопросу привязана задача в&nbsp;трекере, её&nbsp;статус виден прямо в&nbsp;обсуждении.</p>
         <details class="notes">
           <summary>Как&nbsp;устроено обсуждение</summary>
-          <p class="case-prose" lang="ru">Принятый ответ выделен зелёной рамкой. Остальные ответы и&nbsp;комментарии идут ниже, во&nbsp;вложенных ветках.</p>
-          <p class="case-prose" lang="ru">У&nbsp;каждого сообщения видны имя, роль и&nbsp;репутация автора. На&nbsp;ответ можно отреагировать эмодзи. Справа в&nbsp;блоке Related собраны похожие вопросы, темы и&nbsp;статьи вики.</p>
+          <p class="case-prose" lang="ru">У&nbsp;каждого ответа своя ветка комментариев. В&nbsp;ней можно задать автору уточняющий вопрос.</p>
+          <p class="case-prose" lang="ru">Рядом с&nbsp;именем автора указаны его роль и&nbsp;репутация. На&nbsp;ответ можно отреагировать эмодзи. Справа в&nbsp;разделе Related собраны похожие вопросы, темы и&nbsp;статьи вики.</p>
         </details>
       </div>
       <figure class="reader">
@@ -178,13 +178,13 @@
 
     <section class="case-section gallery" id="tags" data-compare>
       <header class="change-head">
-        <h3 class="case-sh">От&nbsp;тега к&nbsp;эксперту</h3>
+        <h3 class="case-sh">Эксперты по&nbsp;теме</h3>
         <div class="switch" role="group" aria-label="Экраны тегов" hidden>
           <button type="button" aria-pressed="true">Каталог</button>
           <button type="button" aria-pressed="false">Карточка Django</button>
         </div>
       </header>
-      <p class="case-prose" lang="ru">Я&nbsp;сгруппировал теги по&nbsp;категориям и&nbsp;добавил поиск и&nbsp;сортировку. Теги можно создавать, редактировать, объединять и&nbsp;удалять.</p>
+      <p class="case-prose" lang="ru">Я&nbsp;сгруппировал теги по&nbsp;категориям и&nbsp;добавил поиск. В&nbsp;каталоге можно создать тег, отредактировать его, объединить с&nbsp;другим или удалить.</p>
       <div class="versions">
         <div class="version">
           <figure class="case-shot">
@@ -209,7 +209,7 @@
                  alt="Карточка Django показывает описание тега, категорию, автора, экспертов и число вопросов и подписчиков."
                  width="1440" height="823" loading="lazy" decoding="async">
           </picture>
-          <figcaption class="case-caption" lang="ru">В&nbsp;карточке Django есть описание, категория, автор тега и&nbsp;эксперты по&nbsp;теме.</figcaption>
+          <figcaption class="case-caption" lang="ru">На&nbsp;странице Django видно, кто создал тег и&nbsp;к&nbsp;кому обратиться с&nbsp;вопросом по&nbsp;этой теме.</figcaption>
         </figure>
         </div>
       </div>
@@ -255,15 +255,15 @@
         <li>При&nbsp;наведении на&nbsp;тег появляется краткое описание темы.</li>
         <li>Лайки, комментарии и&nbsp;просмотры собраны в&nbsp;одной строке.</li>
         <li>Я&nbsp;собрал карточку из&nbsp;компонентов Gravity UI.</li>
-        <li>Метка «изменено» показывает, что&nbsp;вопрос редактировали.</li>
+        <li>У&nbsp;вопросов, которые автор правил после публикации, есть метка «изменено».</li>
       </ul>
       </details>
     </section>
 
     <section class="case-section change creation" id="creation" data-compare>
       <header class="change-head">
-        <h3 class="case-sh">От&nbsp;заголовка к&nbsp;публикации</h3>
-        <div class="switch" role="group" aria-label="От заголовка к публикации" hidden>
+        <h3 class="case-sh">Теги и&nbsp;упоминания</h3>
+        <div class="switch" role="group" aria-label="Теги и упоминания" hidden>
           <button type="button" aria-pressed="false">До</button>
           <button type="button" aria-pressed="false">После</button>
           <button type="button" data-pair aria-pressed="true">Сравнить</button>
@@ -291,7 +291,7 @@
                  alt="В новой форме под редактором — теги со счётчиком 0/5, затем упоминания коллег. Внизу — кнопки создания вопроса и отмены."
                  width="892" height="620" loading="lazy" decoding="async">
           </figure>
-          <p class="change-caption">Теперь теги стоят перед упоминаниями. Счётчик 0/5&nbsp;показывает, что&nbsp;можно добавить до&nbsp;пяти тегов. Под&nbsp;полем упоминаний видно, кто получит уведомление.</p>
+          <p class="change-caption">Я&nbsp;поменял поля местами. У&nbsp;тегов появился счётчик 0/5, а&nbsp;под&nbsp;упоминаниями&nbsp;— подсказка о&nbsp;том, кто получит уведомление.</p>
         </div>
       </div>
       <details class="notes"><summary>Что&nbsp;изменилось</summary>
@@ -303,35 +303,35 @@
     </section>
 
     <section class="case-section context" id="problem">
-      <h3 class="case-sh">Что&nbsp;мешало найти эксперта</h3>
+      <h3 class="case-sh">Кому задать вопрос</h3>
       <div class="thread-copy">
-        <p class="case-prose" lang="ru">В&nbsp;старой версии было мало способов следить за&nbsp;темами. В&nbsp;редизайне я&nbsp;хотел показать, к&nbsp;кому обратиться с&nbsp;вопросом.</p>
-      <p class="case-prose" lang="ru">Теги нельзя было редактировать, объединять и&nbsp;сортировать.</p>
+        <p class="case-prose" lang="ru">По&nbsp;тегу Django можно было найти вопросы о&nbsp;фреймворке. Я&nbsp;хотел, чтобы разработчик мог там же&nbsp;найти коллегу, к&nbsp;которому стоит обратиться за&nbsp;помощью.</p>
+      <p class="case-prose" lang="ru">Так в&nbsp;карточке тега появился список экспертов. В&nbsp;каталог я&nbsp;добавил сортировку, редактирование и&nbsp;объединение тегов.</p>
       </div>
     </section>
 
     <section class="case-section research" id="jtbd">
-      <h3 class="case-sh">Задачи пользователя</h3>
+      <h3 class="case-sh">Задачи разработчиков</h3>
       <dl class="case-pairs" lang="ru">
         <div>
           <dt>Найти готовый ответ</dt>
-          <dd>Сначала разработчик ищет похожий вопрос. Если ответа нет, задаёт свой.</dd>
+          <dd>Проверить, не&nbsp;разбирал ли&nbsp;уже кто-то похожую задачу. Если нет, задать свой вопрос.</dd>
         </div>
         <div>
           <dt>Поделиться решением</dt>
-          <dd>В&nbsp;ответе коллега может показать, как&nbsp;решил похожую задачу. Рядом с&nbsp;его именем видны роль и&nbsp;репутация.</dd>
+          <dd>Описать, что&nbsp;сработало в&nbsp;похожей ситуации и&nbsp;при&nbsp;каких условиях.</dd>
         </div>
         <div>
-          <dt>Оценить ответ</dt>
-          <dd>Разработчик может сверить роль автора, репутацию и&nbsp;оценки коллег.</dd>
+          <dt>Выбрать ответ</dt>
+          <dd>Сравнить оценки ответов и&nbsp;репутацию их&nbsp;авторов.</dd>
         </div>
         <div>
-          <dt>Обсудить решение с&nbsp;коллегами</dt>
-          <dd>В&nbsp;комментариях можно уточнить детали и&nbsp;сравнить подходы коллег.</dd>
+          <dt>Уточнить детали</dt>
+          <dd>Спросить автора в&nbsp;комментариях, подойдёт ли&nbsp;его решение для&nbsp;другой задачи.</dd>
         </div>
         <div>
-          <dt>Собрать примеры работы к&nbsp;ревью</dt>
-          <dd>На&nbsp;ревью можно показать ответы, в&nbsp;которых разработчик помог коллегам.</dd>
+          <dt>Подготовиться к&nbsp;ревью</dt>
+          <dd>Собрать ссылки на&nbsp;ответы, которые помогли коллегам.</dd>
         </div>
       </dl>
     </section>
@@ -341,19 +341,19 @@
       <dl class="case-pairs" lang="ru">
         <div>
           <dt>Поиск</dt>
-          <dd>Если добавить фильтры и&nbsp;сортировку по&nbsp;дате или числу голосов, разработчики могут чаще возвращаться на&nbsp;платформу.</dd>
+          <dd>Будут ли&nbsp;разработчики чаще возвращаться в&nbsp;сервис, если добавить фильтры и&nbsp;сортировку по&nbsp;дате или числу голосов?</dd>
         </div>
         <div>
-          <dt>Признание</dt>
-          <dd>Если за&nbsp;ответы давать бейджи, теги, баллы рейтинга или деньги, участники могут отвечать чаще.</dd>
+          <dt>Награды за&nbsp;ответы</dt>
+          <dd>Повлияют ли&nbsp;награды на&nbsp;то, как&nbsp;часто коллеги отвечают на&nbsp;вопросы? Среди вариантов были бейджи, теги, баллы рейтинга и&nbsp;деньги.</dd>
         </div>
         <div>
-          <dt>«Надёжный источник»</dt>
-          <dd>Если показать роль автора, голоса и&nbsp;метки «Лучший ответ» и&nbsp;«Сотрудник сервиса», разработчикам может быть проще выбрать ответ.</dd>
+          <dt>Доверие к&nbsp;ответу</dt>
+          <dd>Как&nbsp;роль автора, голоса коллег и&nbsp;метки «Лучший ответ» и&nbsp;«Сотрудник сервиса» влияют на&nbsp;выбор решения?</dd>
         </div>
         <div>
-          <dt>Первые шаги</dt>
-          <dd>Если при&nbsp;знакомстве с&nbsp;платформой объяснить рейтинг и&nbsp;показать подсказки, новички могут быстрее освоиться.</dd>
+          <dt>Первый вопрос</dt>
+          <dd>Помогут ли&nbsp;подсказки и&nbsp;объяснение рейтинга новичку задать первый вопрос?</dd>
         </div>
       </dl>
     </section>
@@ -369,11 +369,11 @@
                alt="На доске — задачи, ограничения, примеры других сервисов и четыре сценария работы с тегами."
                width="722" height="1440" loading="lazy" decoding="async">
         </picture>
-        <figcaption class="case-caption" lang="ru">На&nbsp;доске я&nbsp;собрал проблемы, задачи и&nbsp;примеры других сервисов. Для&nbsp;тегов разобрал четыре сценария&nbsp;— создание, редактирование, объединение и&nbsp;удаление.</figcaption>
+        <figcaption class="case-caption" lang="ru">На&nbsp;доске я&nbsp;собрал примеры из&nbsp;других сервисов и&nbsp;разобрал, какие действия с&nbsp;тегами нужны в&nbsp;Яндексе.</figcaption>
       </figure>
     </section>
 
-    <p class="case-note mono">В&nbsp;кейсе показана версия для&nbsp;компьютера. Мобильную версию спроектировали с&nbsp;нуля.</p>
+    <p class="case-note mono">Здесь показана версия для&nbsp;компьютера. Мобильную версию проектировали с&nbsp;нуля.</p>
 
     <nav class="case-next" aria-label="Другие работы">
       <a class="case-next-item" href="../awardme/">
