@@ -1343,40 +1343,25 @@ html.vt .tagline .line { animation: none; opacity: 1; transform: none; }
   .lang-switch a:hover { color: var(--theme-accent); }
 }
 
-/* About uses a short standfirst and direct links to the work. */
 .statement {
   margin-block: auto;
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 48px;
-  align-items: start;
+  justify-items: start;
+  gap: 24px;
 }
-.profile-intro, .profile-copy, .profile-copy section { display: grid; justify-items: start; }
-.profile-intro { gap: 24px; }
-.profile-copy { gap: 48px; }
-.profile-copy section { gap: 12px; }
-.profile-copy h3 {
-  margin: 0;
-  font-size: clamp(1.75rem, 2.8vw, 2.5rem);
-  font-weight: 400;
-  line-height: 1.05;
-  letter-spacing: -.035em;
-}
-.statement .profile-intro p { max-width: 30ch; font-size: 1.125rem; }
 .statement h2 {
   margin: 0;
+  max-width: 20ch;
   font-size: var(--text-subheading-size);
   font-weight: 400;
   letter-spacing: -.04em;
   line-height: var(--text-subheading-leading);
   text-wrap: balance;
 }
-.statement p { margin: 0; max-width: 42ch; font-size: var(--text-deck-size); line-height: 1.35; }
-.statement p a { text-decoration: underline; text-underline-offset: .15em; }
+.statement p { margin: 0; font-size: 1.125rem; line-height: 1.35; text-wrap: balance; }
 @media (max-width: 700px) {
-  .statement { grid-template-columns: minmax(0, 1fr); }
+  .statement { gap: 16px; }
   .statement h2 { font-size: var(--text-heading-size); }
-  .profile-intro { gap: 16px; }
 }
 
 .identity {
