@@ -36,7 +36,8 @@
     }
     buttons.forEach(button => button.addEventListener('click', event => select(button, event.detail > 0)));
     reduced.addEventListener('change', () => animation?.cancel());
-    select(buttons[0], false);
+    const mobile = matchMedia('(max-width: 700px)').matches;
+    select((mobile && group.querySelector('[data-mobile-default]')) || buttons[0], false);
     group.hidden = false;
   });
 })();

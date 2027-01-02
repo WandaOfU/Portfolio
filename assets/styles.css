@@ -866,6 +866,7 @@ html.vt .tagline .line { animation: none; opacity: 1; transform: none; }
     align-self: start;
   }
   .index-preview .index-shots { margin: 0; --crop: 10 / 11; }
+  .index-preview .cloud-chip :is(img, video) { object-fit: contain; background: #000; }
   .index-preview .index-caption {
     display: flex;
     align-items: center;

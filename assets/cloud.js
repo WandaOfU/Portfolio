@@ -7,6 +7,183 @@
     [...group.children].forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
   }
 
+  // Only the early concept has a complete page in Figma.
+  const reader = document.querySelector('.home-reader');
+  const toolbar = reader.querySelector('.home-toolbar');
+  const expand = toolbar.querySelector('button');
+  const rest = reader.querySelector('#home-rest');
+  const versions = document.querySelector('#homepage .switch');
+  const early = versions.children[1];
+  function showPage(open) {
+    if (open) early.click();
+    rest.hidden = !open;
+    expand.setAttribute('aria-expanded', String(open));
+    expand.textContent = open ? expand.dataset.less : expand.dataset.more;
+  }
+  showPage(false);
+  toolbar.hidden = false;
+  expand.addEventListener('click', () => showPage(rest.hidden));
+  versions.addEventListener('click', () => {
+    if (early.getAttribute('aria-pressed') !== 'true') showPage(false);
+  });
+
+  const slider = reader.querySelector('input[type="range"]');
+  slider.addEventListener('input', () => {
+    slider.parentElement.style.setProperty('--divide', slider.value + '%');
+  });
+
+  // Preserve the zoom button around the mockup. Sign-up is a separate control.
+  const webinar = document.querySelector('#webinar');
+  const states = webinar.querySelector('.switch');
+  const signup = webinar.querySelector('.webinar-action');
+  const reset = webinar.querySelector('.webinar-reset');
+  const confirmation = webinar.querySelectorAll('figure')[1];
+  let reveal;
+  // Fetch the second frame only when the reader approaches the demo.
+  if ('IntersectionObserver' in window) {
+    const nearWebinar = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      confirmation.querySelector('img').loading = 'eager';
+      nearWebinar.disconnect();
+    }, {rootMargin: '320px'});
+    nearWebinar.observe(webinar);
+  }
+  function showConfirmation() {
+    if (!canMove()) return;
+    const inset = matchMedia('(max-width: 700px)').matches ? '69% 0 0' : '67% 49% 9% 0';
+    // Animate only the area that changes, leaving the speaker and artwork fixed.
+    const frame = confirmation.querySelector('.zoom');
+    if (!frame) return;
+    const previous = signup.parentElement.querySelector('picture').cloneNode(true);
+    previous.setAttribute('aria-hidden', 'true');
+    previous.className = 'webinar-previous';
+    frame.append(previous);
+    reveal = previous.animate([{clipPath: 'inset(' + inset + ')'}, {clipPath: 'inset(100% 0 0)', opacity: 0}],
+      {duration: 420, easing: spring});
+    reveal.onfinish = reveal.oncancel = () => previous.remove();
+  }
+  states.addEventListener('click', event => {
+    reveal?.cancel();
+    if (event.target === states.children[1]) showConfirmation();
+  });
+  reduced.addEventListener('change', () => reveal?.cancel());
+  signup.addEventListener('click', () => {
+    states.children[1].click();
+    reset.focus({preventScroll: true});
+  });
+  reset.addEventListener('click', () => {
+    states.children[0].click();
+    signup.focus({preventScroll: true});
+  });
+  signup.hidden = reset.hidden = webinar.querySelector('.webinar-hint').hidden = false;
+
+  // Search and navigation share the same local destinations.
+  const demo = document.querySelector('.nav-example');
+  const triggers = [...demo.querySelectorAll('button[aria-controls]')];
+  const search = demo.querySelector('#demo-search');
+  const input = search.querySelector('input');
+  const list = search.querySelector('.demo-results');
+  const count = search.querySelector('[role="status"]');
+  const entries = [...demo.querySelectorAll('.demo-menu a')];
+  const ru = document.documentElement.lang === 'ru';
+  const normalise = text => text.toLowerCase().replace(/ё/g, 'е').trim();
+  const suggestions = search.querySelector('.demo-suggestions');
+  const defaults = [...suggestions.children];
+  for (const trigger of triggers.slice(0, -1)) {
+    const title = document.createElement('p');
+    title.className = 'demo-title';
+    title.textContent = trigger.textContent;
+    document.getElementById(trigger.getAttribute('aria-controls')).prepend(title);
+  }
+  const pages = entries.map(link => ({
+    link,
+    title: link.querySelector('span').textContent,
+    terms: normalise(link.querySelector('span').textContent + ' ' + link.querySelector('small').textContent)
+  }));
+  let active;
+  function filter() {
+    const query = normalise(input.value);
+    const words = query.split(/\s+/);
+    const hits = pages.filter(page => words.every(word => page.terms.includes(word)))
+      .sort((a, b) => Number(normalise(b.title).startsWith(query)) - Number(normalise(a.title).startsWith(query)));
+    const choices = query ? hits.filter(hit => normalise(hit.title) !== query).slice(0, 3).map(hit => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = hit.title;
+      return button;
+    }) : defaults;
+    for (const choice of choices) {
+      if (!choice.querySelector('svg')) choice.prepend(search.querySelector('.demo-query svg').cloneNode(true));
+    }
+    suggestions.replaceChildren(...choices);
+    suggestions.hidden = choices.length === 0;
+    list.replaceChildren(...(query ? hits : hits.slice(0, 3)).map(hit => hit.link.cloneNode(true)));
+    count.textContent = !query ? (ru ? 'Разделы кейса' : 'Case sections')
+      : !hits.length ? (ru ? 'Ничего не найдено. Попробуй «Блог» или «Вебинар».' : 'No matches. Try “Blog” or “Webinar”.')
+      : (ru ? 'Результаты поиска · ' : 'Search results · ') + hits.length;
+  }
+  function display(trigger) {
+    active = trigger;
+    for (const button of triggers) {
+      const panel = document.getElementById(button.getAttribute('aria-controls'));
+      const open = button === active;
+      button.setAttribute('aria-expanded', String(open));
+      panel.hidden = !open;
+      if (open && canMove()) panel.animate(
+        [{clipPath: 'inset(0 0 100%)'}, {clipPath: 'inset(0)'}],
+        {duration: 260, easing: spring});
+    }
+    if (!search.hidden) {
+      input.value = '';
+      filter();
+      input.focus({preventScroll: true});
+    }
+  }
+  function closeDemo() {
+    const last = active;
+    display(null);
+    last?.focus({preventScroll: true});
+  }
+  triggers.forEach(button => button.addEventListener('click', () => {
+    display(active === button ? null : button);
+  }));
+  search.querySelector('.demo-query button').addEventListener('click', closeDemo);
+  suggestions.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    input.value = button.textContent;
+    filter();
+    input.focus({preventScroll: true});
+  });
+  input.addEventListener('input', filter);
+  demo.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && active) {
+      event.preventDefault();
+      closeDemo();
+    } else if (event.target.closest('.demo-results') && ['ArrowDown', 'ArrowUp'].includes(event.key)) {
+      event.preventDefault();
+      const link = event.target.closest('a');
+      const next = event.key === 'ArrowDown' ? link.nextElementSibling : link.previousElementSibling || input;
+      next?.focus();
+    } else if (event.target === input && !event.isComposing) {
+      if (event.key === 'Enter') list.querySelector('a')?.click();
+      if (event.key === 'ArrowDown') {
+        event.preventDefault();
+        list.querySelector('a')?.focus();
+      }
+    }
+  });
+  demo.addEventListener('click', event => {
+    if (event.target.closest('a')) display(null);
+  });
+  document.addEventListener('pointerdown', event => {
+    if (active && !demo.contains(event.target)) display(null);
+  });
+  demo.addEventListener('focusout', event => {
+    if (event.relatedTarget && !demo.contains(event.relatedTarget)) display(null);
+  });
+  demo.hidden = false;
+
   // A finite illustration of the specification. All five sentences are
   // present from the start, even without JavaScript or during printing.
   const recap = document.querySelector('.recap');
