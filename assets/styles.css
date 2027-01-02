@@ -1358,7 +1358,6 @@ html.vt .tagline .line { animation: none; opacity: 1; transform: none; }
   line-height: var(--text-subheading-leading);
   text-wrap: balance;
 }
-.statement p { margin: 0; font-size: 1.125rem; line-height: 1.35; text-wrap: balance; }
 @media (max-width: 700px) {
   .statement { gap: 16px; }
   .statement h2 { font-size: var(--text-heading-size); }
