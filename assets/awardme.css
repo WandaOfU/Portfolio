@@ -9,7 +9,9 @@
 .award #profile .award-views { max-width: 1010px; }
 .award .switch { row-gap: 4px; }
 .award .versions { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
-.award .version .mono { margin-right: 8px; color: var(--theme-text); }
+.award .version > .mono { color: var(--theme-muted); font-size: var(--text-caption-size); }
+.award .verification-replay { background: none; border: 0; border-radius: 0; padding: 0; cursor: pointer; color: var(--theme-text); font-family: inherit; }
+.award .verification-replay[hidden] { display: none; }
 @media screen and (width > 700px) {
   .award .paired .versions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -80,14 +82,31 @@
     justify-self: end;
   }
   @media (prefers-reduced-motion: no-preference) {
-    .award .framed .version picture { transition: padding-top .45s var(--ease-spring); }
-    .award .framed .version img {
+    .award .rescaling .version picture { transition: padding-top .45s var(--ease-spring); }
+    .award .rescaling .version img {
       transition: opacity .25s, transform .45s var(--ease-spring), clip-path .45s var(--ease-spring);
     }
   }
 }
 @media print {
-  .award .study-controls, .award .switch, .award-motion { display: none; }
+  .award .study-controls, .award .switch, .award .verification-replay, .award-motion { display: none; }
   .award-views .zoom { height: auto !important; }
   .award-views .case-shot { break-inside: avoid; }
+}
+
+/* The emblem is already in the public badge export. Reuse it at print scale. */
+@media screen and (min-width: 701px) {
+  .award #verification .chapter-copy h3.case-sh { grid-row: 1 / span 3; }
+  .award .verification-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 466px));
+    justify-content: center;
+    gap: 24px;
+  }
+  .award .verification-pair::before {
+    content: "";
+    width: 100%;
+    aspect-ratio: 464 / 518;
+    background: url("cases/awardme-badge-2x.webp") 16.9% 9% / 440% auto no-repeat;
+  }
 }

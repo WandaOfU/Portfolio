@@ -51,6 +51,7 @@
 <link rel="stylesheet" href="../../../assets/styles.css">
 <link rel="stylesheet" href="../../../assets/feature.css">
 <link rel="stylesheet" href="../../../assets/cloud.css">
+<link rel="stylesheet" href="../../../assets/studies.css">
 </head>
 <body>
 <div class="shell" id="view-case">
@@ -85,7 +86,7 @@
         </span>
         <div class="cover-text">
           <p class="case-prose">Для&nbsp;блога Cloud.ru я&nbsp;спроектировал блок с&nbsp;пересказом статей от&nbsp;GigaChat. В&nbsp;спецификации для&nbsp;разработчиков указал, в&nbsp;каком темпе выводить текст и&nbsp;когда показывать кнопки оценки.</p>
-          <a class="jump link-hover" href="#blog">Посмотреть анимацию<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 2v15m-7-7 7 7 7-7"/></svg></a>
+          <a class="jump link-hover" href="#blog" data-play="Посмотреть анимацию">Прочитать пересказ<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 2v15m-7-7 7 7 7-7"/></svg></a>
         </div>
         <div class="case-shot">
           <picture>
@@ -110,22 +111,22 @@
 
     <nav class="case-toc mono" aria-label="Разделы кейса">
       <a href="#blog" class="link-hover">ИИ-пересказ</a>
+      <a href="#article" class="link-hover">Статья</a>
       <a href="#subscription" class="link-hover">Подписка</a>
       <a href="#popular" class="link-hover">Популярные новости</a>
       <a href="#events" class="link-hover">Календарь</a>
       <a href="#event-page" class="link-hover">Событие</a>
       <a href="#awards" class="link-hover">Награды</a>
-      <a href="#blocks" class="link-hover">Карусели</a>
-      <a href="#hero" class="link-hover">Обложки</a>
+      <a href="#blocks" class="link-hover">Компоненты</a>
     </nav>
 
     <section class="case-section chapter split" id="blog">
       <div class="chapter-copy">
-        <h3 class="case-sh">Посмотреть пересказ</h3>
-        <p class="case-prose">Когда читатель раскрывает пересказ, он&nbsp;две секунды видит полосы загрузки. Затем каждые <span class="duration">700 мс</span> появляется новое предложение. Как&nbsp;только виден весь текст, под&nbsp;ним появляются кнопки оценки.</p>
+        <h3 class="case-sh">Как&nbsp;появляется пересказ</h3>
+        <p class="case-prose">Первые две секунды видны полосы загрузки. Затем текст появляется по&nbsp;предложению каждые <span class="duration">700 мс</span>. После пятого предложения я&nbsp;показываю кнопки оценки. Если свернуть пересказ на&nbsp;середине и&nbsp;открыть снова, он&nbsp;начнётся сначала.</p>
         <div class="switch" role="group" aria-label="Состояние пересказа" hidden>
           <button type="button" aria-pressed="false">Свёрнуто</button>
-          <button type="button" aria-pressed="false">Показать по&nbsp;шагам</button>
+          <button type="button" aria-pressed="false">Повторить</button>
           <button type="button" aria-pressed="true">Готово</button>
         </div>
       </div>
@@ -143,30 +144,40 @@
               <div class="recap-rating">Оцените пересказ, составленный нейросетью<img src="../../../assets/cases/cru-giga-vote.png" srcset="../../../assets/cases/cru-giga-vote.png 1x, ../../../assets/cases/cru-giga-vote-2x.webp 2x" width="72" height="24" alt=""></div>
             </div>
           </div>
-          <figcaption class="case-caption">Градиент проходит по&nbsp;логотипу и&nbsp;заголовку за&nbsp;три секунды. Через две секунды анимация повторяется.</figcaption>
+          <figcaption class="case-caption">Я&nbsp;привязал градиент к&nbsp;ширине всего блока, чтобы он&nbsp;шёл по&nbsp;логотипу и&nbsp;заголовку одной волной. На&nbsp;один проход отвёл три секунды, на&nbsp;паузу&nbsp;— две.</figcaption>
         </figure>
-        <details class="notes">
-          <summary>Макет статьи</summary>
-          <figure class="case-shot">
-            <picture>
-              <source type="image/webp" srcset="../../../assets/cases/cru-blog-article-720.webp 720w, ../../../assets/cases/cru-blog-article-1440.webp 1440w, ../../../assets/cases/cru-blog-article-2x.webp 2880w" sizes="(max-width: 1168px) 100vw, 1120px">
-              <img src="../../../assets/cases/cru-blog-article-1440.jpg"
-                   srcset="../../../assets/cases/cru-blog-article-720.jpg 720w, ../../../assets/cases/cru-blog-article-1440.jpg 1440w"
-                   sizes="(max-width: 1168px) 100vw, 1120px"
-                   alt="Пересказ свёрнут под вступлением к статье. Ниже — иллюстрация, сведения об авторе, ссылки на сервисы и оглавление."
-                   width="1440" height="2560" loading="lazy" decoding="async">
-            </picture>
-            <figcaption class="case-caption">Пересказ открывается между вступлением и&nbsp;иллюстрацией. Ссылки на&nbsp;сервисы из&nbsp;статьи&nbsp;— под&nbsp;именем автора.</figcaption>
-          </figure>
-        </details>
       </div>
     </section>
 
-    <section class="case-section chapter reverse" id="subscription">
+    <section data-lens class="case-section chapter wide" id="article">
+      <div class="chapter-copy">
+        <h3 class="case-sh">Как&nbsp;устроена статья</h3>
+        <p class="case-prose">Я&nbsp;поставил пересказ между вступлением и&nbsp;обложкой. Под&nbsp;иллюстрацией собрал имя автора, время чтения и&nbsp;ссылки на&nbsp;сервисы. По&nbsp;оглавлению можно перейти сразу к&nbsp;инструкции.</p>
+        <div class="switch" hidden role="group" aria-label="Как устроена статья">
+          <button type="button" data-crop=".19 .056 .62 .153">Заголовок</button>
+          <button type="button" data-crop=".222 .212 .556 .137">Обложка</button>
+          <button type="button" data-crop=".19 .445 .62 .153">Оглавление</button>
+          <button type="button" data-crop=".19 .762 .62 .153">Текст</button>
+        </div>
+      </div>
+      <figure class="case-shot">
+        <picture>
+          <source type="image/webp" srcset="../../../assets/cases/cru-blog-article-720.webp 720w, ../../../assets/cases/cru-blog-article-1440.webp 1440w, ../../../assets/cases/cru-blog-article-2x.webp 2880w" sizes="(max-width: 700px) 180vw, 1440px">
+          <img src="../../../assets/cases/cru-blog-article-1440.jpg"
+               srcset="../../../assets/cases/cru-blog-article-720.jpg 720w, ../../../assets/cases/cru-blog-article-1440.jpg 1440w"
+               sizes="(max-width: 1168px) 100vw, 1120px"
+               alt="Пересказ свёрнут под вступлением к статье. Ниже — иллюстрация, сведения об авторе, ссылки на сервисы и оглавление."
+               width="1440" height="2560" loading="lazy" decoding="async">
+        </picture>
+        <figcaption class="case-caption">Открой фрагмент, чтобы увидеть статью целиком.</figcaption>
+      </figure>
+    </section>
+
+    <section class="case-section chapter split" id="subscription">
       <div class="chapter-copy">
         <h3 class="case-sh">Когда предлагать подписку</h3>
-        <p class="case-prose">Ссылки на&nbsp;ВКонтакте и&nbsp;Telegram я&nbsp;поставил рядом с&nbsp;четвёртой статьёй. Форма подписки на&nbsp;рассылку появляется позже, под&nbsp;девятой.</p>
-        <div class="switch" role="group" aria-label="Число статей на странице" hidden>
+        <p class="case-prose">Для&nbsp;коротких подборок я&nbsp;задал два порога. Если статей меньше четырёх, в&nbsp;ленте только карточки. С&nbsp;четвёртой появляются ссылки на&nbsp;ВКонтакте и&nbsp;Telegram, с&nbsp;девятой&nbsp;— ещё и&nbsp;подписка на&nbsp;рассылку.</p>
+        <div class="switch article-count" data-label="Статей в каталоге" role="group" aria-label="Число статей на странице" hidden>
           <button type="button" aria-pressed="false">2</button>
           <button type="button" aria-pressed="true">4</button>
           <button type="button" aria-pressed="false">8</button>
@@ -207,6 +218,7 @@
           <button type="button" aria-pressed="true">1440 px</button>
           <button type="button" aria-pressed="false">768 px</button>
           <button type="button" aria-pressed="false">360 px</button>
+          <button type="button" data-pair aria-pressed="false">Сравнить</button>
         </div>
       </div>
       <div class="cloud-study">
@@ -238,28 +250,50 @@
                    alt="На компьютере популярные новости справа от статей. На планшете и телефоне они встроены в ленту. На телефоне статьи идут по одной."
                    width="1600" height="3605" loading="lazy" decoding="async">
             </picture>
-            <figcaption class="case-caption">На&nbsp;компьютере и&nbsp;планшете&nbsp;— по&nbsp;две карточки в&nbsp;ряд, на&nbsp;телефоне&nbsp;— по&nbsp;одной</figcaption>
+            <figcaption class="case-caption">На&nbsp;компьютере и&nbsp;планшете&nbsp;— по&nbsp;две карточки в&nbsp;ряд, на&nbsp;телефоне&nbsp;— по&nbsp;одной.</figcaption>
           </figure>
         </details>
       </div>
     </section>
 
-    <section class="case-section chapter reverse" id="events">
+    <section class="case-section chapter reverse" id="events" data-study>
       <div class="chapter-copy">
         <h3 class="case-sh">Календарь мероприятий</h3>
-        <p class="case-prose">В&nbsp;начале календаря можно записаться на&nbsp;ближайшие мероприятия или подписаться на&nbsp;анонсы. В&nbsp;архиве есть фильтры по&nbsp;сервису и&nbsp;наличию записи.</p>
+        <p class="case-prose">В&nbsp;начале календаря я&nbsp;оставил ближайшие события. Дальше идёт подписка на&nbsp;анонсы, а&nbsp;за&nbsp;ней архив. В&nbsp;нём можно выбрать сервис и&nbsp;найти события с&nbsp;записью.</p>
+        <div class="switch" hidden role="group" aria-label="Календарь мероприятий">
+          <button type="button">Десктоп</button>
+          <button type="button">Планшет</button>
+          <button type="button">Телефон</button>
+        </div>
       </div>
-      <figure class="case-shot">
-        <picture>
-          <source type="image/webp" srcset="../../../assets/cases/cru-events-responsive-900.webp 371w, ../../../assets/cases/cru-events-responsive-1800.webp 742w, ../../../assets/cases/cru-events-responsive-2x.webp 1860w" sizes="(max-width: 1168px) 100vw, 1120px">
-          <img src="../../../assets/cases/cru-events-responsive-900.jpg"
-               srcset="../../../assets/cases/cru-events-responsive-900.jpg 371w, ../../../assets/cases/cru-events-responsive-1800.jpg 742w"
-               sizes="(max-width: 1168px) 100vw, 1120px"
-               alt="В календаре три колонки на компьютере, две на планшете и одна на телефоне. Подписка отделяет будущие события от прошедших."
-               width="742" height="1800" loading="lazy" decoding="async">
-        </picture>
-        <figcaption class="case-caption">На&nbsp;компьютере в&nbsp;ряду три карточки, на&nbsp;планшете&nbsp;— две, на&nbsp;телефоне&nbsp;— одна. Подписка всегда занимает всю ширину.</figcaption>
-      </figure>
+      <div class="study-stack">
+        <figure class="case-shot" data-panel>
+          <img src="../../../assets/cases/cru-calendar-desktop.webp" width="2880" height="1416" loading="lazy" decoding="async" alt="Календарь мероприятий — Десктоп">
+          <figcaption class="case-caption">Три мероприятия в&nbsp;ряд. На&nbsp;третье регистрация закрыта.</figcaption>
+        </figure>
+        <figure class="case-shot" data-panel>
+          <img src="../../../assets/cases/cru-calendar-tablet.webp" width="1536" height="1328" loading="lazy" decoding="async" alt="Календарь мероприятий — Планшет">
+          <figcaption class="case-caption">На&nbsp;планшете в&nbsp;ряд помещаются две карточки.</figcaption>
+        </figure>
+        <figure class="case-shot device" data-panel>
+          <img src="../../../assets/cases/cru-calendar-mobile.webp" width="800" height="3304" loading="lazy" decoding="async" alt="Календарь мероприятий — Телефон">
+          <figcaption class="case-caption">На&nbsp;телефоне у&nbsp;каждого события своя строка.</figcaption>
+        </figure>
+        <details class="notes">
+          <summary>Календарь целиком</summary>
+          <figure class="case-shot">
+            <picture>
+              <source type="image/webp" srcset="../../../assets/cases/cru-events-responsive-900.webp 371w, ../../../assets/cases/cru-events-responsive-1800.webp 742w, ../../../assets/cases/cru-events-responsive-2x.webp 1860w" sizes="(max-width: 700px) 100vw, 760px">
+              <img src="../../../assets/cases/cru-events-responsive-900.jpg"
+                   srcset="../../../assets/cases/cru-events-responsive-900.jpg 371w, ../../../assets/cases/cru-events-responsive-1800.jpg 742w"
+                   sizes="(max-width: 1168px) 100vw, 1120px"
+                   alt="В календаре три колонки на компьютере, две на планшете и одна на телефоне. Подписка отделяет будущие события от прошедших."
+                   width="742" height="1800" loading="lazy" decoding="async">
+            </picture>
+            <figcaption class="case-caption">На&nbsp;компьютере в&nbsp;ряду три карточки, на&nbsp;планшете&nbsp;— две, на&nbsp;телефоне&nbsp;— одна. Подписка всегда занимает всю ширину.</figcaption>
+          </figure>
+        </details>
+      </div>
     </section>
 
     <section class="case-section chapter wide" id="event-page">
@@ -270,6 +304,7 @@
           <button type="button" aria-pressed="true">Десктоп</button>
           <button type="button" aria-pressed="false">Планшет</button>
           <button type="button" aria-pressed="false">Телефон</button>
+          <button type="button" data-pair aria-pressed="false">Сравнить</button>
         </div>
       </div>
       <div class="cloud-study">
@@ -338,52 +373,76 @@
       </div>
     </section>
 
-    <section class="case-section chapter reverse" id="blocks">
+    <section class="case-section chapter reverse" id="blocks" data-study>
       <div class="chapter-copy">
         <h3 class="case-sh">Карусели</h3>
-        <p class="case-prose">Для&nbsp;каждого размера экрана я&nbsp;указал, сколько карточек видно в&nbsp;карусели, как&nbsp;работают стрелки и&nbsp;какой индикатор активен.</p>
+        <p class="case-prose">Я&nbsp;использовал одну карусель для&nbsp;мероприятий, статей и&nbsp;курсов. Дата и&nbsp;кнопка меняются вместе с&nbsp;содержимым карточки. Стрелки и&nbsp;индикатор страницы остаются на&nbsp;месте.</p>
+        <div class="switch" hidden role="group" aria-label="Карусели">
+          <button type="button">События</button>
+          <button type="button">Статьи</button>
+          <button type="button">Курсы</button>
+        </div>
       </div>
-      <figure class="case-shot">
-        <picture>
-          <source type="image/webp" srcset="../../../assets/cases/cru-carousels-900.webp 724w, ../../../assets/cases/cru-carousels-1800.webp 1448w, ../../../assets/cases/cru-carousels-2x.webp 2896w" sizes="(max-width: 1168px) 100vw, 1120px">
-          <img src="../../../assets/cases/cru-carousels-900.jpg"
-               srcset="../../../assets/cases/cru-carousels-900.jpg 724w, ../../../assets/cases/cru-carousels-1800.jpg 1448w"
-               sizes="(max-width: 1168px) 100vw, 1120px"
-               alt="Спецификация каруселей Cloud.ru показывает число и вид карточек на разных экранах."
-               width="1448" height="1800" loading="lazy" decoding="async">
-        </picture>
-        <figcaption class="case-caption">Варианты карусели для&nbsp;разных экранов</figcaption>
-      </figure>
+      <div class="study-stack">
+        <figure class="case-shot" data-panel>
+          <img src="../../../assets/cases/cru-carousel-events.webp" width="2880" height="1496" loading="lazy" decoding="async" alt="Карусели — События">
+          <figcaption class="case-caption">У&nbsp;мероприятия видны дата и&nbsp;статус регистрации.</figcaption>
+        </figure>
+        <figure class="case-shot" data-panel>
+          <img src="../../../assets/cases/cru-carousel-articles.webp" width="2880" height="1496" loading="lazy" decoding="async" alt="Карусели — Статьи">
+          <figcaption class="case-caption">Над&nbsp;заголовком статьи стоят тема и&nbsp;дата публикации.</figcaption>
+        </figure>
+        <figure class="case-shot" data-panel>
+          <img src="../../../assets/cases/cru-carousel-courses.webp" width="2880" height="1496" loading="lazy" decoding="async" alt="Карусели — Курсы">
+          <figcaption class="case-caption">На&nbsp;карточке курса указана длительность.</figcaption>
+        </figure>
+        <details class="notes">
+          <summary>Все размеры карусели</summary>
+          <figure class="case-shot">
+            <picture>
+              <source type="image/webp" srcset="../../../assets/cases/cru-carousels-900.webp 724w, ../../../assets/cases/cru-carousels-1800.webp 1448w, ../../../assets/cases/cru-carousels-2x.webp 2896w" sizes="(max-width: 700px) 100vw, 760px">
+              <img src="../../../assets/cases/cru-carousels-900.jpg"
+                   srcset="../../../assets/cases/cru-carousels-900.jpg 724w, ../../../assets/cases/cru-carousels-1800.jpg 1448w"
+                   sizes="(max-width: 1168px) 100vw, 1120px"
+                   alt="Спецификация каруселей Cloud.ru показывает число и вид карточек на разных экранах."
+                   width="1448" height="1800" loading="lazy" decoding="async">
+            </picture>
+            <figcaption class="case-caption">Варианты карусели для&nbsp;разных экранов.</figcaption>
+          </figure>
+        </details>
+      </div>
     </section>
 
-    <section class="case-section chapter wide" id="hero">
+    <section class="case-section chapter wide" id="hero" data-study>
       <div class="chapter-copy">
         <h3 class="case-sh">Обложки разделов</h3>
-        <p class="case-prose">Обложки менялись каждый квартал вместе с&nbsp;рекламной кампанией. Высота обложки и&nbsp;место для&nbsp;заголовка оставались прежними.</p>
+        <p class="case-prose">В&nbsp;шаблоне обложки я&nbsp;отвёл левую часть под&nbsp;заголовок и&nbsp;кнопки, правую под&nbsp;иллюстрацию. Когда менялась рекламная кампания, для&nbsp;новой графики уже было место.</p>
+        <div class="switch" hidden role="group" aria-label="Обложки разделов">
+          <button type="button">Пример</button>
+          <button type="button">Компонент</button>
+        </div>
       </div>
-      <figure class="case-shot">
-        <picture>
-          <source type="image/webp" srcset="../../../assets/cases/cru-hero-900.webp 900w, ../../../assets/cases/cru-hero-1800.webp 1800w, ../../../assets/cases/cru-hero-2x.webp 2880w" sizes="(max-width: 1168px) 100vw, 1120px">
-          <img src="../../../assets/cases/cru-hero-900.jpg"
-               srcset="../../../assets/cases/cru-hero-900.jpg 900w, ../../../assets/cases/cru-hero-1800.jpg 1800w"
-               sizes="(max-width: 1168px) 100vw, 1120px"
-               alt="Обложка раздела Cloud.ru. Слева название, справа иллюстрация рекламной кампании."
-               width="1800" height="475" loading="lazy" decoding="async">
-        </picture>
-        <figcaption class="case-caption">Заголовок слева, новая графика справа</figcaption>
-      </figure>
+      <div class="study-stack">
+        <figure class="case-shot" data-panel>
+          <img class="event-banner" src="../../../assets/cases/cru-register-desktop-2x.webp" width="1710" height="474" loading="lazy" decoding="async" alt="Обложка события с ноутбуком">
+          <figcaption class="case-caption">На&nbsp;странице мероприятия под&nbsp;заголовком стоят дата и&nbsp;кнопка регистрации.</figcaption>
+        </figure>
+        <figure class="case-shot" data-panel>
+          <img src="../../../assets/cases/cru-hero-2x.webp" width="2880" height="760" loading="lazy" decoding="async" alt="Обложки разделов — Компонент">
+          <figcaption class="case-caption">В&nbsp;исходном компоненте клетками обозначено место для&nbsp;иллюстрации.</figcaption>
+        </figure>
+      </div>
     </section>
 
     <p class="case-note mono">В&nbsp;макетах использованы примеры статей и&nbsp;мероприятий. Имена авторов, даты и&nbsp;число регистраций условные.</p>
 
-    <nav class="case-next" aria-label="Другие работы">
+    <nav class="case-next preview" aria-label="Другие работы">
       <a class="case-next-item" href="../workflow-studio/">
-        <span class="case-next-label mono">Следующий кейс</span>
+        <img class="next-art" src="../../../assets/editorial/workflow.webp" srcset="../../../assets/editorial/workflow.webp 864w, ../../../assets/editorial/workflow-2x.webp 1248w" sizes="(max-width: 700px) 100vw, (max-width: 1328px) 42vw, 540px" alt="" loading="lazy" decoding="async">
+        <span class="case-next-label mono">(03) Следующий кейс</span>
         <span class="case-next-title">Workflow Studio</span>
       </a>
-      <a class="case-next-item" href="../../projects/">
-        <span class="case-next-title">Все проекты</span>
-      </a>
+      <a class="feature-link link-hover" href="../../projects/">Все проекты<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
     </nav>
   </main>
 
@@ -409,5 +468,6 @@
 
 <script src="../../../assets/app.js"></script>
 <script src="../../../assets/cloud.js"></script>
+<script src="../../../assets/studies.js"></script>
 </body>
 </html>

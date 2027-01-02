@@ -230,7 +230,9 @@
           !strip.animate || !strip.getAnimations || !images.every(img => img.complete && img.naturalWidth && !img.getAnimations().length)) return;
       moveRow(from, current);
     }));
-    scale.addEventListener('click', () => {
+    scale.addEventListener('click', event => {
+      // Animating the first measurement displaces deep links further down the page.
+      section.classList.toggle('rescaling', event.detail > 0);
       detail = !detail;
       frame();
     });
@@ -248,7 +250,8 @@
     const buttons = [...group.querySelectorAll('button')];
     const views = [...container.children];
     const images = views.map(view => view.querySelector('img'));
-    let current = 0;
+    const replay = section.querySelector('.verification-replay');
+    let current = buttons.findIndex(button => button.getAttribute('aria-pressed') === 'true');
     let stop;
     function cancel() {
       stop?.();
@@ -256,24 +259,33 @@
     }
     function select(index, animated) {
       cancel();
+      const paired = buttons[index].hasAttribute('data-pair');
+      container.classList.toggle('together', paired);
       current = index;
       buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
       views.forEach((view, i) => {
-        view.inert = i !== index;
+        view.inert = paired ? i !== 0 && i !== views.length - 1 : i !== index;
         view.setAttribute('aria-hidden', String(view.inert));
       });
+      if (paired) return;
       const zoom = views[index].querySelector('.zoom');
       if (animated && !reduced.matches && zoom?.animate && images.every(img => img.complete && img.naturalWidth)) {
         stop = transition(section.id, images, index, zoom);
       }
     }
     buttons.forEach((button, i) => button.addEventListener('click', event => {
-      if (current !== i || (section.id === 'verification' && i === 1)) select(i, event.detail > 0);
+      if (current !== i) select(i, event.detail > 0);
     }));
+    if (replay) {
+      const configure = () => { replay.hidden = reduced.matches || !Element.prototype.animate; };
+      configure();
+      reduced.addEventListener('change', configure);
+      replay.addEventListener('click', () => select(1, true));
+    }
     reduced.addEventListener('change', cancel);
     mobile.addEventListener('change', cancel);
     views.forEach(view => view.addEventListener('click', cancel, true));
-    select(0, false);
+    select(current, false);
     container.classList.add('ready');
     group.hidden = false;
   });

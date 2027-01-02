@@ -81,8 +81,8 @@
       <div class="spread">
         <div class="still"><video autoplay muted loop playsinline preload="metadata" width="720" height="960" poster="../../../assets/editorial/yandex-2x.webp" src="../../../assets/editorial/yandex.mp4" aria-label="Красный разделитель Django выдвигается из картотеки."></video></div>
         <div class="cover-text">
-          <p class="case-prose">В&nbsp;Яндексе есть внутренний сервис, где разработчики задают друг другу вопросы. Я&nbsp;перенёс принятый ответ в&nbsp;начало обсуждения и&nbsp;добавил в&nbsp;карточки тегов списки экспертов.</p>
-          <a class="jump link-hover" href="#before">Сравнить две версии<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 2v15m-7-7 7 7 7-7"/></svg></a>
+          <p class="case-prose">В&nbsp;Яндексе есть внутренний сервис вопросов и&nbsp;ответов для&nbsp;разработчиков. Чтобы в&nbsp;длинной ветке не&nbsp;приходилось искать принятый ответ, я&nbsp;перенёс его под&nbsp;вопрос. Если готового решения нет, в&nbsp;карточке тега можно найти коллегу, который разбирается в&nbsp;теме.</p>
+          <a class="jump link-hover" href="#before">Как&nbsp;я&nbsp;поднял ответ под&nbsp;вопрос<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 2v15m-7-7 7 7 7-7"/></svg></a>
         </div>
         <div class="case-shot">
           <picture>
@@ -113,38 +113,41 @@
       <a href="#creation" class="link-hover">Редактор</a>
       <a href="#problem" class="link-hover">Задача</a>
       <a href="#jtbd" class="link-hover">Сценарии</a>
-      <a href="#hypotheses" class="link-hover">Гипотезы</a>
-      <a href="#process" class="link-hover">Процесс</a>
+      <a href="#hypotheses" class="link-hover">Исследование</a>
     </nav>
 
     <section class="case-section answer-study" id="before" data-compare>
       <div class="study-intro">
         <h3 class="case-sh">Принятый ответ</h3>
-        <div class="switch" role="group" aria-label="Порядок ответов" hidden>
-          <button type="button" aria-pressed="true">В&nbsp;обсуждении</button>
+        <div class="switch" role="group" aria-label="Принятый ответ" hidden>
+          <button type="button" aria-pressed="true">В&nbsp;ветке</button>
           <button type="button" aria-pressed="false">Под&nbsp;вопросом</button>
+          <button type="button" aria-pressed="false" data-detail>Реакции</button>
         </div>
         <div class="explanation" aria-live="polite">
           <p class="case-prose version">Зелёная рамка выделяет принятый ответ. В&nbsp;длинном обсуждении до&nbsp;него приходится прокручивать страницу.</p>
           <p class="case-prose version">Я&nbsp;перенёс принятый ответ под&nbsp;вопрос, а&nbsp;остальные оставил ниже.</p>
+          <p class="case-prose version">Под&nbsp;ответом можно проголосовать за&nbsp;решение или против него и&nbsp;оставить реакцию.</p>
         </div>
       </div>
       <figure class="answer-model">
         <div class="case-shot">
-          <img src="../../../assets/cases/ydx-thread-question.png" srcset="../../../assets/cases/ydx-thread-question.png 1x, ../../../assets/cases/ydx-thread-question-2x.webp 2x" width="900" height="293"
-               alt="Вопрос о расчёте ресурсов YDB. Под ним видны теги и счётчик комментариев — 20." loading="lazy" decoding="async">
-          <div class="answer-order">
-            <div class="solution">
-              <img src="../../../assets/cases/ydx-thread-solution.png" srcset="../../../assets/cases/ydx-thread-solution.png 1x, ../../../assets/cases/ydx-thread-solution-2x.webp 2x" width="900" height="260"
-                   alt="Принятый ответ с рекомендацией по хранению данных на SSD. Зелёная рамка и метка Answer выделяют его среди комментариев." loading="lazy" decoding="async">
-            </div>
-            <div class="discussion">
-              <img src="../../../assets/cases/ydx-thread-comment.png" srcset="../../../assets/cases/ydx-thread-comment.png 1x, ../../../assets/cases/ydx-thread-comment-2x.webp 2x" width="900" height="356"
-                   alt="Комментарий с примером SQL, реакциями и ссылкой на девять ответов." loading="lazy" decoding="async">
+          <div class="answer-stack">
+            <img src="../../../assets/cases/ydx-thread-question.png" srcset="../../../assets/cases/ydx-thread-question.png 1x, ../../../assets/cases/ydx-thread-question-2x.webp 2x" width="900" height="293"
+                 alt="Вопрос о расчёте ресурсов YDB. Под ним видны теги и счётчик комментариев — 20." loading="lazy" decoding="async">
+            <div class="answer-order">
+              <div class="solution">
+                <img src="../../../assets/cases/ydx-thread-solution.png" srcset="../../../assets/cases/ydx-thread-solution.png 1x, ../../../assets/cases/ydx-thread-solution-2x.webp 2x" width="900" height="260"
+                     alt="Принятый ответ с рекомендацией по хранению данных на SSD. Зелёная рамка и метка Answer выделяют его среди комментариев." loading="lazy" decoding="async">
+              </div>
+              <div class="discussion">
+                <img src="../../../assets/cases/ydx-thread-comment.png" srcset="../../../assets/cases/ydx-thread-comment.png 1x, ../../../assets/cases/ydx-thread-comment-2x.webp 2x" width="900" height="356"
+                     alt="Комментарий с примером SQL, реакциями и ссылкой на девять ответов." loading="lazy" decoding="async">
+              </div>
             </div>
           </div>
         </div>
-        <figcaption class="case-caption">Для&nbsp;сравнения я&nbsp;взял один макет из&nbsp;Figma и&nbsp;поменял порядок ответов.</figcaption>
+        <figcaption class="case-caption">В&nbsp;макете принятый ответ стоит сразу под&nbsp;вопросом. Вариант «В&nbsp;ветке» я&nbsp;собрал для&nbsp;сравнения, поменяв ответы местами.</figcaption>
       </figure>
     </section>
 
@@ -161,31 +164,32 @@
       <figure class="reader">
         <div class="viewport">
           <picture>
-            <source type="image/webp" srcset="../../../assets/cases/ydx-thread-after-1800.webp 1137w, ../../../assets/cases/ydx-thread-after-2x.webp 4200w" sizes="(max-width: 700px) 246vw, 1780px">
+            <source type="image/webp" srcset="../../../assets/cases/ydx-thread-after-1800.webp 1137w, ../../../assets/cases/ydx-thread-after-2x.webp 4200w" sizes="(max-width: 700px) 450vw, 3200px">
             <img src="../../../assets/cases/ydx-thread-after-1800.jpg" width="1137" height="1800" loading="lazy"
                  alt="Под вопросом о ресурсах YDB видны задача в трекере, её статус и теги.">
           </picture>
         </div>
         <figcaption class="case-caption">
-          <span>Фрагмент страницы вопроса</span>
+          <span>STACKOVERFLOW-2332</span>
           <span class="switch" role="group" aria-label="Масштаб макета" hidden>
             <button type="button" aria-pressed="true">Вопрос</button>
-            <button type="button" aria-pressed="false">Задача в&nbsp;трекере</button>
+            <button type="button" aria-pressed="false">Статус</button>
           </span>
         </figcaption>
       </figure>
     </section>
 
     <section class="case-section gallery" id="tags" data-compare>
-      <header class="change-head">
+      <div class="study-intro">
         <h3 class="case-sh">Эксперты по&nbsp;теме</h3>
         <div class="switch" role="group" aria-label="Экраны тегов" hidden>
           <button type="button" aria-pressed="true">Каталог</button>
-          <button type="button" aria-pressed="false">Карточка Django</button>
+          <button type="button" aria-pressed="false">Django</button>
+          <button type="button" aria-pressed="false" data-detail>Эксперты</button>
         </div>
-      </header>
-      <p class="case-prose" lang="ru">Я&nbsp;сгруппировал теги по&nbsp;категориям и&nbsp;добавил поиск. В&nbsp;каталоге можно создать тег, отредактировать его, объединить с&nbsp;другим или удалить.</p>
-      <div class="versions">
+        <p class="case-prose" lang="ru">Я&nbsp;сгруппировал теги по&nbsp;категориям и&nbsp;добавил поиск. В&nbsp;каталоге можно создать тег, отредактировать его, объединить с&nbsp;другим или удалить.</p>
+      </div>
+      <div class="versions" aria-live="polite">
         <div class="version">
           <figure class="case-shot">
           <picture>
@@ -201,15 +205,17 @@
         </div>
         <div class="version">
           <figure class="case-shot">
-          <picture>
-            <source type="image/webp" srcset="../../../assets/cases/ydx-tagmodal-after-900.webp 900w, ../../../assets/cases/ydx-tagmodal-after-1440.webp 1440w, ../../../assets/cases/ydx-tagmodal-after-2x.webp 2800w" sizes="(max-width: 700px) 210vw, 1400px">
-            <img src="../../../assets/cases/ydx-tagmodal-after-900.jpg"
-                 srcset="../../../assets/cases/ydx-tagmodal-after-900.jpg 900w, ../../../assets/cases/ydx-tagmodal-after-1440.jpg 1440w"
-                 sizes="(max-width: 1168px) 100vw, 1120px"
-                 alt="Карточка Django показывает описание тега, категорию, автора, экспертов и число вопросов и подписчиков."
-                 width="1440" height="823" loading="lazy" decoding="async">
-          </picture>
-          <figcaption class="case-caption" lang="ru">На&nbsp;странице Django видно, кто создал тег и&nbsp;к&nbsp;кому обратиться с&nbsp;вопросом по&nbsp;этой теме.</figcaption>
+            <picture>
+              <img src="../../../assets/cases/ydx-django-detail.webp"
+                   srcset="../../../assets/cases/ydx-django-detail.webp 1771w, ../../../assets/cases/ydx-django-detail-2x.webp 3542w"
+                   sizes="(max-width: 700px) 239vw, 1720px"
+                   alt="Карточка Django показывает описание тега, категорию, автора, экспертов и число вопросов и подписчиков."
+                   width="1771" height="1012" loading="lazy" decoding="async">
+            </picture>
+          <figcaption class="case-caption" lang="ru">
+            <span>В&nbsp;карточке Django есть описание фреймворка, категория тега и&nbsp;число подписчиков.</span>
+            <span data-experts hidden>В&nbsp;строке Tag experts видно, к&nbsp;кому обратиться с&nbsp;вопросом по&nbsp;Django.</span>
+          </figcaption>
         </figure>
         </div>
       </div>
@@ -224,6 +230,12 @@
           <button type="button" data-pair aria-pressed="true">Сравнить</button>
         </div>
       </header>
+      <div class="switch details" role="group" aria-label="Детали карточки" hidden>
+        <button type="button" aria-pressed="true">Целиком</button>
+        <button type="button" aria-pressed="false">Автор</button>
+        <button type="button" aria-pressed="false">Теги</button>
+        <button type="button" aria-pressed="false">Реакции</button>
+      </div>
       <div class="versions">
         <div class="version">
           <p class="edition-note mono">До&nbsp;— исходный экран</p>
@@ -237,7 +249,12 @@
                  width="1440" height="343" loading="lazy" decoding="async">
           </picture>
           </figure>
-          <p class="change-caption">Автор указан внизу, под&nbsp;тегом. Справа видны лайки и&nbsp;комментарии.</p>
+          <p class="change-caption" aria-live="polite">
+            <span>Автор указан внизу, под&nbsp;тегом. Справа видны лайки и&nbsp;комментарии.</span>
+            <span hidden>Имя и&nbsp;рейтинг стоят под&nbsp;тегом.</span>
+            <span hidden>На&nbsp;карточке один тег&nbsp;— wiki.</span>
+            <span hidden>Справа внизу&nbsp;— лайки и&nbsp;комментарии.</span>
+          </p>
         </div>
         <div class="version">
           <p class="edition-note mono">После&nbsp;— макет в&nbsp;Figma</p>
@@ -246,7 +263,12 @@
                  alt="Вопрос о ресурсах YDB. Вверху видны данные автора и отметка о принятом ответе, внизу — пять тегов и счётчики."
                  width="841" height="200" loading="lazy" decoding="async">
           </figure>
-          <p class="change-caption">Имя, репутация и&nbsp;роль автора теперь над&nbsp;заголовком. Внизу рядом с&nbsp;лайками и&nbsp;комментариями появилось число просмотров.</p>
+          <p class="change-caption" aria-live="polite">
+            <span>Имя, репутация и&nbsp;роль автора теперь над&nbsp;заголовком. Внизу рядом с&nbsp;лайками и&nbsp;комментариями появилось число просмотров.</span>
+            <span hidden>Имя, рейтинг и&nbsp;роль автора стоят над&nbsp;заголовком.</span>
+            <span hidden>Здесь пять тегов. Длинные названия сокращаются.</span>
+            <span hidden>Рядом с&nbsp;лайками и&nbsp;комментариями появилось число просмотров.</span>
+          </p>
         </div>
       </div>
       <details class="notes"><summary>Что&nbsp;изменилось</summary>
@@ -269,6 +291,12 @@
           <button type="button" data-pair aria-pressed="true">Сравнить</button>
         </div>
       </header>
+      <div class="switch details" role="group" aria-label="Детали редактора" hidden>
+        <button type="button" aria-pressed="true">Целиком</button>
+        <button type="button" aria-pressed="false">Панель</button>
+        <button type="button" aria-pressed="false">Теги</button>
+        <button type="button" aria-pressed="false">Упоминания</button>
+      </div>
       <div class="versions">
         <div class="version">
           <p class="edition-note mono">До&nbsp;— исходный экран</p>
@@ -282,7 +310,12 @@
                  width="1440" height="908" loading="lazy" decoding="async">
           </picture>
           </figure>
-          <p class="change-caption">Сначала идут упоминания коллег, затем теги. Лимит тегов не&nbsp;указан.</p>
+          <p class="change-caption" aria-live="polite">
+            <span>Сначала идут упоминания коллег, затем теги. Лимит тегов не&nbsp;указан.</span>
+            <span hidden>За&nbsp;блоком кода идёт вставка изображения.</span>
+            <span hidden>Теги идут после упоминаний. Лимит не&nbsp;указан.</span>
+            <span hidden>Коллег выбирают из&nbsp;списка над&nbsp;тегами.</span>
+          </p>
         </div>
         <div class="version">
           <p class="edition-note mono">После&nbsp;— макет в&nbsp;Figma</p>
@@ -291,7 +324,12 @@
                  alt="В новой форме под редактором — теги со счётчиком 0/5, затем упоминания коллег. Внизу — кнопки создания вопроса и отмены."
                  width="892" height="620" loading="lazy" decoding="async">
           </figure>
-          <p class="change-caption">Я&nbsp;поменял поля местами. У&nbsp;тегов появился счётчик 0/5, а&nbsp;под&nbsp;упоминаниями&nbsp;— подсказка о&nbsp;том, кто получит уведомление.</p>
+          <p class="change-caption" aria-live="polite">
+            <span>Я&nbsp;поменял поля местами. У&nbsp;тегов появился счётчик 0/5, а&nbsp;под&nbsp;упоминаниями&nbsp;— подсказка о&nbsp;том, кто получит уведомление.</span>
+            <span hidden>Между кодом и&nbsp;изображением появилась кнопка для&nbsp;формул.</span>
+            <span hidden>Сначала автор выбирает теги. Счётчик показывает, сколько из&nbsp;пяти уже добавлено.</span>
+            <span hidden>Подпись объясняет, что&nbsp;выбранные коллеги получат уведомление о&nbsp;вопросе.</span>
+          </p>
         </div>
       </div>
       <details class="notes"><summary>Что&nbsp;изменилось</summary>
@@ -337,52 +375,80 @@
     </section>
 
     <section class="case-section research" id="hypotheses">
-      <h3 class="case-sh">Гипотезы</h3>
-      <dl class="case-pairs" lang="ru">
+      <div class="trust">
+        <h3 class="case-sh">Какому ответу доверять</h3>
         <div>
-          <dt>Поиск</dt>
-          <dd>Будут ли&nbsp;разработчики чаще возвращаться в&nbsp;сервис, если добавить фильтры и&nbsp;сортировку по&nbsp;дате или числу голосов?</dd>
+          <p class="case-prose">Я&nbsp;хотел понять, по&nbsp;каким признакам разработчик выбирает ответ, если решений несколько. Что&nbsp;для&nbsp;него важнее&nbsp;— голоса коллег, роль автора или отметка «Лучший ответ»? А&nbsp;если ответил сотрудник сервиса, меняется ли&nbsp;выбор?</p>
+          <a class="jump link-hover" href="#before">Сравнить порядок ответов<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 18V3m-7 7 7-7 7 7"/></svg></a>
         </div>
-        <div>
-          <dt>Награды за&nbsp;ответы</dt>
-          <dd>Повлияют ли&nbsp;награды на&nbsp;то, как&nbsp;часто коллеги отвечают на&nbsp;вопросы? Среди вариантов были бейджи, теги, баллы рейтинга и&nbsp;деньги.</dd>
-        </div>
-        <div>
-          <dt>Доверие к&nbsp;ответу</dt>
-          <dd>Как&nbsp;роль автора, голоса коллег и&nbsp;метки «Лучший ответ» и&nbsp;«Сотрудник сервиса» влияют на&nbsp;выбор решения?</dd>
-        </div>
-        <div>
-          <dt>Первый вопрос</dt>
-          <dd>Помогут ли&nbsp;подсказки и&nbsp;объяснение рейтинга новичку задать первый вопрос?</dd>
-        </div>
-      </dl>
-    </section>
+      </div>
+      <details class="notes further">
+        <summary>Что&nbsp;ещё исследовали</summary>
+        <dl class="case-pairs" lang="ru">
+          <div>
+            <dt>Поиск</dt>
+            <dd>Будут ли&nbsp;разработчики чаще возвращаться в&nbsp;сервис, если добавить фильтры и&nbsp;сортировку по&nbsp;дате или числу голосов?</dd>
+          </div>
+          <div>
+            <dt>Награды за&nbsp;ответы</dt>
+            <dd>Повлияют ли&nbsp;награды на&nbsp;то, как&nbsp;часто коллеги отвечают на&nbsp;вопросы? Среди вариантов были бейджи, теги, баллы рейтинга и&nbsp;деньги.</dd>
+          </div>
+          <div>
+            <dt>Первый вопрос</dt>
+            <dd>Помогут ли&nbsp;подсказки и&nbsp;объяснение рейтинга новичку задать первый вопрос?</dd>
+          </div>
+        </dl>
 
-    <section class="case-section process" id="process">
-      <h3 class="case-sh">Рабочая доска</h3>
-      <figure class="case-shot">
-        <picture>
-          <source type="image/webp" srcset="../../../assets/cases/ydx-tags-board-900.webp 451w, ../../../assets/cases/ydx-tags-board-1440.webp 722w, ../../../assets/cases/ydx-tags-board-2x.webp 2170w" sizes="(max-width: 1168px) 100vw, 1120px">
-          <img src="../../../assets/cases/ydx-tags-board-900.jpg"
-               srcset="../../../assets/cases/ydx-tags-board-900.jpg 451w, ../../../assets/cases/ydx-tags-board-1440.jpg 722w"
-               sizes="(max-width: 1168px) 100vw, 1120px"
-               alt="На доске — задачи, ограничения, примеры других сервисов и четыре сценария работы с тегами."
-               width="722" height="1440" loading="lazy" decoding="async">
-        </picture>
-        <figcaption class="case-caption" lang="ru">На&nbsp;доске я&nbsp;собрал примеры из&nbsp;других сервисов и&nbsp;разобрал, какие действия с&nbsp;тегами нужны в&nbsp;Яндексе.</figcaption>
-      </figure>
+      <section class="case-section process" id="process">
+        <h3 class="case-sh">Рабочая доска</h3>
+        <div class="board-studies">
+          <figure class="case-shot">
+            <picture>
+              <source type="image/webp" srcset="../../../assets/cases/ydx-tags-board-900.webp 451w, ../../../assets/cases/ydx-tags-board-1440.webp 722w, ../../../assets/cases/ydx-tags-board-2x.webp 2170w" sizes="2170px">
+              <img src="../../../assets/cases/ydx-tags-board-900.jpg"
+                   srcset="../../../assets/cases/ydx-tags-board-900.jpg 451w, ../../../assets/cases/ydx-tags-board-1440.jpg 722w"
+                   sizes="2170px"
+                   alt="Ограничения. Открыть всю доску с макетами тегов."
+                   width="722" height="1440" loading="lazy" decoding="async">
+            </picture>
+            <figcaption class="case-caption"><strong>Ограничения.</strong> В&nbsp;одном списке было больше 500&nbsp;тегов без&nbsp;категорий.</figcaption>
+          </figure>
+          <figure class="case-shot">
+            <picture>
+              <source type="image/webp" srcset="../../../assets/cases/ydx-tags-board-900.webp 451w, ../../../assets/cases/ydx-tags-board-1440.webp 722w, ../../../assets/cases/ydx-tags-board-2x.webp 2170w" sizes="2170px">
+              <img src="../../../assets/cases/ydx-tags-board-900.jpg"
+                   srcset="../../../assets/cases/ydx-tags-board-900.jpg 451w, ../../../assets/cases/ydx-tags-board-1440.jpg 722w"
+                   sizes="2170px"
+                   alt="Два вида каталога. Открыть всю доску с макетами тегов."
+                   width="722" height="1440" loading="lazy" decoding="async">
+            </picture>
+            <figcaption class="case-caption"><strong>Два вида каталога.</strong> Я&nbsp;сравнил таблицу и&nbsp;карточки на&nbsp;двух экранах&nbsp;— в&nbsp;общем списке и&nbsp;внутри категории.</figcaption>
+          </figure>
+          <figure class="case-shot">
+            <picture>
+              <source type="image/webp" srcset="../../../assets/cases/ydx-tags-board-900.webp 451w, ../../../assets/cases/ydx-tags-board-1440.webp 722w, ../../../assets/cases/ydx-tags-board-2x.webp 2170w" sizes="2170px">
+              <img src="../../../assets/cases/ydx-tags-board-900.jpg"
+                   srcset="../../../assets/cases/ydx-tags-board-900.jpg 451w, ../../../assets/cases/ydx-tags-board-1440.jpg 722w"
+                   sizes="2170px"
+                   alt="Создание тега. Открыть всю доску с макетами тегов."
+                   width="722" height="1440" loading="lazy" decoding="async">
+            </picture>
+            <figcaption class="case-caption"><strong>Создание тега.</strong> Из&nbsp;каталога открывается форма. После сохранения новый тег появляется в&nbsp;списке.</figcaption>
+          </figure>
+        </div>
+      </section>
+      </details>
     </section>
 
     <p class="case-note mono">Здесь показана версия для&nbsp;компьютера. Мобильную версию проектировали с&nbsp;нуля.</p>
 
-    <nav class="case-next" aria-label="Другие работы">
+    <nav class="case-next preview" aria-label="Другие работы">
       <a class="case-next-item" href="../awardme/">
-        <span class="case-next-label mono">Следующий кейс</span>
+        <img class="next-art" src="../../../assets/editorial/awardme.webp" srcset="../../../assets/editorial/awardme.webp 864w, ../../../assets/editorial/awardme-2x.webp 1248w" sizes="(max-width: 700px) 100vw, (max-width: 1328px) 42vw, 540px" alt="" loading="lazy" decoding="async">
+        <span class="case-next-label mono">(01) Следующий кейс</span>
         <span class="case-next-title">AwardMe</span>
       </a>
-      <a class="case-next-item" href="../../projects/">
-        <span class="case-next-title">Все проекты</span>
-      </a>
+      <a class="feature-link link-hover" href="../../projects/">Все проекты<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
     </nav>
   </main>
 

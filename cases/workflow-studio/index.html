@@ -80,7 +80,7 @@
         <div class="still"><video autoplay muted loop playsinline preload="metadata" width="720" height="960" poster="../../assets/editorial/workflow-2x.webp" src="../../assets/editorial/workflow.mp4" aria-label="A pulse of light travels through a metal model and splits into three branches."></video></div>
         <div class="cover-text">
           <p class="case-prose">In this concept for Cloud.ru Evolution, engineers can ask an agent to draft a workflow, then edit the steps and connections themselves.</p>
-          <a class="jump link-hover" href="#agent">See an example<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 2v15m-7-7 7 7 7-7"/></svg></a>
+          <a class="jump link-hover" href="#agent">See the workflow<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 2v15m-7-7 7 7 7-7"/></svg></a>
         </div>
         <div class="case-shot">
           <picture>
@@ -105,26 +105,34 @@
 
     <nav class="case-toc mono" aria-label="Case sections">
       <a href="#agent" class="link-hover">Prompt</a>
+      <a href="#confirmation" class="link-hover">Approval</a>
       <a href="#result" class="link-hover">Connections</a>
       <a href="#entry" class="link-hover">Getting started</a>
       <a href="#catalog" class="link-hover">Steps</a>
+      <a href="#environment" class="link-hover">Environments</a>
       <a href="#scenarios" class="link-hover">Workflows</a>
     </nav>
 
     <section class="case-section spread-story" id="agent" data-study>
       <div class="story-copy">
         <h3 class="case-sh">One prompt, six steps</h3>
-        <p class="case-prose">I kept the prompt beside the canvas so engineers could check each step against the request. They can switch between the diagram and YAML.</p>
-        <div class="switch" role="group" aria-label="Agent progress" hidden>
-            <button type="button" aria-pressed="true">Prompt</button>
-            <button type="button" aria-pressed="false">Result</button>
+        <p class="case-prose">“Create a development environment with Kubernetes and PostgreSQL.” The prompt stays on the left so the engineer can check each step against it.</p>
+        <div class="agent-controls">
+          <div class="switch" role="group" aria-label="Agent progress" hidden>
+            <button type="button" aria-pressed="false">Prompt</button>
+            <button type="button" aria-pressed="true">Result</button>
           </div>
+          <button type="button" class="scale-view jump" hidden>
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="5.75"/><path d="m12.25 12.25 5 5M5 8h6"/><path class="plus" d="M8 5v6"/></svg>
+            <span>Zoom in</span><span hidden>Overview</span>
+          </button>
+        </div>
       </div>
       <div class="study-frames" aria-live="polite">
         <figure class="case-shot">
-            <img src="../../assets/cases/workflow-canvas-agent.png" srcset="../../assets/cases/workflow-canvas-agent.png 1x, ../../assets/cases/workflow-canvas-agent-2x.webp 2x" width="1440" height="800" loading="lazy" decoding="async"
+            <img src="../../assets/cases/workflow-canvas-agent.png" srcset="../../assets/cases/workflow-canvas-agent.png 1440w, ../../assets/cases/workflow-canvas-agent-2x.webp 2880w, ../../assets/cases/workflow-canvas-agent-detail.webp 5760w" sizes="(max-width: 700px) 395vw, 2990px" width="1440" height="800" loading="lazy" decoding="async"
                  alt="While the agent works, the prompt stays on the left and a loading indicator appears on the canvas.">
-            <figcaption class="case-caption">“Create a development environment with Kubernetes and PostgreSQL.”</figcaption>
+            <figcaption class="case-caption">The agent is building a workflow from the prompt.</figcaption>
           </figure>
         <figure class="case-shot">
             <img src="../../assets/cases/workflow-canvas-dev.png" srcset="../../assets/cases/workflow-canvas-dev.png 1x, ../../assets/cases/workflow-canvas-dev-2x.webp 2x" width="1440" height="800" loading="lazy" decoding="async"
@@ -134,10 +142,42 @@
       </div>
     </section>
 
+    <section class="case-section spread-story" id="confirmation">
+      <div class="story-copy">
+        <h3 class="case-sh">What the engineer decides</h3>
+        <p class="case-prose">In a separate example, the agent suggests adding a manual approval step before a staging deployment. The engineer can accept or decline. The buttons then give way to a status showing what the engineer chose.</p>
+      </div>
+      <figure class="approval">
+        <div class="approval-stage">
+          <div class="approval-message">
+            <div class="approval-status" role="status" aria-atomic="true">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <circle cx="10" cy="10" r="8"/>
+                <path d="M10 5.5v5.5m0 1.8v1.7" data-icon="pending"/>
+                <path d="m5.8 10 2.8 2.8 5.6-5.6" data-icon="accepted"/>
+                <path d="m6.8 6.8 6.4 6.4m0-6.4-6.4 6.4" data-icon="declined"/>
+              </svg>
+              <span>Approval required</span>
+            </div>
+            <p id="approval-question">Add a manual approval step before deploying to staging?</p>
+            <div class="approval-actions" role="group" aria-labelledby="approval-question" hidden>
+              <button type="button" data-choice="declined" data-status="Declined">Decline</button>
+              <button type="button" data-choice="accepted" data-status="Approved">Approve</button>
+              <button type="button" data-choice="pending" hidden>
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8a7 7 0 1 1 .5 5M3 2v6h6"/></svg>
+                Choose again
+              </button>
+            </div>
+          </div>
+        </div>
+        <figcaption class="case-caption">Approval adds a step to the workflow. It doesn’t start the deployment.</figcaption>
+      </figure>
+    </section>
+
     <section class="case-section spread-story" id="result" data-study>
       <div class="story-copy">
         <h3 class="case-sh">Reading the graph</h3>
-        <p class="case-prose">A Kubernetes cluster needs a network first. Three services behind the same API gateway can run independently.</p>
+        <p class="case-prose">I used a chain for the development environment because the network has to exist before the Kubernetes cluster. In the API example, three services branch off the gateway and can run independently.</p>
         <div class="switch" role="group" aria-label="Connection pattern" hidden>
             <button type="button" aria-pressed="false">Sequence</button>
             <button type="button" aria-pressed="true">Branches</button>
@@ -152,29 +192,50 @@
             <figcaption class="case-caption">For the development environment, networking comes first, followed by a cluster, a node pool and a database.</figcaption>
           </figure>
         <figure class="case-shot">
-            <picture><img src="../../assets/cases/workflow-canvas-api.png" srcset="../../assets/cases/workflow-canvas-api.png 1x, ../../assets/cases/workflow-canvas-api-2x.webp 2x" width="1440" height="800" loading="lazy" decoding="async"
+            <picture><img src="../../assets/cases/workflow-canvas-api.png" srcset="../../assets/cases/workflow-canvas-api.png 1440w, ../../assets/cases/workflow-canvas-api-2x.webp 2880w, ../../assets/cases/workflow-canvas-api-detail.webp 4320w" sizes="(max-width: 700px) 280vw, 2120px" width="1440" height="800" loading="lazy" decoding="async"
                  alt="The trigger connects to API Gateway, which branches out to three container services."></picture>
             <figcaption class="case-caption">Three services branch off the same gateway. None has to wait for the other two.</figcaption>
           </figure>
       </div>
     </section>
 
-    <section class="case-section spread-story" id="entry">
+    <section class="case-section spread-story" id="entry" data-study>
       <div class="story-copy">
         <h3 class="case-sh">Starting a workflow</h3>
         <p class="case-prose">I placed templates below the prompt so engineers can start with an existing setup or describe their own.</p>
+        <div class="switch" role="group" aria-label="Workflow templates" hidden>
+          <button type="button" aria-pressed="true">Home</button>
+          <button type="button" aria-pressed="false">DevOps</button>
+          <button type="button" aria-pressed="false">MLOps</button>
+        </div>
       </div>
-      <figure class="case-shot">
-            <picture>
-          <source type="image/webp" srcset="../../assets/cases/workflow-home-900.webp 900w, ../../assets/cases/workflow-home-1440.webp 1440w, ../../assets/cases/workflow-home-2x.webp 3600w" sizes="(max-width: 700px) 230vw, 1680px">
-          <img src="../../assets/cases/workflow-home-900.jpg"
-               srcset="../../assets/cases/workflow-home-900.jpg 900w, ../../assets/cases/workflow-home-1440.jpg 1440w"
-               sizes="(max-width: 1168px) 100vw, 1120px"
-               alt="The home screen has a prompt field, categories for inference, CI/CD, cloud events and containers, and a set of templates."
-               width="1440" height="800" loading="lazy" decoding="async">
-        </picture>
-            <figcaption class="case-caption">Templates include CI/CD, cloud events and containers.</figcaption>
-          </figure>
+      <div class="study-frames" aria-live="polite">
+        <figure class="case-shot">
+              <picture>
+            <source type="image/webp" srcset="../../assets/cases/workflow-home-900.webp 900w, ../../assets/cases/workflow-home-1440.webp 1440w, ../../assets/cases/workflow-home-2x.webp 3600w" sizes="(max-width: 700px) 230vw, 1680px">
+            <img src="../../assets/cases/workflow-home-900.jpg"
+                 srcset="../../assets/cases/workflow-home-900.jpg 900w, ../../assets/cases/workflow-home-1440.jpg 1440w"
+                 sizes="(max-width: 1168px) 100vw, 1120px"
+                 alt="The home screen has a prompt field, categories for inference, CI/CD, cloud events and containers, and a set of templates."
+                 width="1440" height="800" loading="lazy" decoding="async">
+          </picture>
+              <figcaption class="case-caption">Templates include CI/CD, cloud events and containers.</figcaption>
+            </figure>
+        <figure class="case-shot">
+          <picture>
+            <img src="../../assets/cases/workflow-templates-devops.webp" width="3264" height="1920" loading="lazy" decoding="async"
+                 alt="Four CI/CD templates, including a container image build and deployment to Container Apps.">
+          </picture>
+          <figcaption class="case-caption">DevOps templates include building an image from a repository and deploying to Kubernetes on each push.</figcaption>
+        </figure>
+        <figure class="case-shot">
+          <picture>
+            <img src="../../assets/cases/workflow-templates-mlops.webp" width="3264" height="1920" loading="lazy" decoding="async"
+                 alt="Templates for updating a knowledge base, benchmarking GPUs, distributed training and setting up a workspace.">
+          </picture>
+          <figcaption class="case-caption">I grouped knowledge base updates under RAG, separate from GPU benchmarks and distributed training.</figcaption>
+        </figure>
+      </div>
     </section>
 
     <section class="case-section spread-story" id="catalog" data-study>
@@ -187,6 +248,10 @@
             <button type="button" aria-pressed="false">Utilities</button>
             <button type="button" aria-pressed="false">AI Factory</button>
           </div>
+        <button type="button" class="scale-view jump" hidden>
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="5.75"/><path d="m12.25 12.25 5 5M5 8h6"/><path class="plus" d="M8 5v6"/></svg>
+          <span>Enlarge panel</span><span hidden>Show canvas</span>
+        </button>
       </div>
       <div class="study-frames" aria-live="polite">
         <figure class="case-shot">
@@ -195,20 +260,62 @@
             <figcaption class="case-caption">Select Add in the bottom right to open the step catalogue.</figcaption>
           </figure>
         <figure class="case-shot">
-            <img src="../../assets/cases/workflow-drawer-catalog.png" srcset="../../assets/cases/workflow-drawer-catalog.png 1x, ../../assets/cases/workflow-drawer-catalog-2x.webp 2x" width="464" height="800" loading="lazy" decoding="async"
+            <img src="../../assets/cases/workflow-drawer-catalog.png" srcset="../../assets/cases/workflow-drawer-catalog.png 464w, ../../assets/cases/workflow-drawer-catalog-2x.webp 928w, ../../assets/cases/workflow-drawer-catalog-detail.webp 1856w" sizes="(max-width: 700px) 100vw, 760px" width="464" height="800" loading="lazy" decoding="async"
                  alt="A drawer with nine categories, from utilities to data platforms.">
             <figcaption class="case-caption">Each category opens a list of steps the engineer can add.</figcaption>
           </figure>
         <figure class="case-shot">
-            <img src="../../assets/cases/workflow-drawer-utils.png" srcset="../../assets/cases/workflow-drawer-utils.png 1x, ../../assets/cases/workflow-drawer-utils-2x.webp 2x" width="464" height="800" loading="lazy" decoding="async"
+            <img src="../../assets/cases/workflow-drawer-utils.png" srcset="../../assets/cases/workflow-drawer-utils.png 464w, ../../assets/cases/workflow-drawer-utils-2x.webp 928w, ../../assets/cases/workflow-drawer-utils-detail.webp 1856w" sizes="(max-width: 700px) 100vw, 760px" width="464" height="800" loading="lazy" decoding="async"
                  alt="Utility steps for scripts, HTTP connections and running jobs.">
             <figcaption class="case-caption">Utilities include a Bash script, an HTTP connector and a runner.</figcaption>
           </figure>
         <figure class="case-shot">
-            <img src="../../assets/cases/workflow-drawer-ai.png" srcset="../../assets/cases/workflow-drawer-ai.png 1x, ../../assets/cases/workflow-drawer-ai-2x.webp 2x" width="464" height="800" loading="lazy" decoding="async"
+            <img src="../../assets/cases/workflow-drawer-ai.png" srcset="../../assets/cases/workflow-drawer-ai.png 464w, ../../assets/cases/workflow-drawer-ai-2x.webp 928w, ../../assets/cases/workflow-drawer-ai-detail.webp 1856w" sizes="(max-width: 700px) 100vw, 760px" width="464" height="800" loading="lazy" decoding="async"
                  alt="The AI Factory drawer offers five steps for models, data and agents.">
             <figcaption class="case-caption">AI Factory has steps for inference, agent creation and retrieval-augmented generation.</figcaption>
           </figure>
+      </div>
+    </section>
+
+    <section class="case-section spread-story" id="environment" data-study>
+      <div class="story-copy">
+        <h3 class="case-sh">Choosing an environment</h3>
+        <p class="case-prose">I put the environment and branch next to each other on the toolbar. The environment list shows availability and how many workflows use each online environment.</p>
+        <figure class="case-shot">
+          <picture>
+            <img src="../../assets/cases/workflow-editor.webp" width="1668" height="246" loading="lazy" decoding="async"
+                 alt="Editor toolbar with Visual, DevInfra and Main selected.">
+          </picture>
+          <figcaption class="case-caption">DevInfra and Main are selected. The control on the left switches between the graph and YAML.</figcaption>
+        </figure>
+        <div class="switch" role="group" aria-label="Environment views" hidden>
+          <button type="button" aria-pressed="true">List</button>
+          <button type="button" aria-pressed="false">Statuses</button>
+          <button type="button" aria-pressed="false">Add environment</button>
+        </div>
+      </div>
+      <div class="study-frames" aria-live="polite">
+        <figure class="case-shot">
+          <picture>
+            <img src="../../assets/cases/workflow-environments.webp" width="4320" height="2424" loading="lazy" decoding="async"
+                 alt="An environment directory with status labels and a create button.">
+          </picture>
+          <figcaption class="case-caption">The address and cloud service appear below each environment name.</figcaption>
+        </figure>
+        <figure class="case-shot">
+          <picture>
+            <img src="../../assets/cases/workflow-environments.webp" width="4320" height="2424" loading="lazy" decoding="async"
+                 alt="Three environment states. Online, unavailable and deleted.">
+          </picture>
+          <figcaption class="case-caption">The label beside the name distinguishes an unavailable environment from a deleted one.</figcaption>
+        </figure>
+        <figure class="case-shot">
+          <picture>
+            <img src="../../assets/cases/workflow-environment-add.webp" width="2140" height="1284" loading="lazy" decoding="async"
+                 alt="Service picker with Managed Kubernetes, Distributed Train, Container Jobs and ML Inference.">
+          </picture>
+          <figcaption class="case-caption">To add an environment, engineers choose a service. I added a short description of what each service does.</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -216,30 +323,38 @@
       <div class="story-copy">
         <h3 class="case-sh">Finding a workflow</h3>
         <p class="case-prose">Workflows built by hand and those drafted by the agent share a list. Engineers can search by name or author.</p>
+        <div class="switch" role="group" aria-label="Workflow columns" hidden>
+          <button type="button" aria-pressed="true">List</button>
+          <button type="button" aria-pressed="false">Author</button>
+          <button type="button" aria-pressed="false">Dates</button>
+        </div>
       </div>
       <figure class="case-shot">
-            <picture>
-          <source type="image/webp" srcset="../../assets/cases/workflow-scenarios-900.webp 900w, ../../assets/cases/workflow-scenarios-1440.webp 1440w, ../../assets/cases/workflow-scenarios-2x.webp 2880w" sizes="(max-width: 1168px) 100vw, 1120px">
+        <picture>
+          <source type="image/webp" srcset="../../assets/cases/workflow-scenarios-900.webp 900w, ../../assets/cases/workflow-scenarios-1440.webp 1440w, ../../assets/cases/workflow-scenarios-2x.webp 2880w, ../../assets/cases/workflow-scenarios-detail.webp 4320w" sizes="(max-width: 700px) 280vw, 2180px">
           <img src="../../assets/cases/workflow-scenarios-900.jpg"
                srcset="../../assets/cases/workflow-scenarios-900.jpg 900w, ../../assets/cases/workflow-scenarios-1440.jpg 1440w"
-               sizes="(max-width: 1168px) 100vw, 1120px"
+               sizes="(max-width: 700px) 280vw, 2180px"
                alt="The workflow list shows the author, creation date and last edit date."
                width="1440" height="808" loading="lazy" decoding="async">
         </picture>
-            <figcaption class="case-caption">Each row shows who created the workflow and when it last changed.</figcaption>
-          </figure>
+        <figcaption class="case-caption" aria-live="polite">
+          <span>Each row shows who created the workflow and when it last changed.</span>
+          <span hidden>Each workflow name sits next to its author.</span>
+          <span hidden>The last update and creation dates are side by side.</span>
+        </figcaption>
+      </figure>
     </section>
 
     <p class="case-note mono">The animations show which steps depend on each other. Their duration is unrelated to execution time.</p>
 
-    <nav class="case-next" aria-label="More work">
+    <nav class="case-next preview" aria-label="More work">
       <a class="case-next-item" href="../yandex-ask-learn/">
-        <span class="case-next-label mono">Next case</span>
+        <img class="next-art" src="../../assets/editorial/yandex.webp" srcset="../../assets/editorial/yandex.webp 864w, ../../assets/editorial/yandex-2x.webp 1248w" sizes="(max-width: 700px) 100vw, (max-width: 1328px) 42vw, 540px" alt="" loading="lazy" decoding="async">
+        <span class="case-next-label mono">(04) Next case</span>
         <span class="case-next-title">Yandex Ask &amp; Learn</span>
       </a>
-      <a class="case-next-item" href="../../projects/">
-        <span class="case-next-title">All projects</span>
-      </a>
+      <a class="feature-link link-hover" href="../../projects/">All projects<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
     </nav>
   </main>
 

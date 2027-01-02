@@ -1,5 +1,9 @@
 /* Each comparison uses the case's existing switch and zoom controls. */
 .cloud .switch { gap: 4px 20px; }
+.cloud .article-count:not([hidden]) { row-gap: 4px; }
+.cloud .article-count::before { content: attr(data-label); flex-basis: 100%; color: var(--theme-muted); }
+.cloud #hero .zoom { overflow: clip; }
+.cloud #hero .event-banner { margin-top: -3.6%; }
 .cloud-study, .cloud-views { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 .cloud-study { width: 100%; justify-self: center; }
 .cloud #blog .cloud-study { max-width: 720px; }

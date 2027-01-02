@@ -1,10 +1,10 @@
 /* The opening photograph and its corresponding product detail share a crop. */
 .workflow .opener { --screen-ratio: 1.52; --magnification: 168%; --crop-x: 32%; --crop-y: 47%; }
-.workflow .story-copy { display: grid; align-content: start; gap: 20px; }
+.workflow .story-copy { display: grid; min-width: 0; align-content: start; gap: 20px; }
 .workflow .study-frames { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
 .workflow .case-shot { min-width: 0; }
 .workflow .case-caption { text-wrap: pretty; }
-.workflow .trace {
+.workflow :is(.trace, .scale-view) {
   border: 0;
   border-radius: 0;
   background: none;
@@ -13,10 +13,19 @@
   color: var(--theme-text);
   cursor: pointer;
 }
-.workflow .trace[hidden] { display: none; }
+.workflow :is(.trace, .scale-view)[hidden] { display: none; }
 .workflow .trace svg { transform: rotate(-90deg); }
 .workflow #agent { margin-top: 24px; }
-.workflow #agent .zoom { position: relative; }
+.workflow .agent-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 24px; }
+.workflow .agent-controls .scale-view { margin-left: auto; }
+.workflow .enlarged .plus { display: none; }
+.workflow #agent .zoom { position: relative; overflow: clip; }
+.workflow .canvas { display: block; position: relative; transform-origin: 0 0; }
+.workflow #agent.enlarged .case-shot:first-child .canvas { transform: scale(3.95604) translate(0, -6%); }
+.workflow #agent.enlarged .case-shot:last-child .canvas { transform: scale(1.44) translate(-27.778%, -17%); }
+.workflow .switch { row-gap: 4px; }
+.workflow .case-sh { overflow-wrap: normal; }
+.workflow .study-frames .case-caption { max-width: 62ch; }
 .workflow .reveal {
   position: absolute;
   inset: 40% 3% 35% 28%;
@@ -24,37 +33,169 @@
   pointer-events: none;
 }
 .workflow #result .zoom { overflow: hidden; position: relative; }
-.workflow #result picture { position: relative; aspect-ratio: 1060 / 580; overflow: hidden; }
+.workflow #result picture { position: relative; aspect-ratio: 990 / 480; overflow: hidden; }
 .workflow #result :is(picture img, .connections) {
   position: absolute;
-  width: 135.8491%;
+  width: 145.45455%;
   max-width: none;
   height: auto;
-  left: -35.0943%;
-  top: -19.8276%;
+  left: -41.11111%;
+  top: -36.45833%;
+}
+/* The API layout occupies a smaller part of the original canvas.
+   Keep the SVG and its background tied to exactly the same crop. */
+.workflow #result .case-shot:last-child picture { aspect-ratio: 690 / 552; }
+.workflow #result .case-shot:last-child :is(picture img, .connections) {
+  width: 208.69565%;
+  left: -76.23188%;
+  top: -22.46377%;
+}
+.workflow .connections circle {
+  fill: #006c4e;
+  stroke: none;
+  opacity: 0;
+  transform-origin: center;
+  transform-box: fill-box;
 }
 .workflow .connections { pointer-events: none; fill: none; stroke: #006c4e; stroke-width: 5; }
 .workflow .connections path { opacity: 0; stroke-dasharray: 1; }
 .workflow #catalog .switch { column-gap: 16px; row-gap: 4px; }
 .workflow #catalog .case-shot:not(:first-child) img { max-width: 464px; }
+/* The opener covers the entire console. These spreads frame only the
+   controls being discussed and leave the full export available on click. */
+.workflow #entry picture { position: relative; overflow: hidden; aspect-ratio: 1088 / 640; }
+.workflow #entry .case-shot:first-child img {
+  position: absolute;
+  width: 136%;
+  max-width: none;
+  left: -30%;
+  top: -21.7%;
+}
+.workflow #entry .case-shot:not(:first-child) .zoom,
+.workflow #environment .case-shot:last-child .zoom { overflow: clip; }
+.workflow #environment .study-frames picture,
+.workflow #scenarios picture { position: relative; overflow: hidden; }
+.workflow #environment .study-frames picture { aspect-ratio: 5 / 3; }
+.workflow #environment .study-frames img,
+.workflow #scenarios img { position: absolute; inset: 0; transform-origin: 0 0; }
+.workflow #environment .study-frames .case-shot:first-child img { transform: scale(1.33333) translate(-21.66667%, -7.5%); }
+.workflow #environment .study-frames .case-shot:nth-child(2) img { transform: scale(2.19512) translate(-24.514%, -19.06%); }
+.workflow #scenarios picture { aspect-ratio: 1088 / 540; }
+.workflow #scenarios img { transform: scale(1.32353) translate(-21.11111%, -17%); }
+.workflow #scenarios[data-column="1"] img { transform: scale(2.77992) translate(-24.58333%, -31.56%); }
+.workflow #scenarios[data-column="2"] img { transform: scale(2.77992) translate(-57.56944%, -31.56%); }
+
+/* HumanAlert, Agentic UI. The light panel reproduces the product inside the case. */
+.workflow .approval {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  margin: 0;
+  container-type: inline-size;
+}
+.approval-stage {
+  display: grid;
+  place-items: center;
+  background: #eeeff3;
+  padding: clamp(12px, 8cqi, 64px);
+}
+.approval-message {
+  width: 100%;
+  max-width: 608px;
+  padding: clamp(12px, 5cqi, 28px);
+  display: grid;
+  gap: 16px;
+  background: #fff3e1;
+  color: #333849;
+  font-size: clamp(1rem, 3cqi, 1.375rem);
+  line-height: 1.35;
+}
+.approval-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #994000;
+  font-size: clamp(.9375rem, 2.5cqi, 1.125rem);
+}
+.approval-status svg { flex: none; }
+.approval-status [data-icon] { display: none; }
+.approval-message:not([data-result]) [data-icon="pending"],
+.approval-message[data-result="accepted"] [data-icon="accepted"],
+.approval-message[data-result="declined"] [data-icon="declined"] { display: inline; }
+.approval-message[data-result] { background: #f9f9fb; }
+.approval-message[data-result="accepted"] .approval-status { color: #006547; }
+.approval-message[data-result="declined"] .approval-status { color: #4a5063; }
+.approval-message p { margin: 0; text-wrap: pretty; }
+.approval-actions:not([hidden]) {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.approval-actions button:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  gap: 8px;
+  padding: 8px clamp(12px, 3cqi, 24px);
+  font: inherit;
+  font-size: clamp(.9375rem, 2.5cqi, 1.125rem);
+  border: 0;
+  border-radius: 0;
+  color: #41475a;
+  background: #dfe1ea;
+  cursor: pointer;
+}
+.approval-actions [data-choice="accepted"]:not([hidden]) { color: #00583e; background: #c6ebdd; }
+.approval-actions [data-choice="pending"]:not([hidden]) { background: transparent; text-decoration: underline; text-underline-offset: .2em; }
+.approval-actions button:focus-visible { outline: 2px solid #252b3e; outline-offset: 3px; }
+@media (hover: hover) {
+  .approval-actions button:not([hidden]):hover { color: #101320; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .approval-actions button { transition: transform .25s var(--ease-spring), color .25s var(--ease-spring); }
+  @media (hover: hover) {
+    .approval-actions button:hover { transform: translateY(-4px); }
+  }
+  .approval-actions button:active { transform: scale(.99); transition-duration: .1s; }
+}
+@media (max-width: 700px) {
+  .approval-stage { padding: 16px; }
+  .approval-message { padding: clamp(12px, 4.5cqi, 16px); }
+  .approval-actions button:not([hidden]) { padding-inline: 8px; }
+}
+@media print {
+  .approval-actions:not([hidden]) { display: none; }
+}
+
 @media screen and (width > 700px) {
   .workflow .spread-story { grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 24px 48px; }
   .workflow #result { grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); }
   .workflow #result .story-copy { grid-area: 1 / 2; position: sticky; top: calc(var(--toc-h, 62px) + 24px); }
-  .workflow #agent .case-sh { font-size: clamp(2.5rem, 5.65vw, 5.5rem); }
+  .workflow #agent { grid-template-columns: minmax(0, 1fr); }
+  .workflow #agent .story-copy { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 12px 48px; }
+  .workflow #agent .case-sh { grid-row: span 2; font-size: clamp(2.25rem, 5.1vw, 4.875rem); }
   .workflow #catalog .story-copy { position: sticky; top: calc(var(--toc-h, 62px) + 24px); }
-  .workflow #entry { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
-  .workflow #entry .story-copy { display: contents; }
-  .workflow #entry .case-shot { grid-column: 1 / -1; }
-  .workflow #entry picture { position: relative; overflow: hidden; aspect-ratio: 1.85; }
-  .workflow #entry img { position: absolute; width: 130%; max-width: none; left: -27%; top: -19%; }
+  .workflow #entry, .workflow #scenarios { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .workflow :is(#entry, #scenarios) .story-copy { grid-column: 1 / -1; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 12px 48px; }
+  .workflow :is(#entry, #scenarios) .case-sh { grid-row: span 2; }
+  .workflow #entry .study-frames { grid-column: 1 / -1; }
+  .workflow #scenarios .case-shot { grid-column: 1 / -1; width: min(100%, 1088px); justify-self: center; }
+  .workflow #environment { grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); }
+  .workflow #environment .story-copy { grid-area: 1 / 2; }
+  .workflow #environment .study-frames { grid-area: 1 / 1; }
+  .workflow #environment .case-sh, .workflow #result .case-sh {
+    font-size: clamp(2rem, 4.5vw, 4.5rem);
+  }
 }
 @media screen {
-  .workflow .ready:not(.paired) .case-shot { grid-area: 1 / 1; align-self: stretch; }
+  .workflow .ready:not(.paired) .study-frames .case-shot { grid-area: 1 / 1; align-self: stretch; }
   .workflow .ready .case-shot[aria-hidden="true"] { visibility: hidden; pointer-events: none; }
   /* The sequence fits a shorter strip when both graphs are on screen. */
-  .workflow #result.paired .case-shot:first-child picture { aspect-ratio: 1060 / 280; }
-  .workflow #result.paired .case-shot:first-child :is(picture img, .connections) { top: -98.2143%; }
+  .workflow #result.paired .case-shot:first-child picture { aspect-ratio: 990 / 232; }
+  .workflow #result.paired .case-shot:first-child :is(picture img, .connections) { top: -128.87931%; }
   /* Only the 464px panel moves. The original 1440px canvas stays underneath. */
   .workflow #catalog.ready .study-frames { overflow: clip; }
   .workflow #catalog.ready .case-shot { pointer-events: none; }
@@ -73,13 +214,37 @@
     z-index: 1;
     width: 43.1227%;
     margin-left: auto;
+    transform-origin: top right;
+    clip-path: inset(0);
     border: 0;
     transform: none;
   }
   .workflow #catalog.ready .case-shot:not(:first-child) img { max-width: none; }
+  .workflow #catalog.ready.enlarged .case-shot:not(:first-child) .zoom {
+    transform: scale(2.18579);
+    clip-path: inset(0 0 54.25%);
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .workflow #scenarios:not(:has(.switch button:focus-visible)) img,
+  .workflow .ready:not(:has(.story-copy button:focus-visible)) .canvas,
+  .workflow #catalog.ready:not(:has(.story-copy button:focus-visible)) .case-shot:not(:first-child) .zoom {
+    transition: transform .45s var(--ease-spring), clip-path .45s var(--ease-spring);
+  }
 }
 @media (max-width: 700px) {
   .workflow .story-copy { gap: 12px; }
+  /* Subnet, Kubernetes cluster and node pool in TemplateDevOkruzhenie. */
+  .workflow #agent.enlarged .case-shot:last-child .canvas { transform: scale(2.78) translate(-51.2%, -35.2%); }
+  .workflow .agent-controls { gap: 4px 12px; }
+  .workflow .switch:not([hidden]) { gap: 4px 14px; }
+  .workflow :is(.switch button, .scale-view, .trace) { font-size: 1rem; }
+  .workflow #environment .study-frames .case-shot:last-child:not([aria-hidden="true"]) picture { aspect-ratio: 544 / 642; }
+  .workflow #environment .study-frames .case-shot:last-child img { transform: scale(1.96691) translateX(-24.57944%); }
+  .workflow #catalog.ready.enlarged .case-shot:not(:first-child) .zoom {
+    transform: scale(1.59482);
+    clip-path: inset(0 0 37.2973%);
+  }
   .workflow .opener { --screen-ratio: 1.4; --magnification: 174%; --crop-x: 30%; }
   .workflow #catalog.ready .case-shot:first-child picture { aspect-ratio: 740 / 800; }
   .workflow #catalog.ready picture img { width: 194.595%; }
@@ -89,6 +254,9 @@
 @media print {
   .workflow .case-section { display: block; }
   .workflow .switch, .workflow .jump, .workflow .connections { display: none !important; }
-  .workflow #result picture { aspect-ratio: auto; }
-  .workflow #result picture img { position: static; width: 100%; }
+  .workflow :is(#result, #entry, #environment, #scenarios) .case-shot picture { aspect-ratio: auto !important; }
+  .workflow :is(#result, #entry, #environment, #scenarios) .case-shot picture img {
+    position: static !important; width: 100% !important; transform: none !important;
+  }
+  .workflow #agent.enlarged .canvas { transform: none !important; }
 }

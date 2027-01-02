@@ -50,7 +50,10 @@
       mark(controls, 2);
     };
   }
+  const jump = document.querySelector('.opener a[href="#blog"]');
+  const readLabel = jump.firstChild.textContent;
   function configure() {
+    jump.firstChild.textContent = canMove() ? jump.dataset.play : readLabel;
     steps.hidden = !canMove();
     summary(2);
   }
@@ -62,6 +65,12 @@
     button.addEventListener('click', () => summary(index));
   });
   fold.addEventListener('click', () => summary(body.hidden ? 1 : 0));
+  // Leave ordinary scrolling and incoming links alone. Only the explicit
+  // invitation on the cover should play the full sequence.
+  jump.addEventListener('click', event => {
+    if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    requestAnimationFrame(() => summary(1));
+  });
 
   // The coordinates are original image pixels. Track the relevant rectangle,
   // leaving the real screenshot and zoom target intact at all widths.
@@ -97,13 +106,16 @@
     }
     function select(index, animated) {
       stop();
+      if (buttons[index].hasAttribute('data-pair') || container.classList.contains('together')) animated = false;
       const last = current;
       const before = animated && region(views[last], container);
       const oldHeight = container.offsetHeight;
+      const paired = buttons[index].hasAttribute('data-pair');
+      container.classList.toggle('together', paired);
       current = index;
       mark(group, index);
       views.forEach((view, i) => {
-        view.inert = i !== index;
+        view.inert = paired ? i !== 0 && i !== views.length - 1 : i !== index;
         view.setAttribute('aria-hidden', String(view.inert));
       });
       if (!animated) return;

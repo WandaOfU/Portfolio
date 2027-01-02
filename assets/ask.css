@@ -1,6 +1,6 @@
 /* Ask & Learn, a feature within the case layout. */
 .ask .opener { --screen-ratio: 1.77; --magnification: 210%; }
-.ask .answer-study, .ask .thread, .ask .context, .ask .process {
+.ask .answer-study, .ask .thread, .ask .gallery, .ask .context, .ask .process {
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   column-gap: 48px;
 }
@@ -10,6 +10,7 @@
 .ask .answer-model { margin: 0; display: grid; gap: 12px; min-width: 0; }
 .ask .answer-model .case-shot {
   gap: 0;
+  overflow: clip;
   background: var(--c-white);
   border: 1px solid var(--theme-hairline);
 }
@@ -17,29 +18,30 @@
 .ask .answer-model .zoom:focus-visible { outline-offset: -2px; }
 .ask .answer-order { isolation: isolate; }
 .ask .solution { position: relative; z-index: 1; background: var(--c-white); }
-/* The exported thread includes open menus below y=240. Frame the header
-   (720 × 190 at 52,50) and its issue reference on the same 1137px source. */
+/* Keep the question footer in view above the accepted answer. */
+.ask .answer-stack { transform-origin: 0 0; }
+.ask .in-detail .answer-stack { transform: scale(2.36842) translateY(-18.59%); }
+.ask .study-intro .switch { gap: 4px 16px; }
+.ask .study-intro .switch button { font-size: clamp(1rem, 1.4vw, 1.25rem); }
+
+/* Only the unobstructed header of the 1400 × 2216 export is usable.
+   Frame the question at 64,61 and the issue status at 253,216. */
 .ask .thread .reader { margin: 0; }
 @media (min-width: 701px) {
-  .ask .thread .case-sh { grid-column: 1 / -1; }
-  .ask .thread .thread-copy { grid-column: 1; }
-  .ask .thread .reader { grid-column: 2; }
+  .ask .thread .reader { grid-column: 1 / -1; }
 }
-.ask .viewport { position: relative; overflow: hidden; aspect-ratio: 720 / 190; background: var(--c-white); }
+.ask .viewport { position: relative; overflow: hidden; aspect-ratio: 884 / 234; background: var(--c-white); }
 .ask .viewport img {
   position: absolute;
-  width: 157.9167%;
+  width: 158.371%;
   max-width: none;
   height: auto;
-  left: -7.2222%;
-  top: -26.3158%;
+  inset: 0;
   transform-origin: 0 0;
-  clip-path: inset(2.78% 0 86.67%);
+  transform: scale(1) translate(-4.57143%, -2.7527%);
+  clip-path: inset(0 0 86.65%);
 }
-.ask .show-next .viewport img {
-  transform: translate(-2.844%, -10.09%) scale(1.56);
-  clip-path: inset(9.9% 0 86.67%);
-}
+.ask .show-next .viewport img { transform: scale(2.45556) translate(-18.07143%, -9.74729%); }
 .ask .reader .case-caption {
   display: flex;
   justify-content: space-between;
@@ -51,6 +53,12 @@
 }
 .ask .thread-copy { display: grid; gap: 20px; }
 .ask .notes { max-width: 720px; }
+.ask .further { max-width: none; }
+.ask .trust { display: grid; gap: 16px; }
+.ask .further .process { margin-top: 48px; }
+@media (width > 700px) {
+  .ask .trust { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; }
+}
 .ask .notes summary { display: flex; gap: 16px; align-items: center; width: fit-content; list-style: none; }
 .ask summary::-webkit-details-marker { display: none; }
 .ask .notes summary::after {
@@ -69,7 +77,19 @@
 .ask .change .version { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 12px 24px; }
 .ask .change .edition-note { grid-column: 1 / -1; }
 .ask .change .case-shot { margin: 0; }
-.ask .gallery > .case-prose { max-width: 55ch; }
+.ask .gallery :is(.zoom, picture) { overflow: clip; }
+.ask .gallery .version:first-child img { transform: scale(1.655); transform-origin: 20.22% 21.52%; }
+.ask .gallery.in-detail .version:last-child img { transform: scale(2.38519) translate(-16.30435%, -22.04969%); }
+.ask .change .details {
+  border-top: 1px solid var(--theme-hairline);
+  padding-top: 8px;
+  gap: 0 clamp(12px, 2vw, 28px);
+}
+.ask .details button { font-size: clamp(1rem, 1.35vw, 1.25rem); }
+.ask .change.framed .zoom { position: relative; overflow: clip; }
+.ask .change.cropped .case-shot { min-height: 44px; justify-content: center; }
+.ask .change.framed .zoom img { position: absolute; inset: 0; transform-origin: 0 0; }
+.ask .change.cropped:not(.paired) .version { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .ask .gallery .case-caption { max-width: 64ch; }
 .ask .research .case-pairs { gap: 0; }
 .ask .research .case-pairs div {
@@ -80,10 +100,17 @@
 }
 .ask .research .case-pairs div + div { border-top: 1px solid var(--theme-hairline); }
 .ask .research dt { font-size: clamp(1.5rem, 2.3vw, 2rem); line-height: 1.12; letter-spacing: -.025em; max-width: 23ch; }
-.ask .process .case-shot { grid-column: 2; margin: 0; }
+.ask .board-studies { display: grid; gap: 48px; }
+.ask .board-studies .case-caption { max-width: 60ch; }
+.ask .board-studies strong { font-weight: inherit; color: var(--theme-text); }
 .ask .process .case-sh { position: sticky; top: calc(var(--toc-h, 62px) + 24px); }
-.ask .process picture { position: relative; overflow: hidden; aspect-ratio: 1 / 1.1; }
-.ask .process img { position: absolute; inset: 0; }
+/* Three windows into the 2170 × 4326 board. Each still opens the full export. */
+.ask .process picture { position: relative; overflow: hidden; aspect-ratio: 1140 / 648; }
+.ask .process img { position: absolute; inset: 0; transform-origin: 0 0; transform: scale(1.90351) translate(-4.6%, 0); }
+.ask .process figure:nth-child(2) picture { aspect-ratio: 627 / 412; }
+.ask .process figure:nth-child(2) img { transform: scale(3.46093) translate(-.46%, -21.22%); }
+.ask .process figure:nth-child(3) picture { aspect-ratio: 1050 / 274; }
+.ask .process figure:nth-child(3) img { transform: scale(2.06667) translate(-4.56%, -58%); }
 @media screen {
   .ask .is-ready:not(.paired) .version { grid-area: 1 / 1; }
   .ask .is-ready .version[aria-hidden="true"] { visibility: hidden; pointer-events: none; }
@@ -97,8 +124,10 @@
   }
 }
 @media screen and (prefers-reduced-motion: no-preference) {
-  .ask .reader .viewport img { transition: transform .45s var(--ease-spring), clip-path .45s var(--ease-spring); }
-  .ask .thread:has(button:focus-visible) .viewport img { transition: none; }
+  .ask .case-section:not(:has(.switch button:focus-visible)) :is(.answer-stack, .viewport img, .gallery img, .change .zoom img) {
+    transition: transform .45s var(--ease-spring), opacity .25s var(--ease-spring);
+  }
+  .ask .change.framed:not(:has(.switch button:focus-visible)) .zoom { transition: aspect-ratio .45s var(--ease-spring); }
 }
 @media (max-width: 700px) {
   .ask .case-section, .ask .change .version, .ask .research .case-pairs div { grid-template-columns: minmax(0, 1fr); }
@@ -106,7 +135,9 @@
   .ask .opener { --screen-ratio: 1.4; --magnification: 236%; }
   .ask .study-intro { gap: 12px; }
   .ask .answer-study .case-sh { font-size: clamp(2.625rem, 11vw, 4rem); }
-  .ask .process .case-shot { grid-column: 1; }
+  .ask .change.cropped:not(.paired) .version { grid-template-columns: minmax(0, 1fr); }
+  .ask .details button, .ask .study-intro .switch button { font-size: 1rem; }
+  .ask :is(.details.switch, .study-intro .switch) { column-gap: 12px; }
   .ask .process .case-sh { position: static; }
   .ask .change .version { gap: 12px; }
 }
@@ -116,6 +147,7 @@
   .ask .switch, .ask .jump { display: none !important; }
   .ask details::details-content { content-visibility: visible; }
   .ask .process .case-sh { position: static; }
-  .ask .process picture { aspect-ratio: auto; }
-  .ask .process img { position: static; }
+  .ask .change.framed .zoom { aspect-ratio: auto !important; }
+  .ask .change.framed .zoom img { position: static; transform: none !important; }
+  .ask .in-detail .answer-stack, .ask .gallery .version img { transform: none !important; }
 }

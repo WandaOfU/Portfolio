@@ -51,6 +51,7 @@
 <link rel="stylesheet" href="../../../assets/styles.css">
 <link rel="stylesheet" href="../../../assets/feature.css">
 <link rel="stylesheet" href="../../../assets/awardme.css">
+<link rel="stylesheet" href="../../../assets/studies.css">
 </head>
 <body>
 <div class="shell" id="view-case">
@@ -82,7 +83,7 @@
         <div class="still"><video autoplay muted loop playsinline preload="metadata" width="720" height="960" poster="../../../assets/editorial/awardme-2x.webp" src="../../../assets/editorial/awardme.mp4" aria-label="Эмалевый значок с пиксельным сердцем на лацкане пиджака."></video></div>
         <div class="cover-text">
           <p class="case-prose">Я&nbsp;спроектировал сервис, в&nbsp;котором компании выдают сотрудникам бейджи за&nbsp;навыки. Ссылку на&nbsp;бейдж можно добавить в&nbsp;резюме, чтобы работодатель проверил, кто его выдал и&nbsp;за&nbsp;что.</p>
-          <a class="jump link-hover" href="#creation">Как&nbsp;создать бейдж<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 2v15m-7-7 7 7 7-7"/></svg></a>
+          <a class="jump link-hover" href="#verification">Как&nbsp;проверить бейдж<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 2v15m-7-7 7 7 7-7"/></svg></a>
         </div>
         <div class="case-shot">
           <picture>
@@ -119,7 +120,7 @@
     <section class="case-section chapter split" id="creation" data-compare>
       <div class="chapter-copy">
         <h3 class="case-sh">Кто увидит бейдж</h3>
-        <p class="case-prose">Раньше автор начинал с&nbsp;загрузки картинки. Я&nbsp;перенёс выбор аудитории в&nbsp;начало формы, до&nbsp;названия и&nbsp;описания. В&nbsp;тексте для&nbsp;коллег можно оставить внутренние термины, а&nbsp;для&nbsp;рекрутера их&nbsp;лучше объяснить.</p>
+        <p class="case-prose">Я&nbsp;перенёс выбор аудитории в&nbsp;начало формы. Для&nbsp;коллег проект можно назвать так, как&nbsp;принято в&nbsp;команде. Если бейдж попадёт в&nbsp;резюме, лучше объяснить, над&nbsp;чем работал человек.</p>
         <div class="study-controls">
           <div class="switch" role="group" aria-label="Видимость бейджа" hidden>
             <button type="button" aria-pressed="false">До</button>
@@ -133,13 +134,15 @@
       </div>
       <div class="versions">
         <figure class="case-shot version">
+          <span class="mono">До</span>
           <picture>
             <img src="../../../assets/cases/awardme-create-before.webp" width="1211" height="1294" loading="lazy" decoding="async"
                  alt="В первой версии формы переключатель «Доступен публично» стоит под изображением бейджа.">
           </picture>
-          <figcaption class="case-caption"><span class="mono">До</span> Под&nbsp;картинкой&nbsp;— переключатель «Доступен публично»</figcaption>
+          <figcaption class="case-caption">Под&nbsp;картинкой&nbsp;— переключатель «Доступен публично».</figcaption>
         </figure>
         <figure class="case-shot version">
+          <span class="mono">После</span>
           <picture>
             <source type="image/webp" srcset="../../../assets/cases/awardme-create-900.webp 900w, ../../../assets/cases/awardme-create-1440.webp 1440w, ../../../assets/cases/awardme-create-2x.webp 4320w" sizes="(max-width: 700px) 270vw, 1800px">
             <img src="../../../assets/cases/awardme-create-900.jpg"
@@ -148,7 +151,7 @@
                  alt="Первый из трёх шагов. Сначала автор выбирает, кто увидит бейдж, затем заполняет название и описание и загружает изображение."
                  width="1440" height="1050" loading="lazy" decoding="async">
           </picture>
-          <figcaption class="case-caption"><span class="mono">После</span> Обе настройки видны сразу, у&nbsp;каждой есть пояснение</figcaption>
+          <figcaption class="case-caption">Обе настройки видны сразу, у&nbsp;каждой есть пояснение.</figcaption>
         </figure>
       </div>
     </section>
@@ -171,13 +174,15 @@
       </div>
       <div class="versions">
         <figure class="case-shot version">
+          <span class="mono">До</span>
           <picture>
             <img src="../../../assets/cases/awardme-badge-before.webp" width="1253" height="1294" loading="lazy" decoding="async"
                  alt="Страница Cloud.ru Cloud Fundamentals. Справа от бейджа идут описание, критерии, ссылка и теги.">
           </picture>
-          <figcaption class="case-caption"><span class="mono">До</span> Теги идут после критериев и&nbsp;ссылки на&nbsp;материал</figcaption>
+          <figcaption class="case-caption">Теги идут после критериев и&nbsp;ссылки на&nbsp;материал.</figcaption>
         </figure>
         <figure class="case-shot version">
+          <span class="mono">После</span>
           <picture>
             <source type="image/webp" srcset="../../../assets/cases/awardme-badge-900.webp 900w, ../../../assets/cases/awardme-badge-1440.webp 1440w, ../../../assets/cases/awardme-badge-2x.webp 4320w" sizes="(max-width: 700px) 195vw, 1660px">
             <img src="../../../assets/cases/awardme-badge-900.jpg"
@@ -186,45 +191,49 @@
                  alt="Бейдж «Любитель технологий». Справа указаны Cloud.ru, навыки и условия получения."
                  width="1440" height="1044" loading="lazy" decoding="async">
           </picture>
-          <figcaption class="case-caption"><span class="mono">После</span> Сразу под&nbsp;описанием видны навыки и&nbsp;условия получения</figcaption>
+          <figcaption class="case-caption">Сразу под&nbsp;описанием видны навыки и&nbsp;условия получения.</figcaption>
         </figure>
       </div>
     </section>
 
-    <section class="case-section chapter split" id="verification">
+    <section class="case-section chapter wide" id="verification">
       <div class="chapter-copy">
         <h3 class="case-sh">Как&nbsp;проверить бейдж</h3>
-        <p class="case-prose">Между созданием бейджа и&nbsp;его выдачей может пройти больше года. На&nbsp;странице проверки я&nbsp;показал обе даты.</p>
+        <p class="case-prose">Бейдж могут создать за&nbsp;год до&nbsp;того, как&nbsp;его получит сотрудник. Чтобы эти даты нельзя было перепутать, я&nbsp;показал их&nbsp;в&nbsp;отдельных строках и&nbsp;рядом с&nbsp;датой выдачи указал получателя.</p>
         <div class="switch" role="group" aria-label="Ход проверки" hidden>
-          <button type="button" aria-pressed="true">Идёт проверка</button>
-          <button type="button" aria-pressed="false">Бейдж проверен</button>
+          <button type="button" aria-pressed="false">Идёт проверка</button>
+          <button type="button" aria-pressed="true">Бейдж проверен</button>
         </div>
+        <button class="jump verification-replay" type="button" hidden>Повторить проверку</button>
       </div>
-      <div class="award-views" aria-live="polite">
-        <figure class="case-shot">
-          <picture>
-            <img src="../../../assets/cases/awardme-checking.webp" srcset="../../../assets/cases/awardme-checking.webp 1x, ../../../assets/cases/awardme-checking-2x.webp 2x" width="464" height="518" loading="lazy" decoding="async"
-                 alt="Бейдж выдала Cloud.ru. Три поля ещё загружаются.">
-          </picture>
-          <figcaption class="case-caption">Уже видно, кто выдал бейдж. Имя получателя и&nbsp;обе даты ещё загружаются.</figcaption>
-        </figure>
-        <figure class="case-shot">
-          <picture>
-            <img src="../../../assets/cases/awardme-verified.webp" srcset="../../../assets/cases/awardme-verified.webp 1x, ../../../assets/cases/awardme-verified-2x.webp 2x" width="464" height="518" loading="lazy" decoding="async"
-                 alt="Бейдж Cloud.ru создан 21 марта 2024 года. Роман Комаров получил его 1 апреля 2025 года. Бейдж проверен.">
-          </picture>
-          <figcaption class="case-caption">Cloud.ru создала бейдж&nbsp;21&nbsp;марта 2024&nbsp;года и&nbsp;выдала его Роману Комарову 1&nbsp;апреля 2025&nbsp;года.</figcaption>
-        </figure>
+      <div class="verification-pair">
+        <div class="award-views" aria-live="polite">
+          <figure class="case-shot">
+            <picture>
+              <img src="../../../assets/cases/awardme-checking.webp" srcset="../../../assets/cases/awardme-checking.webp 1x, ../../../assets/cases/awardme-checking-2x.webp 2x" width="464" height="518" loading="lazy" decoding="async"
+                   alt="Бейдж выдала Cloud.ru. Три поля ещё загружаются.">
+            </picture>
+            <figcaption class="case-caption">Уже видно, кто выдал бейдж. Имя получателя и&nbsp;обе даты ещё загружаются.</figcaption>
+          </figure>
+          <figure class="case-shot">
+            <picture>
+              <img src="../../../assets/cases/awardme-verified.webp" srcset="../../../assets/cases/awardme-verified.webp 1x, ../../../assets/cases/awardme-verified-2x.webp 2x" width="464" height="518" loading="lazy" decoding="async"
+                   alt="Бейдж Cloud.ru создан 21 марта 2024 года. Роман Комаров получил его 1 апреля 2025 года. Бейдж проверен.">
+            </picture>
+            <figcaption class="case-caption">Cloud.ru создала бейдж&nbsp;21&nbsp;марта 2024&nbsp;года и&nbsp;выдала его Роману Комарову 1&nbsp;апреля 2025&nbsp;года.</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
-    <section class="case-section chapter reverse" id="dashboard">
+    <section class="case-section chapter wide" id="dashboard">
       <div class="chapter-copy">
         <h3 class="case-sh">Новая награда на&nbsp;главной</h3>
         <p class="case-prose">Новый бейдж я&nbsp;вынес на&nbsp;самую крупную плитку. Прямо с&nbsp;главной его можно отправить коллегам.</p>
         <div class="switch" role="group" aria-label="Вид главной страницы" hidden>
           <button type="button" aria-pressed="true">Обычный вид</button>
           <button type="button" aria-pressed="false">Новый бейдж</button>
+          <button type="button" data-pair aria-pressed="false">Сравнить</button>
         </div>
       </div>
       <div class="award-views" aria-live="polite">
@@ -260,7 +269,7 @@
             <img src="../../../assets/cases/awardme-link.webp" srcset="../../../assets/cases/awardme-link.webp 1x, ../../../assets/cases/awardme-link-2x.webp 2x" width="464" height="412" loading="lazy" decoding="async"
                  alt="Открыта вкладка «Ссылка». В поле — адрес страницы бейджа.">
           </picture>
-          <figcaption class="case-caption">Ссылка ведёт на&nbsp;страницу проверки</figcaption>
+          <figcaption class="case-caption">Ссылка ведёт на&nbsp;страницу проверки.</figcaption>
         </figure>
         <figure class="case-shot">
           <picture>
@@ -290,13 +299,15 @@
       </div>
       <div class="versions">
         <figure class="case-shot version">
+          <span class="mono">До</span>
           <picture>
             <img src="../../../assets/cases/awardme-company-before.webp" width="1021" height="4096" loading="lazy" decoding="async"
                  alt="Ранний каталог Cloud.ru с двумя вкладками и длинной сеткой бейджей в три колонки.">
           </picture>
-          <figcaption class="case-caption"><span class="mono">До</span> Весь каталог Cloud.ru на&nbsp;одной странице</figcaption>
+          <figcaption class="case-caption">Весь каталог Cloud.ru на&nbsp;одной странице.</figcaption>
         </figure>
         <figure class="case-shot version">
+          <span class="mono">После</span>
           <picture>
             <source type="image/webp" srcset="../../../assets/cases/awardme-company-900.webp 900w, ../../../assets/cases/awardme-company-1440.webp 1440w, ../../../assets/cases/awardme-company-2x.webp 4320w" sizes="(max-width: 700px) 135vw, 1710px">
             <img src="../../../assets/cases/awardme-company-900.jpg"
@@ -305,36 +316,42 @@
                  alt="Каталог Cloud.ru. Над сеткой бейджей — вкладки, поиск и сортировка, под ней — номера страниц."
                  width="1440" height="1102" loading="lazy" decoding="async">
           </picture>
-          <figcaption class="case-caption"><span class="mono">После</span> Над&nbsp;бейджами появились поиск и&nbsp;сортировка, под&nbsp;ними&nbsp;— номера страниц</figcaption>
+          <figcaption class="case-caption">Над&nbsp;бейджами появились поиск и&nbsp;сортировка, под&nbsp;ними&nbsp;— номера страниц.</figcaption>
         </figure>
       </div>
     </section>
 
-    <section class="case-section chapter reverse" id="admin">
+    <section data-lens class="case-section chapter reverse" id="admin">
       <div class="chapter-copy">
-        <h3 class="case-sh">Администрирование</h3>
-        <p class="case-prose">Администратор управляет бейджами, коллекциями, участниками и&nbsp;интеграциями. В&nbsp;ленте видно, кто внёс изменения и&nbsp;когда.</p>
+        <h3 class="case-sh">Кто выдал бейдж</h3>
+        <p class="case-prose">Администратор управляет бейджами, коллекциями, участниками и&nbsp;интеграциями. Вверху страницы можно закрепить бейджи и&nbsp;коллекции.</p>
+        <div class="switch" hidden role="group" aria-label="Кто выдал бейдж">
+          <button type="button" data-crop=".262 .522 .661 .277">Лента</button>
+          <button type="button" data-crop=".262 .245 .661 .277">Закреплённое</button>
+          <button type="button" data-crop="0 0 1 1">Общий вид</button>
+        </div>
       </div>
       <figure class="case-shot">
         <picture>
-          <source type="image/webp" srcset="../../../assets/cases/awardme-admin-900.webp 865w, ../../../assets/cases/awardme-admin-1800.webp 1730w, ../../../assets/cases/awardme-admin-2x.webp 2880w" sizes="(max-width: 1168px) 100vw, 1120px">
+          <source type="image/webp" srcset="../../../assets/cases/awardme-admin-900.webp 865w, ../../../assets/cases/awardme-admin-1800.webp 1730w, ../../../assets/cases/awardme-admin-2x.webp 2880w" sizes="(max-width: 700px) 180vw, 1440px">
           <img src="../../../assets/cases/awardme-admin-900.jpg"
                srcset="../../../assets/cases/awardme-admin-900.jpg 865w, ../../../assets/cases/awardme-admin-1800.jpg 1730w"
                sizes="(max-width: 1168px) 100vw, 1120px"
                alt="Слева — разделы админки. Справа — закреплённые бейджи, коллекции и лента изменений с именами участников."
                width="1730" height="1800" loading="lazy" decoding="async">
         </picture>
-        <figcaption class="case-caption">Закреплённые бейджи и&nbsp;коллекции&nbsp;— над&nbsp;лентой изменений</figcaption>
+        <figcaption class="case-caption">В&nbsp;ленте видно, кто создал или выдал бейдж и&nbsp;когда.</figcaption>
       </figure>
     </section>
 
     <section class="case-section chapter wide" id="profile">
       <div class="chapter-copy">
         <h3 class="case-sh">Кто видит награды</h3>
-        <p class="case-prose">Владелец профиля видит восемь бейджей, а&nbsp;гость&nbsp;— четыре. Замком отмечены награды для&nbsp;сотрудников компании, перечёркнутым глазом&nbsp;— те, которые владелец скрыл сам.</p>
+        <p class="case-prose">Владелец видит в&nbsp;профиле и&nbsp;те&nbsp;бейджи, которые скрыты от&nbsp;гостей. Замком я&nbsp;отметил награды, которые компания разрешила показывать только сотрудникам. Перечёркнутым глазом&nbsp;— те, которые скрыл сам владелец.</p>
         <div class="switch" role="group" aria-label="Режим просмотра профиля" hidden>
           <button type="button" aria-pressed="true">Владелец</button>
           <button type="button" aria-pressed="false">Гость</button>
+          <button type="button" data-pair aria-pressed="false">Сравнить</button>
         </div>
       </div>
       <div class="award-views" aria-live="polite">
@@ -344,7 +361,7 @@
             <img src="../../../assets/cases/awardme-owner.webp" srcset="../../../assets/cases/awardme-owner.webp 1x, ../../../assets/cases/awardme-owner-2x.webp 2x" width="1008" height="528" loading="lazy" decoding="async"
                  alt="Восемь наград в профиле. У трёх стоит замок, у двух — перечёркнутый глаз. На одной карточке оба значка.">
           </picture>
-          <figcaption class="case-caption">Один из&nbsp;бейджей владелец скрыл даже от&nbsp;коллег</figcaption>
+          <figcaption class="case-caption">Владелец видит восемь бейджей. Один из&nbsp;них он&nbsp;скрыл даже от&nbsp;коллег.</figcaption>
         </figure>
         <figure class="case-shot">
           <picture>
@@ -352,21 +369,23 @@
             <img src="../../../assets/cases/awardme-guest.webp" srcset="../../../assets/cases/awardme-guest.webp 1x, ../../../assets/cases/awardme-guest-2x.webp 2x" width="1008" height="268" loading="lazy" decoding="async"
                  alt="Гость видит четыре награды. Две из них называются «Архитектор», остальные — «Эксперт во всем» и «Любитель Технологий».">
           </picture>
-          <figcaption class="case-caption">В&nbsp;гостевом профиле четыре публичных бейджа стоят рядом</figcaption>
+          <figcaption class="case-caption">В&nbsp;гостевом профиле четыре публичных бейджа стоят рядом.</figcaption>
         </figure>
       </div>
     </section>
 
     <p class="case-note mono">В&nbsp;макетах приведены примеры данных о&nbsp;компаниях и&nbsp;участниках.</p>
 
-    <nav class="case-next" aria-label="Другие работы">
+    <nav class="case-next preview" aria-label="Другие работы">
       <a class="case-next-item" href="../cloud-ru-site/">
-        <span class="case-next-label mono">Следующий кейс</span>
+        <span class="next-art"><span class="stream" aria-hidden="true">
+            <span class="stream-byline"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M2 13v6M9 7v18M16 1v30M23 7v18M30 13v6"/></svg>Пересказ от&nbsp;GigaChat</span>
+            <span class="stream-copy">Виртуальная машина&nbsp;— это виртуальный сервер, развернутый на&nbsp;вычислительных ресурсах платформы Cloud.ru Evolution.</span>
+          </span></span>
+        <span class="case-next-label mono">(02) Следующий кейс</span>
         <span class="case-next-title">Сайт Cloud.ru</span>
       </a>
-      <a class="case-next-item" href="../../projects/">
-        <span class="case-next-title">Все проекты</span>
-      </a>
+      <a class="feature-link link-hover" href="../../projects/">Все проекты<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
     </nav>
   </main>
 
@@ -393,5 +412,6 @@
 <script src="../../../assets/app.js"></script>
 <script src="../../../assets/ask.js"></script>
 <script src="../../../assets/awardme.js"></script>
+<script src="../../../assets/studies.js"></script>
 </body>
 </html>

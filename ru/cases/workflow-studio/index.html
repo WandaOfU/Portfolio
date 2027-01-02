@@ -82,7 +82,7 @@
         <div class="still"><video autoplay muted loop playsinline preload="metadata" width="720" height="960" poster="../../../assets/editorial/workflow-2x.webp" src="../../../assets/editorial/workflow.mp4" aria-label="Световой импульс проходит по металлической схеме и разделяется на три ветки."></video></div>
         <div class="cover-text">
           <p class="case-prose">Я&nbsp;спроектировал редактор сценариев для&nbsp;Cloud.ru Evolution. Инженер описывает задачу, а&nbsp;агент предлагает схему, которую можно править вручную.</p>
-          <a class="jump link-hover" href="#agent">Посмотреть пример<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 2v15m-7-7 7 7 7-7"/></svg></a>
+          <a class="jump link-hover" href="#agent">Посмотреть схему<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 2v15m-7-7 7 7 7-7"/></svg></a>
         </div>
         <div class="case-shot">
           <picture>
@@ -107,26 +107,34 @@
 
     <nav class="case-toc mono" aria-label="Разделы кейса">
       <a href="#agent" class="link-hover">Запрос</a>
+      <a href="#confirmation" class="link-hover">Подтверждение</a>
       <a href="#result" class="link-hover">Связи</a>
       <a href="#entry" class="link-hover">Начало работы</a>
       <a href="#catalog" class="link-hover">Шаги</a>
+      <a href="#environment" class="link-hover">Окружения</a>
       <a href="#scenarios" class="link-hover">Сценарии</a>
     </nav>
 
     <section class="case-section spread-story" id="agent" data-study>
       <div class="story-copy">
-        <h3 class="case-sh">Окружение для&nbsp;разработки</h3>
-        <p class="case-prose">Я&nbsp;оставил запрос слева от&nbsp;схемы, чтобы инженер мог сверить с&nbsp;ним все шесть шагов. Вкладка YAML открывает код сценария.</p>
-        <div class="switch" role="group" aria-label="Работа агента" hidden>
-            <button type="button" aria-pressed="true">Запрос</button>
-            <button type="button" aria-pressed="false">Результат</button>
+        <h3 class="case-sh">Один запрос, шесть шагов</h3>
+        <p class="case-prose">«Создай Dev-окружение на&nbsp;базе Kubernetes и&nbsp;PostgreSQL». Запрос остаётся слева, чтобы инженер мог сверить с&nbsp;ним каждый шаг.</p>
+        <div class="agent-controls">
+          <div class="switch" role="group" aria-label="Работа агента" hidden>
+            <button type="button" aria-pressed="false">Запрос</button>
+            <button type="button" aria-pressed="true">Результат</button>
           </div>
+          <button type="button" class="scale-view jump" hidden>
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="5.75"/><path d="m12.25 12.25 5 5M5 8h6"/><path class="plus" d="M8 5v6"/></svg>
+            <span>Крупнее</span><span hidden>Общий вид</span>
+          </button>
+        </div>
       </div>
       <div class="study-frames" aria-live="polite">
         <figure class="case-shot">
-            <img src="../../../assets/cases/workflow-canvas-agent.png" srcset="../../../assets/cases/workflow-canvas-agent.png 1x, ../../../assets/cases/workflow-canvas-agent-2x.webp 2x" width="1440" height="800" loading="lazy" decoding="async"
+            <img src="../../../assets/cases/workflow-canvas-agent.png" srcset="../../../assets/cases/workflow-canvas-agent.png 1440w, ../../../assets/cases/workflow-canvas-agent-2x.webp 2880w, ../../../assets/cases/workflow-canvas-agent-detail.webp 5760w" sizes="(max-width: 700px) 395vw, 2990px" width="1440" height="800" loading="lazy" decoding="async"
                  alt="Слева остаётся запрос на создание среды разработки. Справа виден индикатор загрузки.">
-            <figcaption class="case-caption">«Создай Dev-окружение на&nbsp;базе Kubernetes и&nbsp;PostgreSQL».</figcaption>
+            <figcaption class="case-caption">Агент получил запрос и&nbsp;собирает схему.</figcaption>
           </figure>
         <figure class="case-shot">
             <img src="../../../assets/cases/workflow-canvas-dev.png" srcset="../../../assets/cases/workflow-canvas-dev.png 1x, ../../../assets/cases/workflow-canvas-dev-2x.webp 2x" width="1440" height="800" loading="lazy" decoding="async"
@@ -136,10 +144,42 @@
       </div>
     </section>
 
+    <section class="case-section spread-story" id="confirmation">
+      <div class="story-copy">
+        <h3 class="case-sh">Что&nbsp;решает инженер</h3>
+        <p class="case-prose">В&nbsp;отдельном сценарии агент предлагает добавить ручную проверку перед выкладкой на&nbsp;тестовый стенд. Инженер может принять предложение или отклонить его. После выбора вместо кнопок в&nbsp;чате виден статус решения.</p>
+      </div>
+      <figure class="approval">
+        <div class="approval-stage">
+          <div class="approval-message">
+            <div class="approval-status" role="status" aria-atomic="true">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <circle cx="10" cy="10" r="8"/>
+                <path d="M10 5.5v5.5m0 1.8v1.7" data-icon="pending"/>
+                <path d="m5.8 10 2.8 2.8 5.6-5.6" data-icon="accepted"/>
+                <path d="m6.8 6.8 6.4 6.4m0-6.4-6.4 6.4" data-icon="declined"/>
+              </svg>
+              <span>Требуется подтверждение</span>
+            </div>
+            <p id="approval-question">Добавить ручную проверку перед выкладкой на&nbsp;тестовый стенд?</p>
+            <div class="approval-actions" role="group" aria-labelledby="approval-question" hidden>
+              <button type="button" data-choice="declined" data-status="Отклонено">Отклонить</button>
+              <button type="button" data-choice="accepted" data-status="Подтверждено">Подтвердить</button>
+              <button type="button" data-choice="pending" hidden>
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8a7 7 0 1 1 .5 5M3 2v6h6"/></svg>
+                Выбрать заново
+              </button>
+            </div>
+          </div>
+        </div>
+        <figcaption class="case-caption">Здесь инженер решает, добавить ли&nbsp;шаг в&nbsp;сценарий. Сама выкладка не&nbsp;запускается.</figcaption>
+      </figure>
+    </section>
+
     <section class="case-section spread-story" id="result" data-study>
       <div class="story-copy">
         <h3 class="case-sh">Как&nbsp;связаны шаги</h3>
-        <p class="case-prose">Для&nbsp;кластера Kubernetes сначала нужна сеть. Три сервиса за&nbsp;одним API Gateway можно запускать независимо друг от&nbsp;друга.</p>
+        <p class="case-prose">В&nbsp;первом сценарии я&nbsp;соединил шаги в&nbsp;цепочку. Сначала нужна сеть, потом можно создать кластер Kubernetes. Во&nbsp;втором от&nbsp;API Gateway расходятся три ветки. Сервисы могут запускаться независимо друг от&nbsp;друга.</p>
         <div class="switch" role="group" aria-label="Тип связей" hidden>
             <button type="button" aria-pressed="false">Цепочка</button>
             <button type="button" aria-pressed="true">Ветвление</button>
@@ -154,29 +194,50 @@
             <figcaption class="case-caption">После триггера идут SNAT и&nbsp;подсеть, затем кластер Kubernetes, пул узлов и&nbsp;PostgreSQL.</figcaption>
           </figure>
         <figure class="case-shot">
-            <picture><img src="../../../assets/cases/workflow-canvas-api.png" srcset="../../../assets/cases/workflow-canvas-api.png 1x, ../../../assets/cases/workflow-canvas-api-2x.webp 2x" width="1440" height="800" loading="lazy" decoding="async"
+            <picture><img src="../../../assets/cases/workflow-canvas-api.png" srcset="../../../assets/cases/workflow-canvas-api.png 1440w, ../../../assets/cases/workflow-canvas-api-2x.webp 2880w, ../../../assets/cases/workflow-canvas-api-detail.webp 4320w" sizes="(max-width: 700px) 280vw, 2120px" width="1440" height="800" loading="lazy" decoding="async"
                  alt="От триггера связь идёт к API Gateway, затем расходится к трём контейнерным сервисам."></picture>
-            <figcaption class="case-caption">Каждый из&nbsp;трёх сервисов можно запустить независимо от&nbsp;двух других</figcaption>
+            <figcaption class="case-caption">Каждый из&nbsp;трёх сервисов можно запустить независимо от&nbsp;двух других.</figcaption>
           </figure>
       </div>
     </section>
 
-    <section class="case-section spread-story" id="entry">
+    <section class="case-section spread-story" id="entry" data-study>
       <div class="story-copy">
         <h3 class="case-sh">С&nbsp;чего начать</h3>
         <p class="case-prose">Можно написать запрос агенту или выбрать подходящий шаблон под&nbsp;полем ввода.</p>
+        <div class="switch" role="group" aria-label="Шаблоны сценариев" hidden>
+          <button type="button" aria-pressed="true">Главная</button>
+          <button type="button" aria-pressed="false">DevOps</button>
+          <button type="button" aria-pressed="false">MLOps</button>
+        </div>
       </div>
-      <figure class="case-shot">
-            <picture>
-          <source type="image/webp" srcset="../../../assets/cases/workflow-home-900.webp 900w, ../../../assets/cases/workflow-home-1440.webp 1440w, ../../../assets/cases/workflow-home-2x.webp 3600w" sizes="(max-width: 700px) 230vw, 1680px">
-          <img src="../../../assets/cases/workflow-home-900.jpg"
-               srcset="../../../assets/cases/workflow-home-900.jpg 900w, ../../../assets/cases/workflow-home-1440.jpg 1440w"
-               sizes="(max-width: 1168px) 100vw, 1120px"
-               alt="На главном экране есть поле запроса, категории задач и шаблоны. Среди категорий — инференс, CI/CD, облачные события и контейнеры."
-               width="1440" height="800" loading="lazy" decoding="async">
-        </picture>
-            <figcaption class="case-caption">Шаблоны сгруппированы по&nbsp;задачам, среди них CI/CD и&nbsp;работа с&nbsp;контейнерами</figcaption>
-          </figure>
+      <div class="study-frames" aria-live="polite">
+        <figure class="case-shot">
+              <picture>
+            <source type="image/webp" srcset="../../../assets/cases/workflow-home-900.webp 900w, ../../../assets/cases/workflow-home-1440.webp 1440w, ../../../assets/cases/workflow-home-2x.webp 3600w" sizes="(max-width: 700px) 230vw, 1680px">
+            <img src="../../../assets/cases/workflow-home-900.jpg"
+                 srcset="../../../assets/cases/workflow-home-900.jpg 900w, ../../../assets/cases/workflow-home-1440.jpg 1440w"
+                 sizes="(max-width: 1168px) 100vw, 1120px"
+                 alt="На главном экране есть поле запроса, категории задач и шаблоны. Среди категорий — инференс, CI/CD, облачные события и контейнеры."
+                 width="1440" height="800" loading="lazy" decoding="async">
+          </picture>
+              <figcaption class="case-caption">Шаблоны сгруппированы по&nbsp;задачам, среди них CI/CD и&nbsp;работа с&nbsp;контейнерами.</figcaption>
+            </figure>
+        <figure class="case-shot">
+          <picture>
+            <img src="../../../assets/cases/workflow-templates-devops.webp" width="3264" height="1920" loading="lazy" decoding="async"
+                 alt="Четыре шаблона CI/CD, среди них сборка образа и деплой в Container Apps.">
+          </picture>
+          <figcaption class="case-caption">В&nbsp;DevOps можно выбрать сборку образа из&nbsp;репозитория или настроить деплой в&nbsp;Kubernetes при&nbsp;каждом пуше.</figcaption>
+        </figure>
+        <figure class="case-shot">
+          <picture>
+            <img src="../../../assets/cases/workflow-templates-mlops.webp" width="3264" height="1920" loading="lazy" decoding="async"
+                 alt="Шаблоны для обновления базы знаний, тестирования GPU, обучения и подготовки рабочей среды.">
+          </picture>
+          <figcaption class="case-caption">В&nbsp;MLOps я&nbsp;вынес обновление базы знаний в&nbsp;отдельную группу RAG.</figcaption>
+        </figure>
+      </div>
     </section>
 
     <section class="case-section spread-story" id="catalog" data-study>
@@ -189,6 +250,10 @@
             <button type="button" aria-pressed="false">Утилиты</button>
             <button type="button" aria-pressed="false">AI Factory</button>
           </div>
+        <button type="button" class="scale-view jump" hidden>
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="5.75"/><path d="m12.25 12.25 5 5M5 8h6"/><path class="plus" d="M8 5v6"/></svg>
+          <span>Панель крупнее</span><span hidden>Показать холст</span>
+        </button>
       </div>
       <div class="study-frames" aria-live="polite">
         <figure class="case-shot">
@@ -197,20 +262,62 @@
             <figcaption class="case-caption">Кнопка «Добавить» справа внизу открывает каталог шагов.</figcaption>
           </figure>
         <figure class="case-shot">
-            <img src="../../../assets/cases/workflow-drawer-catalog.png" srcset="../../../assets/cases/workflow-drawer-catalog.png 1x, ../../../assets/cases/workflow-drawer-catalog-2x.webp 2x" width="464" height="800" loading="lazy" decoding="async"
+            <img src="../../../assets/cases/workflow-drawer-catalog.png" srcset="../../../assets/cases/workflow-drawer-catalog.png 464w, ../../../assets/cases/workflow-drawer-catalog-2x.webp 928w, ../../../assets/cases/workflow-drawer-catalog-detail.webp 1856w" sizes="(max-width: 700px) 100vw, 760px" width="464" height="800" loading="lazy" decoding="async"
                  alt="Каталог с девятью разделами от утилит до платформы данных.">
             <figcaption class="case-caption">В&nbsp;каждом разделе&nbsp;— описание и&nbsp;список шагов.</figcaption>
           </figure>
         <figure class="case-shot">
-            <img src="../../../assets/cases/workflow-drawer-utils.png" srcset="../../../assets/cases/workflow-drawer-utils.png 1x, ../../../assets/cases/workflow-drawer-utils-2x.webp 2x" width="464" height="800" loading="lazy" decoding="async"
+            <img src="../../../assets/cases/workflow-drawer-utils.png" srcset="../../../assets/cases/workflow-drawer-utils.png 464w, ../../../assets/cases/workflow-drawer-utils-2x.webp 928w, ../../../assets/cases/workflow-drawer-utils-detail.webp 1856w" sizes="(max-width: 700px) 100vw, 760px" width="464" height="800" loading="lazy" decoding="async"
                  alt="Утилиты для работы со скриптами, HTTP и запуском задач.">
             <figcaption class="case-caption">В&nbsp;утилитах можно выбрать Bash-скрипт, HTTP-коннектор или Runner.</figcaption>
           </figure>
         <figure class="case-shot">
-            <img src="../../../assets/cases/workflow-drawer-ai.png" srcset="../../../assets/cases/workflow-drawer-ai.png 1x, ../../../assets/cases/workflow-drawer-ai-2x.webp 2x" width="464" height="800" loading="lazy" decoding="async"
+            <img src="../../../assets/cases/workflow-drawer-ai.png" srcset="../../../assets/cases/workflow-drawer-ai.png 464w, ../../../assets/cases/workflow-drawer-ai-2x.webp 928w, ../../../assets/cases/workflow-drawer-ai-detail.webp 1856w" sizes="(max-width: 700px) 100vw, 760px" width="464" height="800" loading="lazy" decoding="async"
                  alt="В AI Factory пять карточек для работы с моделями, данными и агентами.">
             <figcaption class="case-caption">В&nbsp;AI Factory инженер выбирает шаг для&nbsp;инференса, создания агента или сборки RAG-системы.</figcaption>
           </figure>
+      </div>
+    </section>
+
+    <section class="case-section spread-story" id="environment" data-study>
+      <div class="story-copy">
+        <h3 class="case-sh">Где запустить сценарий</h3>
+        <p class="case-prose">На&nbsp;нижней панели я&nbsp;поставил рядом окружение и&nbsp;ветку. В&nbsp;списке видно, какие окружения недоступны, а&nbsp;какие удалены. У&nbsp;каждого доступного окружения указано число связанных с&nbsp;ним сценариев.</p>
+        <figure class="case-shot">
+          <picture>
+            <img src="../../../assets/cases/workflow-editor.webp" width="1668" height="246" loading="lazy" decoding="async"
+                 alt="Панель редактора. Выбраны Visual, DevInfra и Main.">
+          </picture>
+          <figcaption class="case-caption">Выбраны окружение DevInfra и&nbsp;ветка Main. Слева можно переключиться со&nbsp;схемы на&nbsp;YAML.</figcaption>
+        </figure>
+        <div class="switch" role="group" aria-label="Работа с окружениями" hidden>
+          <button type="button" aria-pressed="true">Список</button>
+          <button type="button" aria-pressed="false">Статусы</button>
+          <button type="button" aria-pressed="false">Добавление</button>
+        </div>
+      </div>
+      <div class="study-frames" aria-live="polite">
+        <figure class="case-shot">
+          <picture>
+            <img src="../../../assets/cases/workflow-environments.webp" width="4320" height="2424" loading="lazy" decoding="async"
+                 alt="Список окружений со статусами и кнопкой создания.">
+          </picture>
+          <figcaption class="case-caption">Под&nbsp;названием окружения видны адрес и&nbsp;облачный сервис.</figcaption>
+        </figure>
+        <figure class="case-shot">
+          <picture>
+            <img src="../../../assets/cases/workflow-environments.webp" width="4320" height="2424" loading="lazy" decoding="async"
+                 alt="Три состояния окружения. Онлайн, недоступна и удалена.">
+          </picture>
+          <figcaption class="case-caption">Статус я&nbsp;поставил рядом с&nbsp;названием окружения.</figcaption>
+        </figure>
+        <figure class="case-shot">
+          <picture>
+            <img src="../../../assets/cases/workflow-environment-add.webp" width="2140" height="1284" loading="lazy" decoding="async"
+                 alt="Выбор сервиса для нового окружения. Managed Kubernetes, Distributed Train, Container Jobs или ML Inference.">
+          </picture>
+          <figcaption class="case-caption">При&nbsp;добавлении окружения инженер выбирает сервис. Под&nbsp;каждым названием я&nbsp;описал, для&nbsp;каких задач он&nbsp;подходит.</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -218,30 +325,38 @@
       <div class="story-copy">
         <h3 class="case-sh">Поиск сценария</h3>
         <p class="case-prose">Сценарии, собранные вручную и&nbsp;с&nbsp;помощью агента, попадают в&nbsp;общий список. Поиск работает по&nbsp;названию и&nbsp;имени автора.</p>
+        <div class="switch" role="group" aria-label="Столбцы списка" hidden>
+          <button type="button" aria-pressed="true">Список</button>
+          <button type="button" aria-pressed="false">Автор</button>
+          <button type="button" aria-pressed="false">Даты</button>
+        </div>
       </div>
       <figure class="case-shot">
-            <picture>
-          <source type="image/webp" srcset="../../../assets/cases/workflow-scenarios-900.webp 900w, ../../../assets/cases/workflow-scenarios-1440.webp 1440w, ../../../assets/cases/workflow-scenarios-2x.webp 2880w" sizes="(max-width: 1168px) 100vw, 1120px">
+        <picture>
+          <source type="image/webp" srcset="../../../assets/cases/workflow-scenarios-900.webp 900w, ../../../assets/cases/workflow-scenarios-1440.webp 1440w, ../../../assets/cases/workflow-scenarios-2x.webp 2880w, ../../../assets/cases/workflow-scenarios-detail.webp 4320w" sizes="(max-width: 700px) 280vw, 2180px">
           <img src="../../../assets/cases/workflow-scenarios-900.jpg"
                srcset="../../../assets/cases/workflow-scenarios-900.jpg 900w, ../../../assets/cases/workflow-scenarios-1440.jpg 1440w"
-               sizes="(max-width: 1168px) 100vw, 1120px"
+               sizes="(max-width: 700px) 280vw, 2180px"
                alt="В таблице сценариев видны автор, дата создания и дата последнего изменения."
                width="1440" height="808" loading="lazy" decoding="async">
         </picture>
-            <figcaption class="case-caption">Рядом с&nbsp;названием видны автор и&nbsp;дата последнего изменения</figcaption>
-          </figure>
+        <figcaption class="case-caption" aria-live="polite">
+          <span>Рядом с&nbsp;названием видны автор и&nbsp;дата последнего изменения.</span>
+          <span hidden>В&nbsp;первых двух столбцах&nbsp;— название сценария и&nbsp;имя автора.</span>
+          <span hidden>Даты обновления и&nbsp;создания стоят рядом. Их&nbsp;можно сравнить в&nbsp;одной строке.</span>
+        </figcaption>
+      </figure>
     </section>
 
     <p class="case-note mono">Анимация показывает зависимости между шагами. Длительность шагов условная.</p>
 
-    <nav class="case-next" aria-label="Другие работы">
+    <nav class="case-next preview" aria-label="Другие работы">
       <a class="case-next-item" href="../yandex-ask-learn/">
-        <span class="case-next-label mono">Следующий кейс</span>
+        <img class="next-art" src="../../../assets/editorial/yandex.webp" srcset="../../../assets/editorial/yandex.webp 864w, ../../../assets/editorial/yandex-2x.webp 1248w" sizes="(max-width: 700px) 100vw, (max-width: 1328px) 42vw, 540px" alt="" loading="lazy" decoding="async">
+        <span class="case-next-label mono">(04) Следующий кейс</span>
         <span class="case-next-title" lang="en">Yandex Ask &amp; Learn</span>
       </a>
-      <a class="case-next-item" href="../../projects/">
-        <span class="case-next-title">Все проекты</span>
-      </a>
+      <a class="feature-link link-hover" href="../../projects/">Все проекты<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
     </nav>
   </main>
 

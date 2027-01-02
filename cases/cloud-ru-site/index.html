@@ -49,6 +49,7 @@
 <link rel="stylesheet" href="../../assets/styles.css">
 <link rel="stylesheet" href="../../assets/feature.css">
 <link rel="stylesheet" href="../../assets/cloud.css">
+<link rel="stylesheet" href="../../assets/studies.css">
 </head>
 <body>
 <div class="shell" id="view-case">
@@ -83,7 +84,7 @@
         </span>
         <div class="cover-text">
           <p class="case-prose">I designed the GigaChat summary for Cloud.ru articles and specified when each sentence appears. I also worked on events, awards and reusable components.</p>
-          <a class="jump link-hover" href="#blog">Watch the summary appear<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 2v15m-7-7 7 7 7-7"/></svg></a>
+          <a class="jump link-hover" href="#blog" data-play="Watch the summary appear">Read the summary<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 2v15m-7-7 7 7 7-7"/></svg></a>
         </div>
         <div class="case-shot">
           <picture>
@@ -108,22 +109,22 @@
 
     <nav class="case-toc mono" aria-label="Case sections">
       <a href="#blog" class="link-hover">AI summary</a>
+      <a href="#article" class="link-hover">Article</a>
       <a href="#subscription" class="link-hover">Subscriptions</a>
       <a href="#popular" class="link-hover">Popular news</a>
       <a href="#events" class="link-hover">Calendar</a>
       <a href="#event-page" class="link-hover">Event</a>
       <a href="#awards" class="link-hover">Awards</a>
-      <a href="#blocks" class="link-hover">Carousels</a>
-      <a href="#hero" class="link-hover">Covers</a>
+      <a href="#blocks" class="link-hover">Components</a>
     </nav>
 
     <section class="case-section chapter split" id="blog">
       <div class="chapter-copy">
         <h3 class="case-sh">How the summary loads</h3>
-        <p class="case-prose">When a reader opens the summary, loading bars appear for two seconds. Sentences appear <span class="duration">700 ms</span> apart. Readers can rate the summary once the last sentence is visible.</p>
+        <p class="case-prose">The summary shows loading bars for two seconds, then reveals one sentence every <span class="duration">700 ms</span>. I placed the rating controls after the fifth sentence. Close the summary halfway through and it starts over when reopened.</p>
         <div class="switch" role="group" aria-label="Summary state" hidden>
           <button type="button" aria-pressed="false">Collapsed</button>
-          <button type="button" aria-pressed="false">Play sequence</button>
+          <button type="button" aria-pressed="false">Replay</button>
           <button type="button" aria-pressed="true">Complete</button>
         </div>
       </div>
@@ -141,30 +142,40 @@
               <div class="recap-rating">Rate this AI-generated summary<img src="../../assets/cases/cru-giga-vote.png" srcset="../../assets/cases/cru-giga-vote.png 1x, ../../assets/cases/cru-giga-vote-2x.webp 2x" width="72" height="24" alt=""></div>
             </div>
           </div>
-          <figcaption class="case-caption">Sample text. The gradient sweeps across the logo and heading together for three seconds, then pauses for two.</figcaption>
+          <figcaption class="case-caption">Sample text. I used the width of the whole header to position the gradient across the logo and title. A single sweep takes three seconds, followed by a two-second pause.</figcaption>
         </figure>
-        <details class="notes">
-          <summary>Article layout</summary>
-          <figure class="case-shot">
-            <picture>
-              <source type="image/webp" srcset="../../assets/cases/cru-blog-article-720.webp 720w, ../../assets/cases/cru-blog-article-1440.webp 1440w, ../../assets/cases/cru-blog-article-2x.webp 2880w" sizes="(max-width: 1168px) 100vw, 1120px">
-              <img src="../../assets/cases/cru-blog-article-1440.jpg"
-                   srcset="../../assets/cases/cru-blog-article-720.jpg 720w, ../../assets/cases/cru-blog-article-1440.jpg 1440w"
-                   sizes="(max-width: 1168px) 100vw, 1120px"
-                   alt="A collapsed summary sits between the article introduction and its main image. Author details, related services and contents follow."
-                   width="1440" height="2560" loading="lazy" decoding="async">
-            </picture>
-            <figcaption class="case-caption">Readers can open the summary between the introduction and the illustration. Links below the byline lead to the services mentioned in the article.</figcaption>
-          </figure>
-        </details>
       </div>
     </section>
 
-    <section class="case-section chapter reverse" id="subscription">
+    <section data-lens class="case-section chapter wide" id="article">
+      <div class="chapter-copy">
+        <h3 class="case-sh">Inside an article</h3>
+        <p class="case-prose">I placed the summary between the introduction and the cover image. Below it, readers can see the author, reading time and related services, then jump to a specific step using the contents.</p>
+        <div class="switch" hidden role="group" aria-label="Inside an article">
+          <button type="button" data-crop=".19 .056 .62 .153">Headline</button>
+          <button type="button" data-crop=".222 .212 .556 .137">Cover</button>
+          <button type="button" data-crop=".19 .445 .62 .153">Contents</button>
+          <button type="button" data-crop=".19 .762 .62 .153">Body</button>
+        </div>
+      </div>
+      <figure class="case-shot">
+        <picture>
+          <source type="image/webp" srcset="../../assets/cases/cru-blog-article-720.webp 720w, ../../assets/cases/cru-blog-article-1440.webp 1440w, ../../assets/cases/cru-blog-article-2x.webp 2880w" sizes="(max-width: 700px) 180vw, 1440px">
+          <img src="../../assets/cases/cru-blog-article-1440.jpg"
+               srcset="../../assets/cases/cru-blog-article-720.jpg 720w, ../../assets/cases/cru-blog-article-1440.jpg 1440w"
+               sizes="(max-width: 1168px) 100vw, 1120px"
+               alt="A collapsed summary sits between the article introduction and its main image. Author details, related services and contents follow."
+               width="1440" height="2560" loading="lazy" decoding="async">
+        </picture>
+        <figcaption class="case-caption">Open the detail to see the full article.</figcaption>
+      </figure>
+    </section>
+
+    <section class="case-section chapter split" id="subscription">
       <div class="chapter-copy">
         <h3 class="case-sh">When to offer a subscription</h3>
-        <p class="case-prose">Social links appear beside the fourth article. I placed the newsletter sign-up below the ninth.</p>
-        <div class="switch" role="group" aria-label="Articles on the page" hidden>
+        <p class="case-prose">I set two thresholds for short article lists. With fewer than four articles, the page shows only stories. At four, links to VK and Telegram appear. At nine, the page adds an email signup form.</p>
+        <div class="switch article-count" data-label="Articles in the catalogue" role="group" aria-label="Articles on the page" hidden>
           <button type="button" aria-pressed="false">2</button>
           <button type="button" aria-pressed="true">4</button>
           <button type="button" aria-pressed="false">8</button>
@@ -205,6 +216,7 @@
           <button type="button" aria-pressed="true">1440 px</button>
           <button type="button" aria-pressed="false">768 px</button>
           <button type="button" aria-pressed="false">360 px</button>
+          <button type="button" data-pair aria-pressed="false">Compare</button>
         </div>
       </div>
       <div class="cloud-study">
@@ -242,22 +254,44 @@
       </div>
     </section>
 
-    <section class="case-section chapter reverse" id="events">
+    <section class="case-section chapter reverse" id="events" data-study>
       <div class="chapter-copy">
         <h3 class="case-sh">Events calendar</h3>
-        <p class="case-prose">Upcoming events show the date and a registration button. A newsletter sign-up separates them from past events. Visitors can filter past events by service or recording availability.</p>
+        <p class="case-prose">The calendar opens with upcoming events. A newsletter sign-up separates them from the archive, where visitors can filter by service or find a recording.</p>
+        <div class="switch" hidden role="group" aria-label="Events calendar">
+          <button type="button">Desktop</button>
+          <button type="button">Tablet</button>
+          <button type="button">Phone</button>
+        </div>
       </div>
-      <figure class="case-shot">
-        <picture>
-          <source type="image/webp" srcset="../../assets/cases/cru-events-responsive-900.webp 371w, ../../assets/cases/cru-events-responsive-1800.webp 742w, ../../assets/cases/cru-events-responsive-2x.webp 1860w" sizes="(max-width: 1168px) 100vw, 1120px">
-          <img src="../../assets/cases/cru-events-responsive-900.jpg"
-               srcset="../../assets/cases/cru-events-responsive-900.jpg 371w, ../../assets/cases/cru-events-responsive-1800.jpg 742w"
-               sizes="(max-width: 1168px) 100vw, 1120px"
-               alt="Event cards span three columns on desktop, two on tablets and one on phones. A sign-up form separates upcoming and past events."
-               width="742" height="1800" loading="lazy" decoding="async">
-        </picture>
-        <figcaption class="case-caption">Event cards sit three per row on desktop, two on tablets and one on phones. The sign-up always spans the full width.</figcaption>
-      </figure>
+      <div class="study-stack">
+        <figure class="case-shot" data-panel>
+          <img src="../../assets/cases/cru-calendar-desktop.webp" width="2880" height="1416" loading="lazy" decoding="async" alt="Events calendar — Desktop">
+          <figcaption class="case-caption">Three events in a row. Registration for the third has closed.</figcaption>
+        </figure>
+        <figure class="case-shot" data-panel>
+          <img src="../../assets/cases/cru-calendar-tablet.webp" width="1536" height="1328" loading="lazy" decoding="async" alt="Events calendar — Tablet">
+          <figcaption class="case-caption">Two cards fit side by side on a tablet.</figcaption>
+        </figure>
+        <figure class="case-shot device" data-panel>
+          <img src="../../assets/cases/cru-calendar-mobile.webp" width="800" height="3304" loading="lazy" decoding="async" alt="Events calendar — Phone">
+          <figcaption class="case-caption">On a phone, each event has its own row.</figcaption>
+        </figure>
+        <details class="notes">
+          <summary>Full calendar</summary>
+          <figure class="case-shot">
+            <picture>
+              <source type="image/webp" srcset="../../assets/cases/cru-events-responsive-900.webp 371w, ../../assets/cases/cru-events-responsive-1800.webp 742w, ../../assets/cases/cru-events-responsive-2x.webp 1860w" sizes="(max-width: 700px) 100vw, 760px">
+              <img src="../../assets/cases/cru-events-responsive-900.jpg"
+                   srcset="../../assets/cases/cru-events-responsive-900.jpg 371w, ../../assets/cases/cru-events-responsive-1800.jpg 742w"
+                   sizes="(max-width: 1168px) 100vw, 1120px"
+                   alt="Event cards span three columns on desktop, two on tablets and one on phones. A sign-up form separates upcoming and past events."
+                   width="742" height="1800" loading="lazy" decoding="async">
+            </picture>
+            <figcaption class="case-caption">Event cards sit three per row on desktop, two on tablets and one on phones. The sign-up always spans the full width.</figcaption>
+          </figure>
+        </details>
+      </div>
     </section>
 
     <section class="case-section chapter wide" id="event-page">
@@ -268,6 +302,7 @@
           <button type="button" aria-pressed="true">Desktop</button>
           <button type="button" aria-pressed="false">Tablet</button>
           <button type="button" aria-pressed="false">Phone</button>
+          <button type="button" data-pair aria-pressed="false">Compare</button>
         </div>
       </div>
       <div class="cloud-study">
@@ -336,52 +371,76 @@
       </div>
     </section>
 
-    <section class="case-section chapter reverse" id="blocks">
+    <section class="case-section chapter reverse" id="blocks" data-study>
       <div class="chapter-copy">
         <h3 class="case-sh">Carousels</h3>
-        <p class="case-prose">I specified how many cards fit at each screen width, when the arrows are active and which dot marks the current position.</p>
+        <p class="case-prose">Events, articles and courses share a carousel. The date and action depend on the card, while the arrows and page indicator stay in place.</p>
+        <div class="switch" hidden role="group" aria-label="Carousels">
+          <button type="button">Events</button>
+          <button type="button">Articles</button>
+          <button type="button">Courses</button>
+        </div>
       </div>
-      <figure class="case-shot">
-        <picture>
-          <source type="image/webp" srcset="../../assets/cases/cru-carousels-900.webp 724w, ../../assets/cases/cru-carousels-1800.webp 1448w, ../../assets/cases/cru-carousels-2x.webp 2896w" sizes="(max-width: 1168px) 100vw, 1120px">
-          <img src="../../assets/cases/cru-carousels-900.jpg"
-               srcset="../../assets/cases/cru-carousels-900.jpg 724w, ../../assets/cases/cru-carousels-1800.jpg 1448w"
-               sizes="(max-width: 1168px) 100vw, 1120px"
-               alt="A carousel specification shows card layouts and counts at different screen widths."
-               width="1448" height="1800" loading="lazy" decoding="async">
-        </picture>
-        <figcaption class="case-caption">Card counts and navigation controls by screen width</figcaption>
-      </figure>
+      <div class="study-stack">
+        <figure class="case-shot" data-panel>
+          <img src="../../assets/cases/cru-carousel-events.webp" width="2880" height="1496" loading="lazy" decoding="async" alt="Carousels — Events">
+          <figcaption class="case-caption">Each event shows a date and registration status.</figcaption>
+        </figure>
+        <figure class="case-shot" data-panel>
+          <img src="../../assets/cases/cru-carousel-articles.webp" width="2880" height="1496" loading="lazy" decoding="async" alt="Carousels — Articles">
+          <figcaption class="case-caption">The topic and publication date sit above each headline.</figcaption>
+        </figure>
+        <figure class="case-shot" data-panel>
+          <img src="../../assets/cases/cru-carousel-courses.webp" width="2880" height="1496" loading="lazy" decoding="async" alt="Carousels — Courses">
+          <figcaption class="case-caption">Course cards show the time commitment.</figcaption>
+        </figure>
+        <details class="notes">
+          <summary>All carousel sizes</summary>
+          <figure class="case-shot">
+            <picture>
+              <source type="image/webp" srcset="../../assets/cases/cru-carousels-900.webp 724w, ../../assets/cases/cru-carousels-1800.webp 1448w, ../../assets/cases/cru-carousels-2x.webp 2896w" sizes="(max-width: 700px) 100vw, 760px">
+              <img src="../../assets/cases/cru-carousels-900.jpg"
+                   srcset="../../assets/cases/cru-carousels-900.jpg 724w, ../../assets/cases/cru-carousels-1800.jpg 1448w"
+                   sizes="(max-width: 1168px) 100vw, 1120px"
+                   alt="A carousel specification shows card layouts and counts at different screen widths."
+                   width="1448" height="1800" loading="lazy" decoding="async">
+            </picture>
+            <figcaption class="case-caption">Card counts and navigation controls by screen width.</figcaption>
+          </figure>
+        </details>
+      </div>
     </section>
 
-    <section class="case-section chapter wide" id="hero">
+    <section class="case-section chapter wide" id="hero" data-study>
       <div class="chapter-copy">
         <h3 class="case-sh">Section banners</h3>
-        <p class="case-prose">The campaign artwork changed every quarter. The banner height and title position stayed the same.</p>
+        <p class="case-prose">I reserved the left side of the banner for the title and actions. Campaign artwork could change on the right without moving the text.</p>
+        <div class="switch" hidden role="group" aria-label="Section banners">
+          <button type="button">Example</button>
+          <button type="button">Component</button>
+        </div>
       </div>
-      <figure class="case-shot">
-        <picture>
-          <source type="image/webp" srcset="../../assets/cases/cru-hero-900.webp 900w, ../../assets/cases/cru-hero-1800.webp 1800w, ../../assets/cases/cru-hero-2x.webp 2880w" sizes="(max-width: 1168px) 100vw, 1120px">
-          <img src="../../assets/cases/cru-hero-900.jpg"
-               srcset="../../assets/cases/cru-hero-900.jpg 900w, ../../assets/cases/cru-hero-1800.jpg 1800w"
-               sizes="(max-width: 1168px) 100vw, 1120px"
-               alt="The section banner has a fixed height, with the title on the left and campaign artwork on the right."
-               width="1800" height="475" loading="lazy" decoding="async">
-        </picture>
-        <figcaption class="case-caption">Section title on the left, campaign artwork on the right</figcaption>
-      </figure>
+      <div class="study-stack">
+        <figure class="case-shot" data-panel>
+          <img class="event-banner" src="../../assets/cases/cru-register-desktop-2x.webp" width="1710" height="474" loading="lazy" decoding="async" alt="Event banner with a laptop">
+          <figcaption class="case-caption">The event page puts the date and registration button below the title.</figcaption>
+        </figure>
+        <figure class="case-shot" data-panel>
+          <img src="../../assets/cases/cru-hero-2x.webp" width="2880" height="760" loading="lazy" decoding="async" alt="Section banners — Component">
+          <figcaption class="case-caption">The checkerboard marks the image slot in the base component.</figcaption>
+        </figure>
+      </div>
     </section>
 
     <p class="case-note mono">The designs use sample event titles, headlines, dates, author names and registration figures.</p>
 
-    <nav class="case-next" aria-label="More work">
+    <nav class="case-next preview" aria-label="More work">
       <a class="case-next-item" href="../workflow-studio/">
-        <span class="case-next-label mono">Next case</span>
+        <img class="next-art" src="../../assets/editorial/workflow.webp" srcset="../../assets/editorial/workflow.webp 864w, ../../assets/editorial/workflow-2x.webp 1248w" sizes="(max-width: 700px) 100vw, (max-width: 1328px) 42vw, 540px" alt="" loading="lazy" decoding="async">
+        <span class="case-next-label mono">(03) Next case</span>
         <span class="case-next-title">Workflow Studio</span>
       </a>
-      <a class="case-next-item" href="../../projects/">
-        <span class="case-next-title">All projects</span>
-      </a>
+      <a class="feature-link link-hover" href="../../projects/">All projects<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
     </nav>
   </main>
 
@@ -407,5 +466,6 @@
 
 <script src="../../assets/app.js"></script>
 <script src="../../assets/cloud.js"></script>
+<script src="../../assets/studies.js"></script>
 </body>
 </html>
